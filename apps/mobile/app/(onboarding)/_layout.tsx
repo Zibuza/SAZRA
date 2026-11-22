@@ -9,9 +9,15 @@ export default function OnboardingLayout() {
         headerTintColor: colors.accent,
         headerBackTitle: "",
         contentStyle: { backgroundColor: colors.background },
+        animation: "slide_from_right",
       }}
     >
       <Stack.Screen name="index" options={{ headerShown: false }} />
+      <Stack.Screen name="city" options={{ title: "" }} />
+      <Stack.Screen name="branch" options={{ title: "" }} />
+      <Stack.Screen name="household" options={{ title: "" }} />
+      <Stack.Screen name="meals" options={{ title: "" }} />
+      <Stack.Screen name="schedule" options={{ title: "" }} />
     </Stack>
   );
 }
