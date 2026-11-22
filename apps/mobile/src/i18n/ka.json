@@ -329,5 +329,23 @@
     "recipe": {
       "mark_cooked": "მოხარშვა მონიშნეთ"
     }
+  },
+  "unavailable": {
+    "title": "{{name}} არ არის მაღაზიაში. გსურთ კერძის შეცვლა?",
+    "replace": "შეცვალე",
+    "skip": "გამოტოვე",
+    "skip_all": "ყველას გამოტოვება",
+    "no_alternative": "ალტერნატივა ვერ მოიძებნა",
+    "checking": "ალტერნატივების შემოწმება…",
+    "needs_qty": "სჭირდება {{qty}} {{unit}}",
+    "skipped": "გამოტოვებულია",
+    "unit_g": "გ",
+    "unit_ml": "მლ",
+    "unit_pcs": "ც",
+    "needs_replacement": "შესაცვლელია",
+    "ingredient_unavailable": "⚠️ ინგრედიენტი მიუწვდომელია",
+    "new_recipe_warning_title": "ყურადღება",
+    "new_recipe_warning": "ახალ კერძს სჭირდება მიუწვდომელი ინგრედიენტი: {{names}}",
+    "ok": "კარგი"
   }
 }

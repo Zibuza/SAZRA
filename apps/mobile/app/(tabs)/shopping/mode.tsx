@@ -1,4 +1,4 @@
-import React, { useMemo, useCallback } from "react";
+import React, { useMemo, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 function uid(): string {
   return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
@@ -9,6 +9,7 @@ function uid(): string {
 import { usePlanStore, useShoppingStore } from "../../../src/store";
 import { EmptyState, Screen } from "../../../src/ui";
 import { ShoppingMode } from "../../../src/features/shopping/ShoppingMode";
+import { UnavailableSheet } from "../../../src/features/shopping/UnavailableSheet";
 
 export default function ShoppingModeScreen() {
   const { t } = useTranslation();
@@ -18,6 +19,9 @@ export default function ShoppingModeScreen() {
   const getLineStates = useShoppingStore((s) => s.getLineStates);
 
   const lineStates = useMemo(() => getLineStates(), [events, getLineStates]);
+  // ingredient whose "not available" tap opened the replace-or-skip sheet
+  const [unavailableIngredient, setUnavailableIngredient] = useState<string | null>(null);
+  const closeUnavailable = useCallback(() => setUnavailableIngredient(null), []);
 
   const handleCheck = useCallback(
     (lineId: string) =>
@@ -43,9 +47,12 @@ export default function ShoppingModeScreen() {
     [addEvent],
   );
 
+  // basket lines are keyed by ingredientId, so the line id is the ingredient id
   const handleNotAvailable = useCallback(
-    (lineId: string) =>
-      addEvent({ id: uid(), lineId, type: "NOT_AVAILABLE", localTime: new Date().toISOString() }),
+    (lineId: string) => {
+      addEvent({ id: uid(), lineId, ingredientId: lineId, type: "NOT_AVAILABLE", localTime: new Date().toISOString() });
+      setUnavailableIngredient(lineId);
+    },
     [addEvent],
   );
 
@@ -71,6 +78,7 @@ export default function ShoppingModeScreen() {
         onWeighed={handleWeighed}
         onNotAvailable={handleNotAvailable}
       />
+      <UnavailableSheet ingredientId={unavailableIngredient} onClose={closeUnavailable} />
     </Screen>
   );
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { rebuildSession, countUniqueEvents } from "./session";
+import { rebuildSession, countUniqueEvents, unavailableIngredientIds } from "./session";
 import type { ShoppingEvent } from "./session";
 
 function ev(overrides: Partial<ShoppingEvent> & { id: string; lineId: string; type: ShoppingEvent["type"] }): ShoppingEvent {
@@ -128,4 +128,25 @@ it("line absent from events is not in state", () => {
     ev({ id: "c1", lineId: "ing_001", type: "CHECK" }),
   ]);
   expect(state.has("ing_999")).toBe(false);
+});
+
+// S8.x: NOT_AVAILABLE records which ingredient is missing
+describe("NOT_AVAILABLE with ingredientId", () => {
+  it("stores the ingredientId on the line state", () => {
+    const state = rebuildSession([
+      ev({ id: "n1", lineId: "coriander", type: "NOT_AVAILABLE", ingredientId: "coriander" }),
+    ]);
+    expect(state.get("coriander")).toMatchObject({ status: "not_available", ingredientId: "coriander" });
+  });
+
+  it("lists unavailable ingredients, dropping lines checked again later", () => {
+    const state = rebuildSession([
+      ev({ id: "n1", lineId: "coriander", type: "NOT_AVAILABLE", ingredientId: "coriander" }),
+      ev({ id: "n2", lineId: "walnut", type: "NOT_AVAILABLE", ingredientId: "walnut" }),
+      ev({ id: "n3", lineId: "beans", type: "NOT_AVAILABLE" }),
+      ev({ id: "c1", lineId: "walnut", type: "CHECK" }),
+    ]);
+    expect(unavailableIngredientIds(state)).toEqual(["beans", "coriander"]);
+    expect(state.get("walnut")?.ingredientId).toBe("walnut");
+  });
 });

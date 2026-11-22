@@ -14,6 +14,8 @@ export interface ShoppingEvent {
   /** References a basket line by ingredientId. */
   lineId: string;
   type: ShoppingEventType;
+  /** Ingredient the line is for. Set on NOT_AVAILABLE so swaps know what to avoid. */
+  ingredientId?: string;
   /** Base units actually taken (QTY) or weighed (WEIGHED). */
   quantity?: number;
   /** Integer tetri actually paid (PAID, WEIGHED). */
@@ -31,6 +33,8 @@ export interface ShoppingLineState {
   paidTetri: number | null;
   /** Actual base-unit quantity from a WEIGHED or QTY event; null otherwise. */
   actualQuantity: number | null;
+  /** Ingredient of this line, as recorded by the latest event that named one; absent if none did. */
+  ingredientId?: string;
 }
 
 export type ShoppingSessionState = Map<string, ShoppingLineState>;
@@ -48,12 +52,13 @@ export function rebuildSession(events: readonly ShoppingEvent[]): ShoppingSessio
 }
 
 function _applyEvent(state: ShoppingSessionState, event: ShoppingEvent): void {
-  const prev: ShoppingLineState = state.get(event.lineId) ?? {
+  const stored: ShoppingLineState = state.get(event.lineId) ?? {
     lineId: event.lineId,
     status: "pending",
     paidTetri: null,
     actualQuantity: null,
   };
+  const prev: ShoppingLineState = event.ingredientId !== undefined ? { ...stored, ingredientId: event.ingredientId } : stored;
 
   switch (event.type) {
     case "CHECK":
@@ -86,6 +91,15 @@ function _applyEvent(state: ShoppingSessionState, event: ShoppingEvent): void {
       });
       break;
   }
+}
+
+/** Ingredient ids whose line is currently NOT_AVAILABLE (falls back to lineId, which is the ingredientId). */
+export function unavailableIngredientIds(state: ShoppingSessionState): string[] {
+  const ids = new Set<string>();
+  for (const line of state.values()) {
+    if (line.status === "not_available") ids.add(line.ingredientId ?? line.lineId);
+  }
+  return [...ids].sort();
 }
 
 /** Returns count of unique events actually applied (deduplicated). */

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
+  Alert,
   Modal,
   Pressable,
   ScrollView,
@@ -11,46 +12,11 @@ import {
 import { useTranslation } from "react-i18next";
 import type { SerializedCookSlot } from "../../store";
 import { usePlanStore, cookSlotKey } from "../../store";
-import { useOnboardingStore } from "../../store";
-import { MoneyText } from "../../ui";
 import { colors, spacing, typography, radius, shadow } from "../../ui/theme";
-import { loadLocalCatalog } from "../../data/catalog";
-import { localRecipes } from "../../data/localRecipes";
+import { INGREDIENT_NAMES } from "../../data/localIngredientNames";
 import { findSwapCandidates } from "../../../../../packages/core/src/planner/swap";
-import type { SwapCandidate, SwapRequest } from "../../../../../packages/core/src/planner/swap";
-import type { SwapCookSlot } from "../../../../../packages/core/src/planner/swap";
-import type { Household, Diet } from "../../../../../packages/core/src/suitability/evaluate";
-import type { MealType } from "../../../../../packages/core/src/planner/slots";
-import type { Recipe } from "../../../../../packages/core/src/recipes/schema";
-import type { PlanRequest } from "@sazra/core";
-
-const DIET_MAP: Record<string, Diet> = {
-  vegetarian: "vegetarian",
-  vegan: "vegan",
-  none: "none",
-};
-
-function buildHousehold(req: PlanRequest): Household & { adults: number; children: number; childFactor?: number; hasFridge: boolean } {
-  const equipment = (Object.entries(req.kitchen) as [string, boolean][])
-    .filter(([, v]) => v)
-    .map(([k]) => k);
-  const diet: Diet = req.diets.reduce<Diet>((d, s) => DIET_MAP[s] ?? d, "none");
-  const servings = req.adults + req.children * 0.6;
-  return {
-    allergens: req.allergies,
-    excludedIngredientIds: req.dislikes.filter((d) => d.level === "never").map((d) => d.ingredientId),
-    diet,
-    servings,
-    adults: req.adults,
-    children: req.children,
-    equipment,
-    maxTotalMin: req.maxCookingMinutes,
-    cuisinePreferences: req.cuisinePreferences,
-    softDislikeIngredientIds: req.dislikes.filter((d) => d.level === "avoid").map((d) => d.ingredientId),
-    strictAllergen: req.allergyStrictMode,
-    hasFridge: req.kitchen.fridge,
-  };
-}
+import type { SwapCandidate } from "../../../../../packages/core/src/planner/swap";
+import { buildSwapRequest, unavailableUsedBy } from "./swapRequest";
 
 function formatDelta(deltaTetri: number, t: ReturnType<typeof useTranslation>["t"]): string {
   const gel = Math.abs(deltaTetri) / 100;
@@ -64,79 +30,59 @@ interface SwapSheetProps {
   slot: SerializedCookSlot | null;
   visible: boolean;
   onClose: () => void;
+  /** ingredients no candidate may contain (replace-unavailable flow); empty = normal swap */
+  excludeIngredients?: string[];
+  /** every ingredient currently marked NOT_AVAILABLE; a swap onto one of them warns at once */
+  unavailableIngredients?: string[];
+  /** called after a candidate was applied */
+  onSwapped?: () => void;
 }
 
-export function SwapSheet({ slot, visible, onClose }: SwapSheetProps) {
+export function SwapSheet({ slot, visible, onClose, excludeIngredients, unavailableIngredients, onSwapped }: SwapSheetProps) {
   const { t, i18n } = useTranslation();
   const isKa = i18n.language === "ka";
   const revision = usePlanStore((s) => s.currentRevision);
   const previousRevision = usePlanStore((s) => s.previousRevision);
   const applySwap = usePlanStore((s) => s.applySwap);
   const undoSwap = usePlanStore((s) => s.undoSwap);
-  const draft = useOnboardingStore((s) => s.draft);
 
   const [candidates, setCandidates] = useState<SwapCandidate[]>([]);
   const [loading, setLoading] = useState(false);
+  const excludeKey = (excludeIngredients ?? []).join(",");
 
   useEffect(() => {
     if (!visible || !slot || !revision) return;
 
     setLoading(true);
     setCandidates([]);
-
-    // Build full cook slots (batches) from serialized slots + recipe lookup
-    const cookSlots: SwapCookSlot[] = [];
-    for (const s of revision.cookSlots) {
-      const recipe = localRecipes.find((r: Recipe) => r.id === s.recipeId);
-      if (recipe) {
-        cookSlots.push({
-          id: s.id,
-          date: s.date,
-          mealType: s.mealType as MealType,
-          recipe,
-          servings: s.servings,
-          feeds: s.feeds,
-          eatenAs: s.eatenAs as MealType[] | undefined,
-          type: s.type,
-        });
-      }
-    }
-
-    const catalogData = loadLocalCatalog(revision.request.branchId);
-    const household = buildHousehold(revision.request);
-
-    const dates = [...new Set(revision.cookSlots.map((s) => s.date))].sort();
-    const mealTypes = [...new Set(revision.cookSlots.map((s) => s.mealType))] as MealType[];
-
-    const req: SwapRequest = {
-      slotKey: cookSlotKey(slot),
-      cookSlots,
-      dates,
-      mealTypes,
-      household,
-      recipes: catalogData.recipes,
-      context: catalogData.context,
-      pantryBatches: [],
-      catalog: catalogData.catalog,
-      branchId: revision.request.branchId,
-      now: new Date(),
-    };
+    const req = buildSwapRequest(revision, cookSlotKey(slot), excludeKey ? excludeKey.split(",") : []);
 
     // Run off the main thread via setTimeout to avoid blocking
     setTimeout(() => {
       try {
-        const result = findSwapCandidates(req);
-        setCandidates(result);
+        setCandidates(findSwapCandidates(req));
       } finally {
         setLoading(false);
       }
     }, 0);
-  }, [visible, slot, revision]);
+  }, [visible, slot, revision, excludeKey]);
 
   const handleApply = (candidate: SwapCandidate) => {
     if (!slot) return;
     applySwap(cookSlotKey(slot), candidate, candidate.recipe);
     onClose();
+    onSwapped?.();
+    // the new dish needs something already marked missing: say so now, not at the shelf
+    const clash = unavailableUsedBy(candidate.recipe.id, unavailableIngredients ?? []);
+    if (clash.length > 0) {
+      const names = clash.map((id) => {
+        const n = INGREDIENT_NAMES.get(id);
+        return n ? (isKa ? n.ka : n.en) : id;
+      });
+      Alert.alert(t("unavailable.new_recipe_warning_title"), t("unavailable.new_recipe_warning", { names: names.join(", ") }), [
+        { text: t("unavailable.ok") },
+      ]);
+    }
   };
 
   const handleUndo = () => {
@@ -174,7 +120,9 @@ export function SwapSheet({ slot, visible, onClose }: SwapSheetProps) {
           </View>
         ) : candidates.length === 0 ? (
           <View style={styles.center}>
-            <Text style={styles.emptyText}>{t("swap.no_alternatives")}</Text>
+            <Text style={styles.emptyText}>
+              {excludeKey ? t("unavailable.no_alternative") : t("swap.no_alternatives")}
+            </Text>
           </View>
         ) : (
           <ScrollView style={styles.list} contentContainerStyle={styles.listContent}>

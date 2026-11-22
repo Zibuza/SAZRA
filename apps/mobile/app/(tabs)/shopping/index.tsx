@@ -16,9 +16,10 @@ export default function GroceryListScreen() {
 
   const lineStates = useMemo(() => getLineStates(), [events, getLineStates]);
 
+  // only lines still in the basket count: a swap may have dropped the missing ingredient
   const hasUnavailable = useMemo(
-    () => [...lineStates.values()].some((s) => s.status === "not_available"),
-    [lineStates],
+    () => (revision?.basket.lines ?? []).some((l) => lineStates.get(l.ingredientId)?.status === "not_available"),
+    [lineStates, revision],
   );
 
   const spending = useMemo(() => {

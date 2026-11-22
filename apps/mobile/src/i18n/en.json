@@ -329,5 +329,23 @@
     "recipe": {
       "mark_cooked": "Mark as cooked"
     }
+  },
+  "unavailable": {
+    "title": "{{name}} is not in the store. Want to change the dish?",
+    "replace": "Replace",
+    "skip": "Skip",
+    "skip_all": "Skip all",
+    "no_alternative": "No alternative found",
+    "checking": "Checking alternatives…",
+    "needs_qty": "needs {{qty}} {{unit}}",
+    "skipped": "Skipped",
+    "unit_g": "g",
+    "unit_ml": "ml",
+    "unit_pcs": "pcs",
+    "needs_replacement": "Needs replacement",
+    "ingredient_unavailable": "⚠️ Ingredient unavailable",
+    "new_recipe_warning_title": "Heads up",
+    "new_recipe_warning": "The new dish needs an unavailable ingredient: {{names}}",
+    "ok": "OK"
   }
 }

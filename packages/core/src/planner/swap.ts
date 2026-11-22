@@ -9,6 +9,7 @@ import { applyPantryOffset } from "./pantry";
 import type { Demand, Catalog, BasketResult } from "../pricing/basket";
 import { priceBasket } from "../pricing/basket";
 import { QUICK_BREAKFAST_MIN } from "./search-beam";
+import { recipeUsesAny } from "./affected";
 
 const MAX_CANDIDATES = 6;
 const DAY_MS = 86_400_000;
@@ -37,6 +38,8 @@ export interface SwapRequest {
   catalog: Catalog;
   branchId: string;
   now: Date;
+  /** ingredients marked unavailable: any recipe listing one (optional uses included) is never a candidate */
+  excludeIngredients?: string[];
 }
 
 export interface SwapCandidate {
@@ -126,10 +129,12 @@ export function findSwapCandidates(req: SwapRequest): SwapCandidate[] {
     .filter((b) => b.confirmed && b.qty !== null)
     .map((b) => b.ingredientId);
 
+  const excluded = new Set(req.excludeIngredients ?? []);
   const candidates: SwapCandidate[] = [];
 
   for (const recipe of req.recipes) {
     if (recipe.id === slot.recipe.id) continue;
+    if (excluded.size > 0 && recipeUsesAny(recipe, excluded)) continue;
     if (!fitsBatch(recipe, slot)) continue;
 
     const result = evaluateRecipe(

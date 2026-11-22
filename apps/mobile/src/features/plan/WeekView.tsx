@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "expo-router";
-import { usePlanStore, useRepriceStore } from "../../store";
+import { cookSlotKey, usePlanStore, useRepriceStore } from "../../store";
 import type { PlanRevision, SerializedCookSlot } from "../../store";
 import type { MealSlotType, WeightProfile } from "../../../../../packages/core/src/planner/search";
 import { Chip, MoneyText, StatusBadge } from "../../ui";
@@ -13,6 +13,7 @@ import { SwapSheet } from "./SwapSheet";
 import { PriceChangeSummary } from "../shopping/PriceChangeSummary";
 import { computeSpending } from "../../../../../packages/core/src/shopping/totals";
 import { loadLocalCatalog } from "../../data/catalog";
+import { useReplaceFlow } from "./useReplaceFlow";
 
 const PROFILE_LABELS: Record<WeightProfile, string> = {
   LOWEST_CHECKOUT_COST: "week.cheapest",
@@ -75,6 +76,38 @@ export function WeekView() {
   const isRepricing = useRepriceStore((s) => s.isRepricing);
   const reprice = useRepriceStore((s) => s.reprice);
 
+  const flow = useReplaceFlow(revision);
+  const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const dayY = useRef(new Map<string, number>());
+  const openedFor = useRef<string | null>(null);
+  const scrolledFor = useRef<string | null>(null);
+  const highlightDate = flow.highlightCookSlot?.date ?? null;
+
+  // arriving from the shopping list: open the swap sheet for the slot to replace, once per request
+  useEffect(() => {
+    if (!flow.highlightSlot) {
+      openedFor.current = null;
+      scrolledFor.current = null;
+      return;
+    }
+    if (openedFor.current === flow.highlightSlot || !flow.highlightCookSlot) return;
+    openedFor.current = flow.highlightSlot;
+    setSwapSlot(flow.highlightCookSlot);
+    const y = highlightDate ? dayY.current.get(highlightDate) : undefined;
+    if (y !== undefined) {
+      scrolledFor.current = flow.highlightSlot;
+      scrollRef.current?.scrollTo({ y, animated: true });
+    }
+  }, [flow.highlightSlot, flow.highlightCookSlot, highlightDate]);
+
+  function onDayLayout(date: string, y: number) {
+    dayY.current.set(date, y);
+    if (date === highlightDate && flow.highlightSlot && scrolledFor.current !== flow.highlightSlot) {
+      scrolledFor.current = flow.highlightSlot;
+      scrollRef.current?.scrollTo({ y, animated: true });
+    }
+  }
+
   if (!revision) return null;
 
   const hasAlternatives = alternatives.length > 1;
@@ -88,7 +121,8 @@ export function WeekView() {
   // Current basket: use repriced version if available, else fall back to planned.
   const currentBasket = currentBasketFromStore ?? revision.basket;
   const { basket, budget } = revision;
-  const spending = computeSpending(basket, currentBasket, new Map());
+  // only NOT_AVAILABLE lines are passed: a skipped missing ingredient makes the total partial
+  const spending = computeSpending(basket, currentBasket, flow.unavailableLineStates);
   const displayTotal = spending.currentTotalTetri ?? currentBasket.knownSubtotalTetri;
   const isPartial = spending.currentTotalTetri === null;
 
@@ -104,7 +138,7 @@ export function WeekView() {
   }
 
   return (
-    <ScrollView style={styles.scroll} contentContainerStyle={styles.container}>
+    <ScrollView ref={scrollRef} style={styles.scroll} contentContainerStyle={styles.container}>
       <Text style={styles.header}>{t("week.this_week")}</Text>
 
       {hasAlternatives && (
@@ -182,7 +216,8 @@ export function WeekView() {
       )}
 
       {sortedDates.map((date) => (
-        <DaySection key={date} date={date} day={dayInfo.get(date)}>
+        <View key={date} onLayout={(e) => onDayLayout(date, e.nativeEvent.layout.y)}>
+        <DaySection date={date} day={dayInfo.get(date)}>
           {(grouped.get(date) ?? []).map((card) => (
             <MealCard
               key={card.key}
@@ -190,6 +225,7 @@ export function WeekView() {
               type={card.type}
               cookDate={card.cookDate}
               basketLines={basket.lines}
+              flag={flow.flagFor(card.swapSlot)}
               onPress={() =>
                 router.push({
                   pathname: "/(tabs)/week/recipe",
@@ -204,11 +240,17 @@ export function WeekView() {
             />
           ))}
         </DaySection>
+        </View>
       ))}
       <SwapSheet
         slot={swapSlot}
         visible={swapSlot !== null}
         onClose={() => setSwapSlot(null)}
+        excludeIngredients={flow.excludeFor(swapSlot)}
+        unavailableIngredients={flow.unavailable}
+        onSwapped={() => {
+          if (swapSlot && cookSlotKey(swapSlot) === flow.highlightSlot) flow.clearHighlight();
+        }}
       />
     </ScrollView>
   );

@@ -42,9 +42,11 @@ interface MealCardProps {
   type?: MealSlotType;
   /** leftovers: date the food was prepared */
   cookDate?: string;
+  /** replace = the shopping list sent the user here to swap it; unavailable = needs a missing ingredient */
+  flag?: "replace" | "unavailable";
 }
 
-export function MealCard({ slot, basketLines, onPress, onSwap, type, cookDate }: MealCardProps) {
+export function MealCard({ slot, basketLines, onPress, onSwap, type, cookDate, flag }: MealCardProps) {
   const { t, i18n } = useTranslation();
   const isKa = i18n.language === "ka";
   const title = isKa ? slot.recipeTitle_ka : slot.recipeTitle_en;
@@ -55,8 +57,14 @@ export function MealCard({ slot, basketLines, onPress, onSwap, type, cookDate }:
   const mealLabel = t(MEAL_TYPE_KEYS[slot.mealType] ?? slot.mealType);
 
   return (
-    <Pressable style={styles.card} onPress={onPress} accessibilityRole="button">
+    <Pressable style={[styles.card, flag === "replace" && styles.cardReplace]} onPress={onPress} accessibilityRole="button">
       {type && <MealBadge type={type} cookDate={cookDate} />}
+      {flag === "replace" && (
+        <Text style={[styles.flag, styles.flagReplace]}>{t("unavailable.needs_replacement")}</Text>
+      )}
+      {flag === "unavailable" && (
+        <Text style={[styles.flag, styles.flagWarning]}>{t("unavailable.ingredient_unavailable")}</Text>
+      )}
       <View style={styles.topRow}>
         <Text style={styles.mealType}>{mealLabel}</Text>
         {recipe && !isLeftover && (
@@ -88,6 +96,28 @@ const styles = StyleSheet.create({
   card: {
     ...cardStyle,
     marginBottom: spacing.sm,
+  },
+  cardReplace: {
+    borderColor: colors.error,
+    borderWidth: 2,
+  },
+  flag: {
+    alignSelf: "flex-start",
+    fontSize: typography.sizes.xs,
+    fontWeight: typography.weights.semibold,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 2,
+    borderRadius: radius.full,
+    overflow: "hidden",
+    marginBottom: spacing.xs,
+  },
+  flagReplace: {
+    color: colors.surface,
+    backgroundColor: colors.error,
+  },
+  flagWarning: {
+    color: "#92400E",
+    backgroundColor: "#FEF3C7",
   },
   topRow: {
     flexDirection: "row",
