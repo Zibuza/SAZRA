@@ -1,0 +1,53 @@
+{
+  "common": {
+    "continue": "გაგრძელება",
+    "back": "უკან",
+    "save": "შენახვა",
+    "cancel": "გაუქმება",
+    "done": "მზადაა",
+    "retry": "ხელახლა",
+    "loading": "იტვირთება...",
+    "error": "შეცდომა",
+    "unknown_error": "მოულოდნელი შეცდომა მოხდა",
+    "partial_price": "ფასი არასრულია",
+    "observed_at": "ფასი შეგროვდა {{date}}"
+  },
+  "tabs": {
+    "week": "კვირა",
+    "shopping": "სია",
+    "recipes": "რეცეპტები",
+    "pantry": "საჭმელი",
+    "profile": "პროფილი"
+  },
+  "onboarding": {
+    "welcome_title": "სამზარეულოსკენ",
+    "welcome_subtitle": "სახლის კვების გეგმა",
+    "start": "დაწყება",
+    "language": "ენა"
+  },
+  "suitability": {
+    "NOT_PUBLISHED": "რეცეპტი გამოქვეყნებული არ არის",
+    "NO_SERVINGS": "პორციების რაოდენობა მითითებული არ არის",
+    "COOKING_TIME_TOO_LONG": "მომზადების დრო ძალიან გრძელია",
+    "EXCLUDED_ALLERGEN": "გამორიცხული ალერგენი: {{name}}",
+    "MISSING_APPLIANCE": "საჭირო მოწყობილობა არ არის: {{name}}",
+    "EXCLUDED_INGREDIENT": "გამორიცხული ინგრედიენტი",
+    "DIET_CONFLICT": "დიეტასთან კონფლიქტი: {{name}}",
+    "PRICE_UNKNOWN_REQUIRED_SKU": "ფასი უცნობია",
+    "USES_PANTRY": "გამოიყენება სამარაგო",
+    "SOFT_DISLIKE": "სასურველი არ არის"
+  },
+  "empty": {
+    "week_title": "გეგმა არ არის",
+    "week_description": "შექმენით თქვენი პირველი კვირის გეგმა",
+    "shopping_title": "სია ცარიელია",
+    "shopping_description": "გეგმის შექმნის შემდეგ სია გამოჩნდება",
+    "recipes_title": "რეცეპტები ჩაიტვირთება",
+    "pantry_title": "სამარაგო ცარიელია"
+  },
+  "error": {
+    "generic_title": "რაღაც შეფერხდა",
+    "network_description": "ინტერნეტ კავშირი შეამოწმეთ",
+    "retry": "ხელახლა ცდა"
+  }
+}

@@ -1,5 +1,11 @@
-import TabPlaceholder from '@/components/TabPlaceholder';
+import { useTranslation } from "react-i18next";
+import { EmptyState, Screen } from "../../src/ui";
 
 export default function RecipesScreen() {
-  return <TabPlaceholder title="Recipes" />;
+  const { t } = useTranslation();
+  return (
+    <Screen>
+      <EmptyState title={t("empty.recipes_title")} />
+    </Screen>
+  );
 }

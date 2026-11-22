@@ -1,0 +1,53 @@
+{
+  "common": {
+    "continue": "Continue",
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "done": "Done",
+    "retry": "Retry",
+    "loading": "Loading...",
+    "error": "Error",
+    "unknown_error": "An unexpected error occurred",
+    "partial_price": "Price is partial",
+    "observed_at": "Price observed {{date}}"
+  },
+  "tabs": {
+    "week": "Week",
+    "shopping": "List",
+    "recipes": "Recipes",
+    "pantry": "Pantry",
+    "profile": "Profile"
+  },
+  "onboarding": {
+    "welcome_title": "To the kitchen",
+    "welcome_subtitle": "Your household meal planner",
+    "start": "Get started",
+    "language": "Language"
+  },
+  "suitability": {
+    "NOT_PUBLISHED": "Recipe is not published",
+    "NO_SERVINGS": "Serving count not specified",
+    "COOKING_TIME_TOO_LONG": "Cooking time too long",
+    "EXCLUDED_ALLERGEN": "Excluded allergen: {{name}}",
+    "MISSING_APPLIANCE": "Missing appliance: {{name}}",
+    "EXCLUDED_INGREDIENT": "Excluded ingredient",
+    "DIET_CONFLICT": "Diet conflict: {{name}}",
+    "PRICE_UNKNOWN_REQUIRED_SKU": "Price unknown",
+    "USES_PANTRY": "Uses pantry stock",
+    "SOFT_DISLIKE": "Preferred to avoid"
+  },
+  "empty": {
+    "week_title": "No plan yet",
+    "week_description": "Create your first weekly meal plan",
+    "shopping_title": "Shopping list is empty",
+    "shopping_description": "Your list will appear after creating a plan",
+    "recipes_title": "Recipes loading",
+    "pantry_title": "Pantry is empty"
+  },
+  "error": {
+    "generic_title": "Something went wrong",
+    "network_description": "Please check your internet connection",
+    "retry": "Try again"
+  }
+}
