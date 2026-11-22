@@ -7,3 +7,10 @@ export const CORE_VERSION = "0.0.0";
 export * from "./request";
 export { searchIngredients, normalize, georgianToLatin } from "./text";
 export type { IngredientAlias } from "./types";
+export { validateSchedule, longestCookingGap } from "./planner/schedule-validation";
+export type {
+  ScheduleInput,
+  ScheduleValidation,
+  ScheduleError,
+  ScheduleWarning,
+} from "./planner/schedule-validation";

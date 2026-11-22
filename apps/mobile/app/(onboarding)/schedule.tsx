@@ -1,7 +1,9 @@
 import React from "react";
 import { StyleSheet, Text, View, Pressable, Switch } from "react-native";
 import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { router } from "expo-router";
+import { validateSchedule, type ScheduleValidation } from "@sazra/core";
 import { Screen, Button } from "../../src/ui";
 import { colors, spacing, typography, radius, shadow, minTouchTarget } from "../../src/ui/theme";
 import { useOnboardingStore } from "../../src/store";
@@ -85,19 +87,54 @@ const rowStyles = StyleSheet.create({
   },
 });
 
-/** Longest stretch (in days) with no cooking, around the weekly cycle. 0 when every day is a cooking day. */
-function longestCookingGap(cookingDays: number[]): number {
-  if (cookingDays.length === 0 || cookingDays.length === 7) return cookingDays.length === 7 ? 1 : 0;
-  const sorted = [...cookingDays].sort((a, b) => a - b);
-  let max = sorted[0]! + 7 - sorted[sorted.length - 1]!; // wrap from last cooking day to the first next week
-  for (let i = 1; i < sorted.length; i++) max = Math.max(max, sorted[i]! - sorted[i - 1]!);
-  return max;
+function formatDayRange(days: number[], t: TFunction): string {
+  if (days.length === 0) return "";
+  const sorted = [...days].sort((a, b) => a - b);
+  const isContiguous = sorted.every((d, i) => i === 0 || d === sorted[i - 1]! + 1);
+  if (isContiguous && sorted.length > 1) {
+    return `${t(`onboarding.day_${sorted[0]}`)}-${t(`onboarding.day_${sorted[sorted.length - 1]}`)}`;
+  }
+  return sorted.map((d) => t(`onboarding.day_${d}`)).join(", ");
+}
+
+function validationMessage(
+  v: ScheduleValidation,
+  t: TFunction,
+): { kind: "error" | "warning"; text: string } | null {
+  if (!v.ok && v.error) {
+    switch (v.error.code) {
+      case "NO_EATING":
+        return { kind: "error", text: t("onboarding.err_no_eating") };
+      case "NO_COOKING":
+        return { kind: "error", text: t("onboarding.err_no_cooking") };
+      case "LEFTOVERS_OFF_MISMATCH":
+        return { kind: "error", text: t("onboarding.err_leftovers_off_mismatch") };
+      case "EATING_BEFORE_FIRST_COOK":
+        return {
+          kind: "error",
+          text: t("onboarding.err_eating_before_first_cook", {
+            range: formatDayRange(v.error.uncoveredDays, t),
+            firstCook: t(`onboarding.day_${v.error.firstCookingDay}`),
+          }),
+        };
+    }
+  }
+  if (v.warning?.code === "LONG_GAP") {
+    return { kind: "warning", text: t("onboarding.long_gap_hint") };
+  }
+  return null;
 }
 
 export default function ScheduleScreen() {
   const { t } = useTranslation();
   const { draft, setField } = useOnboardingStore();
-  const longGap = longestCookingGap(draft.cookingDays) >= 4;
+
+  const validation = validateSchedule({
+    eatingDays: draft.eatingDays,
+    cookingDays: draft.cookingDays,
+    leftovers: draft.leftovers,
+  });
+  const message = validationMessage(validation, t);
 
   function toggleDay(field: "eatingDays" | "cookingDays", day: number) {
     const current = draft[field];
@@ -107,8 +144,6 @@ export default function ScheduleScreen() {
       setField(field, [...current, day]);
     }
   }
-
-  const canContinue = draft.eatingDays.length > 0;
 
   return (
     <Screen>
@@ -133,7 +168,6 @@ export default function ScheduleScreen() {
           onToggle={(d) => toggleDay("cookingDays", d)}
           t={t}
         />
-        {longGap && <Text style={styles.hint}>{`💡 ${t("onboarding.long_gap_hint")}`}</Text>}
       </View>
 
       <View style={styles.toggleRow}>
@@ -147,12 +181,24 @@ export default function ScheduleScreen() {
         />
       </View>
 
+      {message && (
+        <Text
+          style={[
+            styles.message,
+            message.kind === "error" ? styles.messageError : styles.messageWarning,
+          ]}
+          accessibilityRole={message.kind === "error" ? "alert" : "text"}
+        >
+          {message.kind === "error" ? `⛔ ${message.text}` : `💡 ${message.text}`}
+        </Text>
+      )}
+
       <View style={styles.spacer} />
 
       <Button
         label={t("onboarding.finish")}
         fullWidth
-        disabled={!canContinue}
+        disabled={!validation.ok}
         onPress={() => router.push("/(onboarding)/kitchen")}
       />
     </Screen>
@@ -177,11 +223,6 @@ const styles = StyleSheet.create({
   section: {
     paddingBottom: spacing.xxl,
   },
-  hint: {
-    marginTop: spacing.sm,
-    fontSize: typography.sizes.sm,
-    color: colors.muted,
-  },
   toggleRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -194,6 +235,18 @@ const styles = StyleSheet.create({
     fontSize: typography.sizes.md,
     fontWeight: typography.weights.medium,
     color: colors.text,
+  },
+  message: {
+    marginTop: spacing.md,
+    fontSize: typography.sizes.sm,
+    fontWeight: typography.weights.medium,
+    lineHeight: 20,
+  },
+  messageError: {
+    color: colors.error,
+  },
+  messageWarning: {
+    color: colors.quick,
   },
   spacer: {
     flex: 1,

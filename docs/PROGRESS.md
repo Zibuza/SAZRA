@@ -104,3 +104,7 @@ Flow: ✕ in shopping mode stores NOT_AVAILABLE with ingredientId → sheet list
 Decisions: exclusion is strict (optional uses of an excluded ingredient also drop a candidate); getAffectedRecipes lists only demanded (non-optional) uses. Normal swaps on unflagged cards are unfiltered but Alert at once if the new dish needs an unavailable ingredient.
 Open: not run on a device yet. WeekView.tsx is 333 lines and SwapSheet.tsx 273 (both were over 200 before), worth splitting. Unavailable events persist after the swap removes the line (harmless; partial note now counts only lines still in the basket).
 WeekView split | WeekView.tsx 333→142 lines: summary card + reprice → WeekSummaryCard.tsx, DayCard/cardsByDate → weekCards.ts, highlight auto-open/scroll → useHighlightScroll.ts. No behavior change; typecheck clean, not run on device. SwapSheet.tsx still 273 (115 are styles).
+
+Schedule-validation | files: core/planner/schedule-validation.ts (+schedule-validation.test.ts), core/index.ts; mobile app/(onboarding)/schedule.tsx, i18n/{ka,en}.json
+validateSchedule(): rule order no-eating → no-cooking → leftovers-off-mismatch → eating-before-first-cook → long-gap warning. Pure, structured result; UI maps codes to i18n (range + first-cook day interpolation, contiguous→"Mon-Thu").
+Tests: 8 passing (T1-T6 as spec'd + long-gap on/off). Continue button disabled on any error; ⛔ red errors / 💡 warning rendered between leftovers toggle and button. Typecheck clean. Not run on device.
