@@ -103,7 +103,7 @@ export default function ScheduleScreen() {
   return (
     <Screen>
       <View style={styles.header}>
-        <Text style={styles.step}>6 / 6</Text>
+        <Text style={styles.step}>6 / 12</Text>
         <Text style={styles.title}>{t("onboarding.schedule_title")}</Text>
       </View>
 
@@ -142,7 +142,7 @@ export default function ScheduleScreen() {
         label={t("onboarding.finish")}
         fullWidth
         disabled={!canContinue}
-        onPress={() => router.replace("/(tabs)")}
+        onPress={() => router.push("/(onboarding)/kitchen")}
       />
     </Screen>
   );

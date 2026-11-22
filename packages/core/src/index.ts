@@ -3,3 +3,7 @@
 // scaffold this exposes only a version marker so the package builds and tests run.
 
 export const CORE_VERSION = "0.0.0";
+
+export * from "./request";
+export { searchIngredients, normalize, georgianToLatin } from "./text";
+export type { IngredientAlias } from "./types";

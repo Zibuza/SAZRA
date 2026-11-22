@@ -1,7 +1,8 @@
 import "../src/i18n";
-import { Stack } from "expo-router";
+import { Stack, router } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
+import { usePlanStore } from "../src/store";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -11,9 +12,31 @@ export const unstable_settings = {
   anchor: "(tabs)",
 };
 
+// zustand-persist's .persist API (not in TS types by default, cast to access)
+type PersistAPI = {
+  persist: {
+    hasHydrated: () => boolean;
+    onFinishHydration: (cb: () => void) => () => void;
+  };
+};
+
 export default function RootLayout() {
   useEffect(() => {
-    SplashScreen.hideAsync();
+    const store = usePlanStore as unknown as PersistAPI;
+
+    function redirect() {
+      SplashScreen.hideAsync();
+      if (!usePlanStore.getState().savedPlan) {
+        router.replace("/(onboarding)");
+      }
+    }
+
+    if (store.persist.hasHydrated()) {
+      redirect();
+    } else {
+      const unsub = store.persist.onFinishHydration(redirect);
+      return unsub;
+    }
   }, []);
 
   return (

@@ -3,9 +3,8 @@
   "compilerOptions": {
     "strict": true,
     "paths": {
-      "@/*": [
-        "./*"
-      ]
+      "@/*": ["./*"],
+      "@sazra/core": ["../../packages/core/src/index.ts"]
     }
   },
   "include": [

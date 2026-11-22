@@ -18,6 +18,12 @@ export default function OnboardingLayout() {
       <Stack.Screen name="household" options={{ title: "" }} />
       <Stack.Screen name="meals" options={{ title: "" }} />
       <Stack.Screen name="schedule" options={{ title: "" }} />
+      <Stack.Screen name="kitchen" options={{ title: "" }} />
+      <Stack.Screen name="diet" options={{ title: "" }} />
+      <Stack.Screen name="allergies" options={{ title: "" }} />
+      <Stack.Screen name="dislikes" options={{ title: "" }} />
+      <Stack.Screen name="budget" options={{ title: "" }} />
+      <Stack.Screen name="review" options={{ title: "" }} />
     </Stack>
   );
 }
