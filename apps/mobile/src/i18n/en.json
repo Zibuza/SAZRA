@@ -222,6 +222,7 @@
     "summary_cooking": "{{days}} cooking days · {{hours}} h · avg {{avg}} min · {{recipes}} recipes",
     "days_covered": "{{covered}} / {{total}} days covered",
     "no_meal_planned": "No meal planned for this day",
+    "meal_count": "{{count}} meals",
     "reprice": "Reprice basket"
   },
   "recipe": {

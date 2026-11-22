@@ -11,7 +11,7 @@ export default function WeekScreen() {
   if (!savedPlan) return <Redirect href="/(onboarding)" />;
 
   return (
-    <Screen scroll={false} edges={["left", "right", "bottom"]}>
+    <Screen scroll={false} edges={["top", "left", "right", "bottom"]}>
       <WeekView />
     </Screen>
   );

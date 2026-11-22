@@ -24,7 +24,7 @@ export function Screen({ children, scroll = true, style, edges }: ScreenProps) {
   );
 
   return (
-    <SafeAreaView style={styles.safe} edges={edges ?? ["top", "bottom", "left", "right"]}>
+    <SafeAreaView style={styles.safe} edges={edges ?? ["bottom", "left", "right"]}>
       {inner}
     </SafeAreaView>
   );

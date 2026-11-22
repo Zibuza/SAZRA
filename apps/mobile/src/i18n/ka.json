@@ -229,6 +229,7 @@
     "summary_cooking": "{{days}} სამზარეულო დღე · {{hours}} სთ · საშუალოდ {{avg}} წთ · {{recipes}} რეცეპტი",
     "days_covered": "{{covered}} / {{total}} დღე დაფარულია",
     "no_meal_planned": "ამ დღეს საჭმელი არ არის დაგეგმილი",
+    "meal_count": "{{count}} კერძი",
     "reprice": "ფასების განახლება"
   },
   "recipe": {

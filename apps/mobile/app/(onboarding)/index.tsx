@@ -1,10 +1,9 @@
 import React from "react";
-import { StyleSheet, Text, View, Pressable } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { Image, StyleSheet, Text, View, Pressable } from "react-native";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
 import { Screen, Button } from "../../src/ui";
-import { colors, spacing, typography, radius, shadow } from "../../src/ui/theme";
+import { colors, spacing, typography, radius } from "../../src/ui/theme";
 import { useOnboardingStore } from "../../src/store";
 import i18n from "../../src/i18n";
 import type { Language } from "../../src/i18n";
@@ -24,14 +23,15 @@ export default function WelcomeScreen() {
   }
 
   return (
-    <Screen scroll={false}>
+    <Screen scroll={false} edges={["top", "bottom", "left", "right"]}>
       <View style={styles.spacerTop} />
 
       <View style={styles.hero}>
-        <View style={styles.logoBadge}>
-          <Ionicons name="restaurant" size={56} color={colors.accent} />
-        </View>
-        <Text style={styles.appName}>SAZRA</Text>
+        <Image
+          source={require("../../assets/images/sazra-logo.png")}
+          style={styles.logo}
+          resizeMode="contain"
+        />
         <Text style={styles.subtitle}>{t("onboarding.welcome_subtitle")}</Text>
         <View style={styles.langRow}>
           {LANGUAGES.map((l) => (
@@ -69,21 +69,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: spacing.lg,
   },
-  logoBadge: {
-    width: 112,
-    height: 112,
-    borderRadius: radius.full,
-    backgroundColor: colors.softBg,
-    alignItems: "center",
-    justifyContent: "center",
+  logo: {
+    width: 200,
+    height: 120,
     marginBottom: spacing.md,
-    ...shadow.card,
-  },
-  appName: {
-    fontSize: 40,
-    fontWeight: typography.weights.bold,
-    color: colors.accent,
-    letterSpacing: 4,
   },
   subtitle: {
     fontSize: typography.sizes.lg,
