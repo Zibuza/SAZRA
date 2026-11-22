@@ -44,6 +44,13 @@ function cardsByDate(revision: PlanRevision): Map<string, DayCard[]> {
         type: m.type, cookDate: m.cookDate,
       });
     }
+    // Cook-only days have no eating meals (m.date never equals the cook date), so their slots stay
+    // empty. Fall back to showing the cook slots directly so the cooking day is never silently blank.
+    for (const s of revision.cookSlots) {
+      if ((map.get(s.date) ?? []).length === 0) {
+        add(s.date, { key: `${s.date}-${s.mealType}-${s.recipeId}`, slot: s, swapSlot: s, type: s.type ?? "fresh" });
+      }
+    }
   } else {
     for (const s of revision.cookSlots) add(s.date, { key: `${s.date}-${s.mealType}-${s.recipeId}`, slot: s, swapSlot: s });
   }
