@@ -1,6 +1,6 @@
 import React from "react";
 import { StyleSheet, Text, View, Pressable } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
 import { Screen, Button } from "../../src/ui";
@@ -12,17 +12,17 @@ type ApplianceKey = keyof OnboardingDraft["kitchen"];
 
 interface ApplianceCard {
   key: ApplianceKey;
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: keyof typeof MaterialCommunityIcons.glyphMap;
   selectedBg: string;
 }
 
 const APPLIANCES: ApplianceCard[] = [
-  { key: "stove",    icon: "flame-outline",           selectedBg: "#FFEDD5" },
-  { key: "oven",     icon: "grid-outline",            selectedBg: "#FEE2E2" },
-  { key: "microwave",icon: "tv-outline",              selectedBg: "#DBEAFE" },
-  { key: "fridge",   icon: "file-tray-full-outline",  selectedBg: "#CFFAFE" },
-  { key: "freezer",  icon: "snow-outline",            selectedBg: "#E0E7FF" },
-  { key: "airFryer", icon: "thunderstorm-outline",    selectedBg: "#F3E8FF" },
+  { key: "stove",    icon: "stove",         selectedBg: "#FFEDD5" },
+  { key: "oven",     icon: "toaster-oven",  selectedBg: "#FEE2E2" },
+  { key: "microwave",icon: "microwave",     selectedBg: "#DBEAFE" },
+  { key: "fridge",   icon: "fridge-outline",selectedBg: "#CFFAFE" },
+  { key: "freezer",  icon: "snowflake",     selectedBg: "#E0E7FF" },
+  { key: "airFryer", icon: "fan",           selectedBg: "#F3E8FF" },
 ];
 
 export default function KitchenScreen() {
@@ -54,7 +54,7 @@ export default function KitchenScreen() {
               accessibilityState={{ checked: active }}
               accessibilityLabel={label}
             >
-              <Ionicons name={icon} size={28} color={active ? colors.accent : colors.muted} />
+              <MaterialCommunityIcons name={icon} size={28} color={active ? colors.accent : colors.muted} />
               <Text style={[styles.cardLabel, active && styles.cardLabelActive]}>{label}</Text>
             </Pressable>
           );
