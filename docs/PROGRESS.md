@@ -27,3 +27,5 @@ S3.2 | files: packages/core/src/suitability/evaluate.ts, suitability/codes.ts, s
 Tests: 7 passing (AT-09, AT-11, AT-12, AT-13, AT-14, AT-36, vegetarian DIET_CONFLICT). Typecheck clean. Gates in spec order; unknown SKU allergen status never designated safe. No open issues.
 S3.3 | files: data/recipes/{lobio,ajapsandali,spinach-pkhali,eggplant-with-walnuts,chakhokhbili,ojakhuri,mushroom-chashushuli,chikhirtma,beef-kharcho,mchadi,imeretian-khachapuri,tomato-and-cucumber-salad}.json, data/ingredients.csv (+ing_068 black pepper), data/skus.csv (+sku_091), data/prices/template.csv (+sku_091)
 validate:data passes (68 ingredients, 91 skus, 12 recipes). All DRAFT, reviewedBy empty. Open: reheat schema uses bool not method string — worth revisiting when reheat instructions are added.
+S4.1 | files: packages/core/src/planner/slots.ts, planner/demand.ts, planner/slots.test.ts, planner/demand.test.ts
+Tests: 6 passing (AT-06, AT-07, AT-08, AT-17, AT-57, AT-58). Typecheck clean. Leftover model: cook slots only produce demand; reheated slots add none. No open issues.
