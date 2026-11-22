@@ -35,9 +35,10 @@ interface MealCardProps {
   slot: SerializedCookSlot;
   basketLines: BasketLine[];
   onPress: () => void;
+  onSwap?: () => void;
 }
 
-export function MealCard({ slot, basketLines, onPress }: MealCardProps) {
+export function MealCard({ slot, basketLines, onPress, onSwap }: MealCardProps) {
   const { t, i18n } = useTranslation();
   const isKa = i18n.language === "ka";
   const title = isKa ? slot.recipeTitle_ka : slot.recipeTitle_en;
@@ -61,6 +62,11 @@ export function MealCard({ slot, basketLines, onPress }: MealCardProps) {
           <MoneyText tetri={priceTetri} size="sm" />
         ) : (
           <Text style={styles.priceMissing}>{t("week.price_missing")}</Text>
+        )}
+        {onSwap && (
+          <Pressable onPress={onSwap} style={styles.swapBtn} accessibilityLabel="swap meal">
+            <Text style={styles.swapIcon}>⇄</Text>
+          </Pressable>
         )}
       </View>
     </Pressable>
@@ -97,10 +103,19 @@ const styles = StyleSheet.create({
   bottomRow: {
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "space-between",
   },
   priceMissing: {
     fontSize: typography.sizes.sm,
     color: colors.muted,
     fontStyle: "italic",
+  },
+  swapBtn: {
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xs,
+  },
+  swapIcon: {
+    fontSize: typography.sizes.md,
+    color: colors.accent,
   },
 });

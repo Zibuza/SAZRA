@@ -198,6 +198,16 @@
     "price_contribution": "ფასი გეგმაში",
     "optional": "არასავალდებულო"
   },
+  "swap": {
+    "title": "სადილის შეცვლა",
+    "close": "დახურვა",
+    "undo": "გაუქმება",
+    "apply": "შეცვლა",
+    "loading": "ალტერნატივების ძიება…",
+    "no_alternatives": "ალტერნატივები არ მოიძებნა",
+    "cheaper": "ზოგავს ₾{{amount}}",
+    "pricier": "+₾{{amount}}"
+  },
   "error": {
     "generic_title": "რაღაც შეფერხდა",
     "network_description": "ინტერნეტ კავშირი შეამოწმეთ",

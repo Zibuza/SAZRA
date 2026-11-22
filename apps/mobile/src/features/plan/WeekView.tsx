@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "expo-router";
@@ -8,6 +8,7 @@ import type { WeightProfile } from "../../../../../packages/core/src/planner/sea
 import { Chip, MoneyText, StatusBadge } from "../../ui";
 import { colors, spacing, typography, cardStyle } from "../../ui/theme";
 import { MealCard } from "./MealCard";
+import { SwapSheet } from "./SwapSheet";
 
 const PROFILE_LABELS: Record<WeightProfile, string> = {
   LOWEST_CHECKOUT_COST: "week.cheapest",
@@ -44,6 +45,7 @@ export function WeekView() {
   const selectedIndex = usePlanStore((s) => s.selectedAlternativeIndex);
   const selectAlternative = usePlanStore((s) => s.selectAlternative);
   const revision = usePlanStore((s) => s.currentRevision);
+  const [swapSlot, setSwapSlot] = useState<SerializedCookSlot | null>(null);
 
   if (!revision) return null;
 
@@ -120,11 +122,17 @@ export function WeekView() {
                     params: { recipeId: slot.recipeId, servings: String(slot.servings) },
                   })
                 }
+                onSwap={() => setSwapSlot(slot)}
               />
             ))}
           </View>
         );
       })}
+      <SwapSheet
+        slot={swapSlot}
+        visible={swapSlot !== null}
+        onClose={() => setSwapSlot(null)}
+      />
     </ScrollView>
   );
 }

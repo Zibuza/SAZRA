@@ -198,6 +198,16 @@
     "price_contribution": "Plan cost",
     "optional": "optional"
   },
+  "swap": {
+    "title": "Swap Meal",
+    "close": "Close",
+    "undo": "Undo swap",
+    "apply": "Swap",
+    "loading": "Finding alternatives…",
+    "no_alternatives": "No alternatives found",
+    "cheaper": "saves ₾{{amount}}",
+    "pricier": "+₾{{amount}}"
+  },
   "error": {
     "generic_title": "Something went wrong",
     "network_description": "Please check your internet connection",
