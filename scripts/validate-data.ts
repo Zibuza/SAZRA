@@ -1,6 +1,7 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { validateRecipe } from '../packages/core/src/recipes/validate.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -69,12 +70,47 @@ for (const id of skuIds) {
   if (!templateSkuIds.has(id)) err(`sku ${id} missing from prices/template.csv`);
 }
 
+// Build allergen map from ingredients for recipe validation
+const ingredientAllergenMap = new Map<string, string[]>();
+for (const row of ingredients) {
+  if (!row.id) continue;
+  const allergens = row.allergens ? row.allergens.split(';').filter(Boolean) : [];
+  ingredientAllergenMap.set(row.id, allergens);
+}
+
+// Validate data/recipes/*.json
+const recipesDir = resolve(ROOT, 'data/recipes');
+let recipeCount = 0;
+if (existsSync(recipesDir)) {
+  const files = readdirSync(recipesDir).filter(f => f.endsWith('.json'));
+  for (const file of files) {
+    const filePath = resolve(recipesDir, file);
+    let raw: unknown;
+    try {
+      raw = JSON.parse(readFileSync(filePath, 'utf-8'));
+    } catch (e) {
+      err(`recipes/${file}: invalid JSON — ${(e as Error).message}`);
+      continue;
+    }
+    const result = validateRecipe(raw, {
+      ingredientIds,
+      ingredientAllergens: ingredientAllergenMap,
+    });
+    if (!result.valid) {
+      for (const e of result.errors) {
+        err(`recipes/${file}: ${e}`);
+      }
+    }
+    recipeCount++;
+  }
+}
+
 if (errors > 0) {
   console.error(`\nvalidate:data FAILED — ${errors} error${errors !== 1 ? 's' : ''}`);
   process.exit(1);
 } else {
   console.log(
     `validate:data OK — ${ingredients.length} ingredients, ${skus.length} skus,` +
-    ` ${aliases.length} aliases, ${template.length} template rows`,
+    ` ${aliases.length} aliases, ${template.length} template rows, ${recipeCount} recipes`,
   );
 }

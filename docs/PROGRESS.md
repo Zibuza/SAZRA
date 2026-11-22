@@ -21,3 +21,5 @@ S2.3 | files: packages/core/src/pricing/packs.ts, packages/core/src/pricing/pack
 Tests: 7 passing (AT-18, AT-19, AT-20, mixed-1100g, mixed-900g, AT-21, UNKNOWN). No open issues.
 S2.4 | files: packages/core/src/pricing/status.ts, pricing/basket.ts, pricing/status.test.ts, pricing/basket.test.ts; packs.test.ts type fixes
 Tests: 12 passing (AT-03, AT-26, AT-22, AT-23, AT-25, AT-64, AT-67, 6 status). Typecheck clean.
+S3.1 | files: packages/core/src/recipes/schema.ts, recipes/validate.ts, recipes/recipes.test.ts, scripts/validate-data.ts
+Tests: 10 passing. Acceptance tests: walnut-garnish allergen mismatch, PUBLISHED without reviewedBy, unknown ingredientId. validate-data.ts extended for data/recipes/*.json. No open issues.
