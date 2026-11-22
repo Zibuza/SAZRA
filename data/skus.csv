@@ -1,0 +1,91 @@
+id,ingredient_id,name_en,net_amount,unit,sold_by,sale_increment,allergens,allergen_status
+sku_001,ing_001,Red kidney bean dry 500g,500,g,pack,500,,known
+sku_002,ing_002,Chickpea canned 400g,400,g,pack,400,,known
+sku_003,ing_003,White bean canned 400g,400,g,pack,400,,known
+sku_004,ing_004,Red lentil 500g,500,g,pack,500,,known
+sku_005,ing_005,Chicken thigh tray 1kg,1000,g,pack,1000,,known
+sku_006,ing_006,Chicken breast tray 500g,500,g,pack,500,,known
+sku_007,ing_006,Chicken breast tray 1kg,1000,g,pack,1000,,known
+sku_008,ing_007,Ground beef 500g,500,g,pack,500,,known
+sku_009,ing_007,Ground beef 300g,300,g,pack,300,,known
+sku_010,ing_008,Beef stew 500g,500,g,pack,500,,known
+sku_011,ing_009,Pork stew 500g,500,g,pack,500,,known
+sku_012,ing_010,Canned tuna 160g,160,g,pack,160,fish,known
+sku_013,ing_010,Canned tuna 185g,185,g,pack,185,fish,known
+sku_014,ing_011,Egg 10pcs,10,pcs,pack,10,egg,known
+sku_015,ing_011,Egg 6pcs,6,pcs,pack,6,egg,known
+sku_016,ing_012,Sulguni 500g,500,g,pack,500,dairy,known
+sku_017,ing_012,Sulguni 300g,300,g,pack,300,dairy,known
+sku_018,ing_013,Imeretian cheese 500g,500,g,pack,500,dairy,known
+sku_019,ing_014,Matsoni 500ml,500,ml,pack,500,dairy,known
+sku_020,ing_014,Matsoni 200ml,200,ml,pack,200,dairy,known
+sku_021,ing_014,Matsoni 1000ml,1000,ml,pack,1000,dairy,known
+sku_022,ing_015,Milk 1000ml,1000,ml,pack,1000,dairy,known
+sku_023,ing_016,Butter 200g,200,g,pack,200,dairy,known
+sku_024,ing_017,Onion loose,1,g,weight,50,,known
+sku_025,ing_017,Onion bag 1kg,1000,g,pack,1000,,known
+sku_026,ing_018,Garlic loose,1,g,weight,10,,known
+sku_027,ing_018,Garlic bag 500g,500,g,pack,500,,known
+sku_028,ing_019,Tomato loose,1,g,weight,50,,known
+sku_029,ing_019,Tomato pack 500g,500,g,pack,500,,known
+sku_030,ing_020,Canned tomato 400g,400,g,pack,400,,known
+sku_031,ing_020,Canned tomato 800g,800,g,pack,800,,known
+sku_032,ing_021,Tomato paste tube 70g,70,g,pack,70,,known
+sku_033,ing_021,Tomato paste tube 140g,140,g,pack,140,,known
+sku_034,ing_022,Bell pepper loose,1,g,weight,50,,known
+sku_035,ing_023,Eggplant loose,1,g,weight,100,,known
+sku_036,ing_024,Potato bag 2kg,2000,g,pack,2000,,known
+sku_037,ing_024,Potato bag 1kg,1000,g,pack,1000,,known
+sku_038,ing_025,Carrot bag 1kg,1000,g,pack,1000,,known
+sku_039,ing_025,Carrot loose,1,g,weight,50,,known
+sku_040,ing_026,Celery bunch ~300g,300,g,pack,300,celery,known
+sku_041,ing_027,Zucchini loose,1,g,weight,100,,known
+sku_042,ing_028,Spinach fresh 200g,200,g,pack,200,,known
+sku_043,ing_028,Spinach frozen 400g,400,g,pack,400,,known
+sku_044,ing_029,Mushroom pack 500g,500,g,pack,500,,known
+sku_045,ing_029,Mushroom pack 250g,250,g,pack,250,,known
+sku_046,ing_030,Cucumber loose,1,g,weight,100,,known
+sku_047,ing_031,Spring onion bunch ~80g,80,g,pack,80,,known
+sku_048,ing_032,Ginger loose,1,g,weight,10,,known
+sku_049,ing_033,Apple loose,1,g,weight,100,,known
+sku_050,ing_034,Banana loose,1,g,weight,100,,known
+sku_051,ing_035,Lemon loose,1,g,weight,100,,known
+sku_052,ing_036,Pomegranate seeds 150g,150,g,pack,150,,known
+sku_053,ing_066,Pomegranate loose,1,g,weight,100,,known
+sku_054,ing_037,Wheat flour 1kg,1000,g,pack,1000,gluten,known
+sku_055,ing_037,Wheat flour 2kg,2000,g,pack,2000,gluten,known
+sku_056,ing_038,Cornmeal 1kg,1000,g,pack,1000,,known
+sku_057,ing_039,Spaghetti 500g,500,g,pack,500,gluten,known
+sku_058,ing_040,Pasta penne 500g,500,g,pack,500,gluten,known
+sku_059,ing_041,Pasta small 500g,500,g,pack,500,gluten,known
+sku_060,ing_042,Rice 1kg,1000,g,pack,1000,,known
+sku_061,ing_042,Rice 500g,500,g,pack,500,,known
+sku_062,ing_044,Buckwheat 500g,500,g,pack,500,,known
+sku_063,ing_045,Oats 500g,500,g,pack,500,gluten,unknown
+sku_064,ing_045,Oats 1000g,1000,g,pack,1000,gluten,unknown
+sku_065,ing_046,Sunflower oil 1L,1000,ml,pack,1000,,known
+sku_066,ing_046,Sunflower oil 500ml,500,ml,pack,500,,known
+sku_067,ing_047,Coriander leaf bunch ~50g,50,g,pack,50,,known
+sku_068,ing_048,Coriander seed 50g,50,g,pack,50,,known
+sku_069,ing_049,Basil bunch ~30g,30,g,pack,30,,known
+sku_070,ing_050,Khmeli suneli 25g,25,g,pack,25,celery,unknown
+sku_071,ing_050,Khmeli suneli 50g,50,g,pack,50,celery,unknown
+sku_072,ing_051,Cumin ground 20g,20,g,pack,20,,known
+sku_073,ing_052,Paprika ground 20g,20,g,pack,20,,known
+sku_074,ing_053,Turmeric ground 20g,20,g,pack,20,,known
+sku_075,ing_054,Curry powder 25g,25,g,pack,25,celery;mustard,unknown
+sku_076,ing_055,Chili dried 20g,20,g,pack,20,,known
+sku_077,ing_056,Fenugreek ground 20g,20,g,pack,20,,known
+sku_078,ing_057,Rosemary dried 15g,15,g,pack,15,,known
+sku_079,ing_058,Vinegar 500ml,500,ml,pack,500,,known
+sku_080,ing_059,Sugar 1kg,1000,g,pack,1000,,known
+sku_081,ing_060,Baking soda 200g,200,g,pack,200,,known
+sku_082,ing_061,Tkemali sauce 500ml,500,ml,pack,500,,known
+sku_083,ing_062,Soy sauce 200ml,200,ml,pack,200,soy;gluten,known
+sku_084,ing_063,Walnut shelled 200g,200,g,pack,200,walnut,known
+sku_085,ing_063,Walnut shelled 500g,500,g,pack,500,walnut,known
+sku_086,ing_063,Walnut shelled 100g,100,g,pack,100,walnut,known
+sku_087,ing_064,Salt 1kg,1000,g,pack,1000,,known
+sku_088,ing_065,Red wine 750ml,750,ml,pack,750,,known
+sku_089,ing_067,Canned kidney bean 400g,400,g,pack,400,,known
+sku_090,ing_028,Spinach frozen 300g,300,g,pack,300,,known

@@ -13,3 +13,5 @@ S1.2 | files: packages/core/src/money.ts, packages/core/src/units.ts, packages/c
 Tests: 36 passing (money 27, units 9). Typecheck clean. No open issues.
 S1.3 | files: packages/core/src/types.ts, supabase/migrations/0001_catalog.sql, supabase/seed.sql
 Typecheck clean. Seed: Tbilisi / Nikora / Vazha-Pshavela branch. Apply migration+seed in Supabase SQL editor manually.
+S2.1 | files: data/ingredients.csv (67), data/aliases.csv (225), data/skus.csv (90), data/prices/template.csv (90), scripts/validate-data.ts
+Tests: npm run validate:data passes. Pack sizes are guesses — verify in store before Day 6. Georgian spellings need manual review.

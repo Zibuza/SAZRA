@@ -1,0 +1,226 @@
+ingredient_id,locale,alias
+ing_001,ka,ლობიო
+ing_001,en,lobio
+ing_001,en,red kidney bean
+ing_001,ru,лобио
+ing_001,lat,lobio
+ing_002,ka,ნუტი
+ing_002,en,nuti
+ing_002,en,garbanzo
+ing_002,ru,нут
+ing_003,ka,თეთრი ლობიო
+ing_003,en,white bean
+ing_003,ru,белая фасоль
+ing_004,ka,ოსპი
+ing_004,en,ospi
+ing_004,en,red lentil
+ing_004,ru,красная чечевица
+ing_005,ka,ბარკალი
+ing_005,en,chicken thigh
+ing_005,ru,куриное бедро
+ing_006,ka,მკერდი
+ing_006,en,chicken breast
+ing_006,ru,куриная грудка
+ing_007,ka,ფარში
+ing_007,en,minced beef
+ing_007,ru,фарш говяжий
+ing_008,ka,საქონლის
+ing_008,en,beef
+ing_008,ru,говядина
+ing_009,ka,ღორი
+ing_009,en,pork
+ing_009,ru,свинина
+ing_010,ka,თინუსი
+ing_010,en,tuna
+ing_010,ru,тунец
+ing_011,ka,კვერცხი
+ing_011,en,kvercxi
+ing_011,ru,яйцо
+ing_012,ka,სულგუნი
+ing_012,en,sulguni
+ing_012,ru,сулгуни
+ing_012,lat,sulguni
+ing_013,ka,ყველი
+ing_013,en,imeruli kveli
+ing_013,en,imeritian cheese
+ing_013,ru,имеретинский сыр
+ing_014,ka,მაწონი
+ing_014,en,matsoni
+ing_014,en,georgian yogurt
+ing_014,ru,мацони
+ing_014,lat,matsoni
+ing_015,ka,რძე
+ing_015,en,rdze
+ing_015,ru,молоко
+ing_016,ka,კარაქი
+ing_016,en,karaki
+ing_016,ru,сливочное масло
+ing_017,ka,ხახვი
+ing_017,en,xaxvi
+ing_017,ru,лук
+ing_018,ka,ნიორი
+ing_018,en,niori
+ing_018,ru,чеснок
+ing_019,ka,პომიდორი
+ing_019,en,pomidori
+ing_019,ru,помидор
+ing_020,ka,კონსერვირებული პომიდორი
+ing_020,en,tinned tomato
+ing_020,ru,консервированные помидоры
+ing_021,ka,პომიდვრის პასტა
+ing_021,en,tomato puree
+ing_021,ru,томатная паста
+ing_022,ka,წიწაკა
+ing_022,en,wiwaka
+ing_022,en,sweet pepper
+ing_022,ru,болгарский перец
+ing_023,ka,ბადრიჯანი
+ing_023,en,badriani
+ing_023,ru,баклажан
+ing_024,ka,კარტოფილი
+ing_024,en,kartopili
+ing_024,ru,картофель
+ing_025,ka,სტაფილო
+ing_025,en,stapilo
+ing_025,ru,морковь
+ing_026,ka,ნიახური
+ing_026,en,niaxuri
+ing_026,ru,сельдерей
+ing_027,ka,კაბაჩოკი
+ing_027,en,kabachoki
+ing_027,ru,кабачок
+ing_028,ka,ისპანახი
+ing_028,en,ispanaxi
+ing_028,ru,шпинат
+ing_029,ka,სოკო
+ing_029,en,soko
+ing_029,en,champignon
+ing_029,ru,грибы
+ing_030,ka,კიტრი
+ing_030,en,kitri
+ing_030,ru,огурец
+ing_031,ka,მწვანე ხახვი
+ing_031,en,mwvane xaxvi
+ing_031,ru,зелёный лук
+ing_032,ka,კოჭა
+ing_032,en,kocha
+ing_032,ru,имбирь
+ing_033,ka,ვაშლი
+ing_033,en,vashli
+ing_033,ru,яблоко
+ing_034,ka,ბანანი
+ing_034,en,banani
+ing_034,ru,банан
+ing_035,ka,ლიმონი
+ing_035,en,limoni
+ing_035,ru,лимон
+ing_036,ka,ბროწეულის მარცვლები
+ing_036,en,broweuli martvlebi
+ing_036,ru,зёрна граната
+ing_037,ka,ფქვილი
+ing_037,en,pkvili
+ing_037,en,flour
+ing_037,ru,пшеничная мука
+ing_038,ka,სიმინდის ფქვილი
+ing_038,en,mchadi flour
+ing_038,en,corn flour
+ing_038,ru,кукурузная мука
+ing_039,ka,სპაგეტი
+ing_039,en,spageti
+ing_039,ru,спагетти
+ing_040,ka,პენე
+ing_040,en,pene
+ing_040,ru,пенне
+ing_041,ka,მაკარონი
+ing_041,en,makaroni
+ing_041,ru,макароны
+ing_042,ka,ბრინჯი
+ing_042,en,brinji
+ing_042,ru,рис
+ing_043,ka,ბრინჯი მოხარშული
+ing_043,en,brinji moxarshuli
+ing_043,ru,варёный рис
+ing_044,ka,წიწიბურა
+ing_044,en,wiwibura
+ing_044,ru,гречка
+ing_044,lat,tsitsibura
+ing_045,ka,შვრია
+ing_045,en,shvria
+ing_045,ru,овсянка
+ing_046,ka,ზეთი
+ing_046,en,zeti
+ing_046,ru,подсолнечное масло
+ing_047,ka,კინძი
+ing_047,en,kinzi
+ing_047,en,cilantro
+ing_047,ru,кинза
+ing_047,lat,kindzi
+ing_048,ka,კინძის თესლი
+ing_048,en,kinzis tesli
+ing_048,ru,семена кинзы
+ing_049,ka,რეჰანი
+ing_049,en,rehani
+ing_049,ru,базилик
+ing_050,ka,ხმელი სუნელი
+ing_050,en,khmeli suneli
+ing_050,en,khmeli-suneli
+ing_050,ru,хмели-сунели
+ing_050,lat,khmeli suneli
+ing_051,ka,კამა
+ing_051,en,kama
+ing_051,ru,зира
+ing_052,ka,პაპრიკა
+ing_052,en,paprika
+ing_052,ru,паприка
+ing_053,ka,კურკუმა
+ing_053,en,kurkuma
+ing_053,ru,куркума
+ing_054,ka,კარი
+ing_054,en,kari
+ing_054,ru,карри
+ing_055,ka,ცხარე წიწაკა
+ing_055,en,cxare wiwaka
+ing_055,en,hot pepper
+ing_055,ru,перец острый
+ing_056,ka,უცხო სუნელი
+ing_056,en,utxo suneli
+ing_056,en,blue fenugreek
+ing_056,ru,пажитник
+ing_056,lat,utskho suneli
+ing_057,ka,როზმარინი
+ing_057,en,rozmarini
+ing_057,ru,розмарин
+ing_058,ka,ძმარი
+ing_058,en,dzmari
+ing_058,ru,уксус
+ing_059,ka,შაქარი
+ing_059,en,shakari
+ing_059,ru,сахар
+ing_060,ka,სოდა
+ing_060,en,soda
+ing_060,ru,пищевая сода
+ing_061,ka,ტყემლი
+ing_061,en,tkhemali
+ing_061,en,tkemali
+ing_061,ru,ткемали
+ing_061,lat,tkemali
+ing_062,ka,სოიოს სოუსი
+ing_062,en,soios sousi
+ing_062,ru,соевый соус
+ing_063,ka,კაკალი
+ing_063,en,kakali
+ing_063,en,georgian walnut
+ing_063,ru,грецкий орех
+ing_064,ka,მარილი
+ing_064,en,marili
+ing_064,ru,соль
+ing_065,ka,ღვინო
+ing_065,en,ghvino
+ing_065,ru,красное вино
+ing_066,ka,ბროწეული
+ing_066,en,broweuli
+ing_066,en,pomegranate
+ing_066,ru,гранат
+ing_067,ka,კონსერვ. ლობიო
+ing_067,en,canned beans
+ing_067,ru,консервированная фасоль
