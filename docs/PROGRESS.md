@@ -19,3 +19,5 @@ S2.2 | files: packages/core/src/text.ts, packages/core/src/text.test.ts
 Tests: 19 passing (normalize, georgianToLatin, searchIngredients). AT-55 passes for ka/en/ru/padded queries. No open issues.
 S2.3 | files: packages/core/src/pricing/packs.ts, packages/core/src/pricing/packs.test.ts
 Tests: 7 passing (AT-18, AT-19, AT-20, mixed-1100g, mixed-900g, AT-21, UNKNOWN). No open issues.
+S2.4 | files: packages/core/src/pricing/status.ts, pricing/basket.ts, pricing/status.test.ts, pricing/basket.test.ts; packs.test.ts type fixes
+Tests: 12 passing (AT-03, AT-26, AT-22, AT-23, AT-25, AT-64, AT-67, 6 status). Typecheck clean.

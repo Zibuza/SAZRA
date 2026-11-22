@@ -35,7 +35,7 @@ it("AT-18: 2 × 500 g packs cover 700 g at 840 tetri", () => {
   const result = cheapestPacks(700, [opt(sku, 420)]);
   expect(result.status).toBe("PRICED");
   if (result.status !== "PRICED") return;
-  expect(result.totalTetri).toBe(840);
+  expect((result as import("./packs").PackSolution).totalTetri).toBe(840);
   const lines = (result as { lines: Array<{ skuId: string; packCount: number }> }).lines;
   expect(lines).toHaveLength(1);
   expect(lines[0]!.packCount).toBe(2);
@@ -70,7 +70,7 @@ it("mixed sizes 1100 g: 3 × 400 g (900 tetri) beats 1 kg + 400 g (950)", () => 
   const result = cheapestPacks(1100, [opt(s400, 300), opt(s1kg, 650)]);
   expect(result.status).toBe("PRICED");
   if (result.status !== "PRICED") return;
-  expect(result.totalTetri).toBe(900);
+  expect((result as import("./packs").PackSolution).totalTetri).toBe(900);
 });
 
 // Same packs, 900 g needed: 1 kg (650) cheaper than 3 × 400 g (900)
@@ -80,7 +80,7 @@ it("mixed sizes 900 g: 1 × 1 kg (650 tetri) beats 3 × 400 g (900)", () => {
   const result = cheapestPacks(900, [opt(s400, 300), opt(s1kg, 650)]);
   expect(result.status).toBe("PRICED");
   if (result.status !== "PRICED") return;
-  expect(result.totalTetri).toBe(650);
+  expect((result as import("./packs").PackSolution).totalTetri).toBe(650);
 });
 
 // AT-21: loose tomatoes at 3.50 GEL/kg (350 tetri/1000 g), need 800 g, increment 50 g
@@ -99,5 +99,5 @@ it("AT-21: weight-sold tomatoes 800 g → expected 280 tetri with 10% range", ()
 it("no options → UNKNOWN status, totalTetri null", () => {
   const result = cheapestPacks(500, []);
   expect(result.status).toBe("UNKNOWN");
-  expect(result.totalTetri).toBeNull();
+  expect((result as import("./packs").UnknownSolution).totalTetri).toBeNull();
 });
