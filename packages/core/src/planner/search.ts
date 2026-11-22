@@ -1,55 +1,19 @@
-import { householdServings } from "./slots";
 import { fitsBudget } from "./budget";
 import { buildRecipeIndex } from "./search-index";
-import { PackCoster } from "./search-cost";
 import { PROFILES } from "./search-score";
 import { runBeam } from "./search-beam";
-import type { SearchContext, SearchSlot } from "./search-beam";
+import { buildContext } from "./search-context";
+import { spanNotes } from "./search-spans";
 import { finalizePlan } from "./search-finalize";
 import type { GeneratePlansRequest, GeneratePlansResult, PlanOption, WeightProfile } from "./search-types";
-import { DEFAULT_CONFIG, MEAL_ORDER } from "./search-types";
 
 export type {
   WeightProfile, SearchConfig, PlanOption, PlannedMeal, UnfilledSlot, UnfilledReason,
   GeneratePlansRequest, GeneratePlansResult, FailureReason,
+  MealSlotType, PlanCookSlot, CookingSpan, PlanDay, PlanSummary, PlanNote,
 } from "./search-types";
 
 const PROFILE_ORDER: WeightProfile[] = ["LOWEST_CHECKOUT_COST", "LOWEST_COOKING_EFFORT", "MORE_VARIETY"];
-const DAY_MS = 86_400_000;
-
-function buildContext(req: GeneratePlansRequest, index: ReturnType<typeof buildRecipeIndex>): SearchContext {
-  const dates = [...new Set(req.dates)].sort();
-  const cooking = req.cookingDates ?? dates;
-  const all = [...dates, ...cooking].sort();
-  const base = Date.parse(all[0]!);
-  const offset = (d: string) => Math.round((Date.parse(d) - base) / DAY_MS);
-  const days = offset(all[all.length - 1]!) + 1;
-  const dateOf = Array.from({ length: days }, (_, i) => new Date(base + i * DAY_MS).toISOString().slice(0, 10));
-
-  const isCookDay = new Array<boolean>(days).fill(false);
-  for (const d of cooking) isCookDay[offset(d)] = true;
-  const lastCookBefore: number[] = [];
-  let last = -1;
-  for (let d = 0; d < days; d++) {
-    lastCookBefore.push(last);
-    if (isCookDay[d]) last = d;
-  }
-
-  const mealTypes = MEAL_ORDER.filter((m) => req.mealTypes.includes(m));
-  const slots: SearchSlot[] = dates.flatMap((date) => mealTypes.map((mealType) => ({ day: offset(date), date, mealType })));
-  const strict = req.budgetMode === "strict";
-  return {
-    slots, days, dateOf, index,
-    coster: new PackCoster(req, index.ingredientIds),
-    isCookDay, lastCookBefore,
-    hasFridge: req.household.hasFridge,
-    leftovers: req.leftovers ?? req.household.hasFridge,
-    ceiling: strict ? req.budgetTetri - (req.contingencyTetri ?? 0) : null,
-    servings: householdServings(req.household),
-    portableLunch: req.portableLunch === true,
-    config: { ...DEFAULT_CONFIG, ...req.config },
-  };
-}
 
 /** most meals first, then a fully priced basket, then the lowest known subtotal */
 function better(a: PlanOption, b: PlanOption): boolean {
@@ -64,9 +28,10 @@ export function generatePlans(req: GeneratePlansRequest): GeneratePlansResult {
   const index = buildRecipeIndex(req);
   const failureReasons = index.failureReasons;
   if (index.eligibleCount === 0) {
-    return { plans: [], warnings: ["NO_SAFE_FEASIBLE_PLAN"], failureReasons, cheapestTotalTetri: null };
+    return { plans: [], warnings: ["NO_SAFE_FEASIBLE_PLAN"], failureReasons, cheapestTotalTetri: null, notes: [] };
   }
   const ctx = buildContext(req, index);
+  const notes = spanNotes(ctx.layout, index, ctx.storage, req.household.hasFridge);
   const contingency = req.contingencyTetri ?? 0;
 
   const all = PROFILE_ORDER.map((profile) => {
@@ -77,16 +42,16 @@ export function generatePlans(req: GeneratePlansRequest): GeneratePlansResult {
   const plans = all.filter(
     (p) => p.meals.length > 0 && (ctx.ceiling === null || fitsBudget(p.basket.completeTotalTetri, req.budgetTetri, contingency)),
   );
-  const warnings: string[] = [];
+  const warnings: string[] = notes.map((n) => n.code);
   if (all.some((p) => p.warnings.includes("SEARCH_TIMEOUT"))) warnings.push("SEARCH_TIMEOUT");
 
   if (plans.length === 0) {
     if (ctx.ceiling !== null) {
       const soft = generatePlans({ ...req, budgetMode: "soft" });
-      return { plans: [], warnings: [...warnings, "BUDGET_NOT_FEASIBLE"], failureReasons, cheapestTotalTetri: soft.cheapestTotalTetri };
+      return { plans: [], warnings: [...warnings, "BUDGET_NOT_FEASIBLE"], failureReasons, cheapestTotalTetri: soft.cheapestTotalTetri, notes };
     }
     const reasons = [...new Set(all.flatMap((p) => p.warnings))];
-    return { plans: [], warnings: [...reasons, "NO_SAFE_FEASIBLE_PLAN"], failureReasons, cheapestTotalTetri: null };
+    return { plans: [], warnings: [...warnings, ...reasons, "NO_SAFE_FEASIBLE_PLAN"], failureReasons, cheapestTotalTetri: null, notes };
   }
 
   // the cheapest option adopts any cheaper equally-filled plan another profile found
@@ -103,5 +68,5 @@ export function generatePlans(req: GeneratePlansRequest): GeneratePlansResult {
     warnings.push("BUDGET_NOT_FEASIBLE");
     for (const p of plans) p.budget = { ...p.budget, status: "BUDGET_NOT_FEASIBLE" };
   }
-  return { plans, warnings, failureReasons, cheapestTotalTetri: cheapest.basket.knownSubtotalTetri };
+  return { plans, warnings, failureReasons, cheapestTotalTetri: cheapest.basket.knownSubtotalTetri, notes };
 }

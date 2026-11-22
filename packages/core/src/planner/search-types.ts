@@ -21,14 +21,65 @@ export interface SearchConfig {
 
 export const DEFAULT_CONFIG: SearchConfig = { beamWidth: 8, maxIterations: 200_000, timeBudgetMs: 1200 };
 
+/** fresh = cooked on a cooking day and eaten that day; quick = no-cook or quick breakfast made that day;
+ * leftover = eaten on a later day than it was cooked */
+export type MealSlotType = "fresh" | "leftover" | "quick";
+
 /** One eaten meal. kind "cook" = first time the batch is eaten, "leftover" = reheated later. */
 export interface PlannedMeal {
   date: string;
   mealType: MealType;
   recipeId: string;
   kind: "cook" | "leftover";
+  type: MealSlotType;
   /** date the batch was cooked (or assembled, for no-cook recipes) */
   cookDate: string;
+  /** the cook slot this meal is eaten from */
+  cookSlotId: string;
+  /** set for leftovers only: the cooking slot the food was prepared in */
+  sourceCookSlotId?: string;
+  /** servings the source batch is cooked at (servings per meal x meals it feeds) */
+  scaledServings: number;
+}
+
+/** One cooked batch: date = cook date, servings = all meals it feeds */
+export interface PlanCookSlot extends CookSlot {
+  id: string;
+  type: "fresh" | "quick";
+  /** eating dates this batch feeds */
+  feeds: string[];
+}
+
+export interface CookingSpan {
+  cookDate: string;
+  /** eating dates fed by this cooking day, cooking day first */
+  dates: string[];
+  days: number;
+}
+
+export interface PlanDay {
+  date: string;
+  isCookingDay: boolean;
+  /** active minutes of every batch cooked or assembled this day; leftovers add 0 */
+  estimatedCookingMinutes: number;
+  /** comma-joined eating dates this cooking day feeds; "" on other days */
+  spans: string;
+}
+
+export interface PlanSummary {
+  totalCookingDays: number;
+  totalCookingMinutes: number;
+  /** minutes / 60, one decimal */
+  totalCookingHours: number;
+  avgCookingMinutesPerCookingDay: number;
+  distinctRecipes: number;
+}
+
+export interface PlanNote {
+  code: string;
+  message: string;
+  cookDate?: string;
+  dates?: string[];
 }
 
 export type UnfilledReason =
@@ -46,8 +97,11 @@ export interface UnfilledSlot {
 export interface PlanOption {
   profile: WeightProfile;
   /** one per cooked batch: date = cook date, servings = all meals it feeds */
-  cookSlots: CookSlot[];
+  cookSlots: PlanCookSlot[];
   meals: PlannedMeal[];
+  days: PlanDay[];
+  spans: CookingSpan[];
+  summary: PlanSummary;
   unfilledSlots: UnfilledSlot[];
   demands: IngredientDemand[];
   basket: BasketResult;
@@ -69,8 +123,10 @@ export interface GeneratePlansRequest {
   contingencyTetri?: number;
   /** days the household cooks; default = every date */
   cookingDates?: string[];
-  /** allow reheated leftovers; default = household.hasFridge */
+  /** allow reheated leftovers; always off without a fridge. Default true */
   leftovers?: boolean;
+  /** soft limit on active cooking minutes per cooking day (not per meal) */
+  maxCookMinutesPerDay?: number;
   /** "strict": budget - contingency is an absolute ceiling during search. Default "soft". */
   budgetMode?: "soft" | "strict";
   /** prefer portable recipes at lunch */
@@ -90,6 +146,8 @@ export interface GeneratePlansResult {
   failureReasons: FailureReason[];
   /** cheapest complete-as-possible basket found (known subtotal), null when no plan */
   cheapestTotalTetri: number | null;
+  /** explanations for cooking-rhythm warnings */
+  notes: PlanNote[];
 }
 
 export const MEAL_ORDER: MealType[] = ["breakfast", "lunch", "dinner", "snack"];

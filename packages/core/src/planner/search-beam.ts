@@ -6,6 +6,7 @@ import type { Weights } from "./search-score";
 import { moveScore, EMPTY_PENALTY } from "./search-score";
 import type { BeamState, Move } from "./search-state";
 import { initialState, marginalCost, dayView, applyMove } from "./search-state";
+import type { SpanLayout } from "./search-spans";
 
 export interface SearchSlot {
   day: number;
@@ -19,18 +20,25 @@ export interface SearchContext {
   /** calendar offset -> ISO date */
   dateOf: string[];
   index: RecipeIndex;
+  layout: SpanLayout;
   coster: PackCoster;
   isCookDay: boolean[];
-  /** latest cooking day strictly before d, or -1 */
-  lastCookBefore: number[];
-  hasFridge: boolean;
-  leftovers: boolean;
+  /** cooking day of the span that feeds day d (latest cooking day <= d), or -1 */
+  spanOf: number[];
+  /** per cooking day: calendar days its span covers (cook day through last eating day) */
+  spanLen: number[];
+  /** fridge present and leftovers allowed: food may be eaten after the day it is made */
+  storage: boolean;
+  maxCookMin: number | null;
   /** null = soft budget; otherwise the absolute ceiling in tetri */
   ceiling: number | null;
   servings: number;
   portableLunch: boolean;
   config: SearchConfig;
 }
+
+/** breakfast this quick is made fresh even on a non-cooking day */
+export const QUICK_BREAKFAST_MIN = 15;
 
 function expand(ctx: SearchContext, w: Weights, s: BeamState, parent: number, slotIdx: number, out: Move[]): number {
   const { day, mealType } = ctx.slots[slotIdx]!;
@@ -56,6 +64,8 @@ function expand(ctx: SearchContext, w: Weights, s: BeamState, parent: number, sl
       proteinSeen: s.proteinSeen.has(r.protein),
       hardOnCookDay: s.dayHard[cookDay]! > 0,
       portableLunch: ctx.portableLunch,
+      cookDayMinutes: s.dayMin[cookDay]!,
+      overLimit: batch < 0 && ctx.maxCookMin !== null && s.dayMin[cookDay]! + r.recipe.activeMin > ctx.maxCookMin,
     });
     out.push({
       parent, order: order++, score: s.score + delta, r, batch, cookDay,
@@ -63,22 +73,28 @@ function expand(ctx: SearchContext, w: Weights, s: BeamState, parent: number, sl
     });
   };
 
-  // new batch: cooked today, assembled today (no-cook), or batch-cooked on the last cooking day
+  const sd = ctx.spanOf[day]!;
+  const cookedOnSpanDay = new Set<number>();
+  for (const b of s.batches) if (b.cookDay === sd) cookedOnSpanDay.add(b.r.idx);
+
+  // new batch: made today (cooking day, no-cook, quick breakfast) or cooked ahead on the span's cooking day
   for (const r of candidates) {
     if (s.count[r.idx]! >= w.cap || day - s.lastDay[r.idx]! < 2) continue;
+    const quick = r.noCook || (mealType === "breakfast" && r.recipe.activeMin <= QUICK_BREAKFAST_MIN);
     let cookDay = -1;
-    if (r.noCook || ctx.isCookDay[day]) cookDay = day;
-    else {
-      const d = ctx.lastCookBefore[day]!;
-      if (d >= 0 && ctx.hasFridge && day - d <= r.recipe.fridgeDays) cookDay = d;
-    }
-    if (cookDay >= 0) push(r, -1, cookDay);
+    if (ctx.isCookDay[day] || quick) cookDay = day;
+    else if (ctx.storage && sd >= 0 && day - sd <= r.recipe.fridgeDays) cookDay = sd;
+    if (cookDay < 0) continue;
+    if (cookDay === sd && cookedOnSpanDay.has(r.idx)) continue; // eat that batch again instead
+    // a dish cooked on a cooking day must keep for the whole span it feeds
+    if (ctx.storage && !quick && ctx.isCookDay[cookDay] && r.recipe.fridgeDays < ctx.spanLen[cookDay]! - 1) continue;
+    push(r, -1, cookDay);
   }
-  // reheat an open batch
-  if (ctx.leftovers && ctx.hasFridge) {
+  // eat a batch cooked on this span's cooking day again (next day or later, within fridgeDays)
+  if (ctx.storage && sd >= 0) {
     for (let b = 0; b < s.batches.length; b++) {
       const { r, cookDay } = s.batches[b]!;
-      if (s.count[r.idx]! >= w.cap || day - s.lastDay[r.idx]! < 2) continue;
+      if (cookDay !== sd || s.count[r.idx]! >= w.cap || day <= s.lastDay[r.idx]!) continue;
       if (day - cookDay > r.recipe.fridgeDays || !r.recipe.mealSlots.includes(mealType)) continue;
       push(r, b, cookDay);
     }

@@ -36,6 +36,8 @@ export interface BeamState {
   lastDay: Int16Array;
   batches: Batch[];
   dayHard: Uint8Array;
+  /** active cooking minutes already planned per calendar day */
+  dayMin: Uint16Array;
   day: number;
   prevCuisines: string[];
   curCuisines: string[];
@@ -64,7 +66,7 @@ export function initialState(recipes: number, ingredients: number, days: number)
   return {
     score: 0, filled: 0, distinct: 0, knownCost: 0, unknown: 0,
     need: new Float64Array(ingredients), count: new Uint8Array(recipes),
-    lastDay: new Int16Array(recipes).fill(-100), batches: [], dayHard: new Uint8Array(days),
+    lastDay: new Int16Array(recipes).fill(-100), batches: [], dayHard: new Uint8Array(days), dayMin: new Uint16Array(days),
     day: -1, prevCuisines: [], curCuisines: [], prevProteins: [], curProteins: [],
     cuisineSeen: new Map(), proteinSeen: new Map(), meals: null, unfilled: null,
   };
@@ -130,6 +132,8 @@ export function applyMove(
   if (batch < 0) {
     batch = s.batches.length;
     s.batches.push({ r, cookDay: mv.cookDay, firstMeal: mealType, servings });
+    s.dayMin = p.dayMin.slice();
+    s.dayMin[mv.cookDay] = p.dayMin[mv.cookDay]! + r.recipe.activeMin;
     if (r.hard) {
       s.dayHard = p.dayHard.slice();
       s.dayHard[mv.cookDay]! += 1;
