@@ -67,6 +67,8 @@ export default function DislikesScreen() {
           placeholder={t("onboarding.dislikes_search")}
           placeholderTextColor={colors.muted}
           returnKeyType="search"
+          autoCorrect={false}
+          autoCapitalize="none"
           accessibilityLabel={t("onboarding.dislikes_search")}
         />
       </View>

@@ -1,5 +1,6 @@
 import React from "react";
 import { StyleSheet, Text, View, Pressable } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
 import { Screen, Button } from "../../src/ui";
@@ -8,16 +9,16 @@ import { useOnboardingStore } from "../../src/store";
 
 interface MealOption {
   id: string;
-  emoji: string;
+  icon: keyof typeof Ionicons.glyphMap;
   color: string;
   bgColor: string;
 }
 
 const MEAL_OPTIONS: MealOption[] = [
-  { id: "breakfast", emoji: "☀️", color: "#D97706", bgColor: "#FEF3C7" },
-  { id: "lunch",     emoji: "🌤️", color: "#2563EB", bgColor: "#DBEAFE" },
-  { id: "dinner",    emoji: "🌙", color: colors.accent, bgColor: "#D1FAE5" },
-  { id: "snack",     emoji: "🌿", color: "#65A30D", bgColor: "#ECFCCB" },
+  { id: "breakfast", icon: "sunny-outline",  color: "#D97706", bgColor: "#FEF3C7" },
+  { id: "lunch",     icon: "pizza-outline",  color: "#2563EB", bgColor: "#DBEAFE" },
+  { id: "dinner",    icon: "moon-outline",   color: colors.accent, bgColor: "#D1FAE5" },
+  { id: "snack",     icon: "cafe-outline",   color: "#65A30D", bgColor: "#ECFCCB" },
 ];
 
 export default function MealsScreen() {
@@ -60,7 +61,7 @@ export default function MealsScreen() {
               accessibilityState={{ checked: isSelected }}
               accessibilityLabel={label}
             >
-              <Text style={styles.chipEmoji}>{meal.emoji}</Text>
+              <Ionicons name={meal.icon} size={28} color={isSelected ? meal.color : colors.muted} />
               <Text style={[styles.chipLabel, isSelected && { color: meal.color }]}>
                 {label}
               </Text>

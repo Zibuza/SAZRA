@@ -45,3 +45,5 @@ S5.4 | files: data/recipes/{egg-and-sulguni-scramble,matsoni-with-fruit-and-oats
 validate:data passes (73 ingredients, 96 skus, 30 recipes). All DRAFT, adapted to Georgian supermarket ingredients. Open: quantities and doneness need human review before publishing.
 routing-fix | files: src/store/plan.ts (+_hasHydrated via onRehydrateStorage), app/_layout.tsx (removed broken useEffect redirect), app/(tabs)/index.tsx (Redirect to onboarding when !savedPlan && hasHydrated)
 Root cause: router.replace in root layout useEffect fires before navigation is ready; onFinishHydration race condition. Fix: Redirect from mounted child screen, hydration tracked via persist.onRehydrateStorage. Typecheck clean.
+onboarding-fixes | files: app/(onboarding)/{meals,kitchen,diet,dislikes}.tsx, src/store/onboarding.ts, src/i18n/{ka,en}.json
+Ionicons replace emojis in meals+kitchen; air fryer added (airFryer key in kitchen type); freezer label fixed (საყინულე); diet time-chips switched to flexWrap View (cut-off fix); dislikes TextInput autoCorrect=false+autoCapitalize=none for Georgian input. Typecheck clean.

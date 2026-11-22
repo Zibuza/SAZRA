@@ -1,5 +1,5 @@
 import React from "react";
-import { ScrollView, StyleSheet, Text, View, Pressable } from "react-native";
+import { StyleSheet, Text, View, Pressable } from "react-native";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
 import { Screen, Button, Chip } from "../../src/ui";
@@ -80,7 +80,7 @@ export default function DietScreen() {
 
       <View style={styles.section}>
         <Text style={styles.sectionLabel}>{t("onboarding.time_cap_title")}</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.timeCapsRow}>
+        <View style={styles.timeCapsRow}>
           {TIME_CAPS.map(({ label, value }) => {
             const active = draft.maxCookingMinutes === value;
             return (
@@ -97,7 +97,7 @@ export default function DietScreen() {
               </Pressable>
             );
           })}
-        </ScrollView>
+        </View>
       </View>
 
       <View style={styles.spacer} />
@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
   },
   dietLabelActive: { color: colors.surface },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
-  timeCapsRow: { flexGrow: 0 },
+  timeCapsRow: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   timeChip: {
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
@@ -161,7 +161,6 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: colors.border,
     backgroundColor: colors.surface,
-    marginRight: spacing.sm,
     ...shadow.card,
   },
   timeChipActive: { backgroundColor: colors.accent, borderColor: colors.accent },

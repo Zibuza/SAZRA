@@ -19,6 +19,7 @@ export interface OnboardingDraft {
     microwave: boolean;
     fridge: boolean;
     freezer: boolean;
+    airFryer: boolean;
   };
   diets: string[];
   cuisinePreferences: string[];
@@ -52,6 +53,7 @@ const defaultDraft: OnboardingDraft = {
     microwave: false,
     fridge: true,
     freezer: false,
+    airFryer: false,
   },
   diets: [],
   cuisinePreferences: [],

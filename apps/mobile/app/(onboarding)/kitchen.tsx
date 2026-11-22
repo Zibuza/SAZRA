@@ -1,5 +1,6 @@
 import React from "react";
 import { StyleSheet, Text, View, Pressable } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
 import { Screen, Button } from "../../src/ui";
@@ -11,15 +12,16 @@ type ApplianceKey = keyof OnboardingDraft["kitchen"];
 
 interface ApplianceCard {
   key: ApplianceKey;
-  emoji: string;
+  icon: keyof typeof Ionicons.glyphMap;
 }
 
 const APPLIANCES: ApplianceCard[] = [
-  { key: "stove", emoji: "🍳" },
-  { key: "oven", emoji: "🔥" },
-  { key: "microwave", emoji: "📡" },
-  { key: "fridge", emoji: "❄️" },
-  { key: "freezer", emoji: "🧊" },
+  { key: "stove",    icon: "flame-outline"    },
+  { key: "oven",     icon: "grid-outline"     },
+  { key: "microwave",icon: "radio-outline"    },
+  { key: "fridge",   icon: "snow-outline"     },
+  { key: "freezer",  icon: "cube-outline"     },
+  { key: "airFryer", icon: "aperture-outline" },
 ];
 
 export default function KitchenScreen() {
@@ -39,7 +41,7 @@ export default function KitchenScreen() {
       </View>
 
       <View style={styles.grid}>
-        {APPLIANCES.map(({ key, emoji }) => {
+        {APPLIANCES.map(({ key, icon }) => {
           const active = draft.kitchen[key];
           const label = t(`onboarding.appliance_${key}`);
           return (
@@ -51,7 +53,7 @@ export default function KitchenScreen() {
               accessibilityState={{ checked: active }}
               accessibilityLabel={label}
             >
-              <Text style={styles.cardEmoji}>{emoji}</Text>
+              <Ionicons name={icon} size={28} color={active ? colors.accent : colors.muted} />
               <Text style={[styles.cardLabel, active && styles.cardLabelActive]}>{label}</Text>
             </Pressable>
           );
