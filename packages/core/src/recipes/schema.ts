@@ -46,6 +46,14 @@ export const RecipeSchema = z.object({
   license: z.string(),
   reviewedBy: z.string().nullable(),
   reviewedAt: z.string().nullable(),
+  /** main protein, used for weekly diversity scoring (soft) */
+  protein: z.enum(["chicken", "beef", "pork", "fish", "legumes", "eggs", "dairy", "none"]).optional(),
+  /** seasons the dish suits; absent = neutral */
+  seasons: z.array(z.enum(["winter", "spring", "summer", "autumn"])).optional(),
+  /** travels well in a lunch box */
+  portable: z.boolean().optional(),
+  /** assembled without cooking; allowed on non-cooking days */
+  noCook: z.boolean().optional(),
 });
 
 export type RecipeIngredient = z.infer<typeof RecipeIngredientSchema>;

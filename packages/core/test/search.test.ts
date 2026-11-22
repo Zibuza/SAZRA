@@ -223,7 +223,8 @@ describe("generatePlans", () => {
     const result = generatePlans(baseRequest());
     expect(result.plans.length).toBe(3);
     const costPlan = result.plans.find((p) => p.profile === "LOWEST_CHECKOUT_COST")!;
-    for (const plan of result.plans) {
+    // compare only options that fill as many slots (a partial plan is cheaper by omission)
+    for (const plan of result.plans.filter((p) => p.meals.length === costPlan.meals.length)) {
       expect(costPlan.basket.knownSubtotalTetri).toBeLessThanOrEqual(
         plan.basket.knownSubtotalTetri,
       );

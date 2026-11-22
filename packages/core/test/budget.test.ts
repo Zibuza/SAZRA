@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { evaluateBudget } from "../src/planner/budget";
+import { evaluateBudget, fitsBudget } from "../src/planner/budget";
 import type { BasketResult } from "../src/pricing/basket";
 
 function makeBasket(overrides: Partial<BasketResult> = {}): BasketResult {
@@ -45,5 +45,17 @@ describe("evaluateBudget", () => {
     const basket = makeBasket({ completeTotalTetri: 5000 });
     const result = evaluateBudget(basket, 10000, 3000);
     expect(result.headroomTetri).toBe(2000);
+  });
+});
+
+describe("fitsBudget (strict ceiling)", () => {
+  it("exactly at ceiling fits", () => {
+    expect(fitsBudget(9000, 10000, 1000)).toBe(true);
+  });
+  it("over by 1 tetri does not fit", () => {
+    expect(fitsBudget(9001, 10000, 1000)).toBe(false);
+  });
+  it("unknown total never fits", () => {
+    expect(fitsBudget(null, 10000, 0)).toBe(false);
   });
 });

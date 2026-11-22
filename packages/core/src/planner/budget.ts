@@ -57,3 +57,14 @@ export function evaluateBudget(
     totalTetri: total,
   };
 }
+
+/** Strict ceiling check: a total over budget - contingency by even 1 tetri does not fit.
+ *  An unknown total (null) never fits, because it cannot be verified. */
+export function fitsBudget(
+  totalTetri: number | null,
+  budgetTetri: number,
+  contingencyTetri: number,
+): boolean {
+  if (totalTetri === null) return false;
+  return totalTetri <= budgetTetri - contingencyTetri;
+}
