@@ -1,0 +1,67 @@
+{
+  "id": "rec_004",
+  "slug": "eggplant-with-walnuts",
+  "revision": 1,
+  "status": "DRAFT",
+  "title_ka": "ბადრიჯანი კაკლით",
+  "title_en": "Eggplant with Walnut Paste",
+  "cuisine": "georgian",
+  "dishType": "starter",
+  "mealSlots": ["lunch", "dinner"],
+  "baseServings": 4,
+  "activeMin": 30,
+  "totalMin": 45,
+  "equipment": { "required": ["stove"] },
+  "ingredients": [
+    {"ingredientId": "ing_023", "qty": 800, "unit": "g", "state": "sliced", "optional": false, "component": "main"},
+    {"ingredientId": "ing_046", "qty": 80, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
+    {"ingredientId": "ing_064", "qty": 7, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_063", "qty": 200, "unit": "g", "state": "ground", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_018", "qty": 15, "unit": "g", "state": "minced", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_047", "qty": 20, "unit": "g", "state": "chopped", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_050", "qty": 5, "unit": "g", "state": "ground", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_056", "qty": 2, "unit": "g", "state": "ground", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_058", "qty": 15, "unit": "ml", "state": "liquid", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_036", "qty": 30, "unit": "g", "state": "whole", "optional": false, "component": "garnish"}
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text_ka": "ბადრიჯანი გაჭერით სიგრძეზე 5 მმ ნაჭრებად. მოაყარეთ მარილი, 20 წუთი გააჩერეთ, გაასუფთავეთ.",
+      "text_en": "Slice eggplant lengthwise 5 mm thick. Salt, rest 20 minutes, pat dry.",
+      "ingredientRefs": ["ing_023", "ing_064"]
+    },
+    {
+      "n": 2,
+      "text_ka": "გახურეთ ზეთი ტაფაში. შეწვით ბადრიჯნის ნაჭრები ორივე მხრიდან ოქროსფრამდე. გაწუწეთ ქაღალდის პირსახოცზე.",
+      "text_en": "Heat oil in a pan. Fry eggplant slices on both sides until golden. Drain on paper towels.",
+      "ingredientRefs": ["ing_046", "ing_023"]
+    },
+    {
+      "n": 3,
+      "text_ka": "კაკალი, ნიორი, ქინძი, ხმელი სუნელი, უცხო სუნელი, ძმარი გახეხეთ კომბაინში. დაამარილეთ. 2–3 კოვზი წყალი დაამატეთ გასარბილებლად.",
+      "text_en": "Blend walnuts, garlic, coriander, khmeli suneli, fenugreek, vinegar to a paste. Season with salt; add 2–3 tbsp water to loosen.",
+      "ingredientRefs": ["ing_063", "ing_018", "ing_047", "ing_050", "ing_056", "ing_058", "ing_064"]
+    },
+    {
+      "n": 4,
+      "text_ka": "თითოეულ ბადრიჯნის ნაჭერს წაუსვით კაკლის პასტა, გახვიეთ რულეთად.",
+      "text_en": "Spread walnut paste on each eggplant slice, roll up tightly.",
+      "ingredientRefs": ["ing_063"]
+    },
+    {
+      "n": 5,
+      "text_ka": "გახვეული ბადრიჯნები გაალაგეთ თეფშზე, მოაყარეთ ბროწეულის მარცვლები.",
+      "text_en": "Arrange rolls on a plate, scatter pomegranate seeds over the top.",
+      "ingredientRefs": ["ing_036"]
+    }
+  ],
+  "declaredAllergens": ["celery", "walnut"],
+  "dietTags": ["vegan", "vegetarian"],
+  "fridgeDays": 2,
+  "reheat": false,
+  "source": "MVP-0 draft",
+  "license": "original",
+  "reviewedBy": "",
+  "reviewedAt": null
+}

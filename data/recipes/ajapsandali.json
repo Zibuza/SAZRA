@@ -1,0 +1,73 @@
+{
+  "id": "rec_002",
+  "slug": "ajapsandali",
+  "revision": 1,
+  "status": "DRAFT",
+  "title_ka": "აჯაფსანდალი",
+  "title_en": "Ajapsandali (Georgian Vegetable Stew)",
+  "cuisine": "georgian",
+  "dishType": "main",
+  "mealSlots": ["lunch", "dinner"],
+  "baseServings": 4,
+  "activeMin": 25,
+  "totalMin": 55,
+  "equipment": { "required": ["stove"] },
+  "ingredients": [
+    {"ingredientId": "ing_023", "qty": 600, "unit": "g", "state": "cubed", "optional": false, "component": "main"},
+    {"ingredientId": "ing_022", "qty": 300, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
+    {"ingredientId": "ing_019", "qty": 400, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
+    {"ingredientId": "ing_024", "qty": 300, "unit": "g", "state": "cubed", "optional": false, "component": "main"},
+    {"ingredientId": "ing_017", "qty": 150, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
+    {"ingredientId": "ing_018", "qty": 15, "unit": "g", "state": "minced", "optional": false, "component": "main"},
+    {"ingredientId": "ing_047", "qty": 20, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
+    {"ingredientId": "ing_049", "qty": 15, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
+    {"ingredientId": "ing_046", "qty": 60, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
+    {"ingredientId": "ing_064", "qty": 7, "unit": "g", "state": "ground", "optional": false, "component": "main"}
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text_ka": "ბადრიჯანი დაჭერით კუბებად, მოაყარეთ მარილი, 20 წუთი გააჩერეთ, გარეცხეთ.",
+      "text_en": "Cube eggplant, salt it, rest 20 minutes, then rinse and pat dry.",
+      "ingredientRefs": ["ing_023", "ing_064"]
+    },
+    {
+      "n": 2,
+      "text_ka": "გახურეთ ზეთი ქვაბში, შეწვით ბადრიჯანი ოქროსფრამდე, ამოიღეთ.",
+      "text_en": "Heat oil in a wide pot, fry eggplant until golden, remove.",
+      "ingredientRefs": ["ing_046", "ing_023"]
+    },
+    {
+      "n": 3,
+      "text_ka": "იმავე ზეთში შეწვით ხახვი 5 წუთი, შემდეგ ნიორი 1 წუთი.",
+      "text_en": "In the same oil fry onion 5 minutes, then garlic 1 minute.",
+      "ingredientRefs": ["ing_017", "ing_018"]
+    },
+    {
+      "n": 4,
+      "text_ka": "ჩაყარეთ წიწაკა და კარტოფილი, შეწვით 5 წუთი.",
+      "text_en": "Add bell pepper and potato, stir-fry 5 minutes.",
+      "ingredientRefs": ["ing_022", "ing_024"]
+    },
+    {
+      "n": 5,
+      "text_ka": "ჩაამატეთ პომიდორი, ბადრიჯანი, 150 მლ წყალი, ადუღეთ 20 წუთი სახურავის ქვეშ.",
+      "text_en": "Add tomato, eggplant and 150 ml water; simmer covered 20 minutes.",
+      "ingredientRefs": ["ing_019", "ing_023"]
+    },
+    {
+      "n": 6,
+      "text_ka": "დაამარილეთ, ჩაყარეთ ქინძი და რეჰანი. მიართვით ცხელი.",
+      "text_en": "Season with salt, stir in coriander and basil. Serve hot.",
+      "ingredientRefs": ["ing_064", "ing_047", "ing_049"]
+    }
+  ],
+  "declaredAllergens": [],
+  "dietTags": ["vegan", "vegetarian"],
+  "fridgeDays": 3,
+  "reheat": true,
+  "source": "MVP-0 draft",
+  "license": "original",
+  "reviewedBy": "",
+  "reviewedAt": null
+}

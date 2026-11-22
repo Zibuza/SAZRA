@@ -1,0 +1,73 @@
+{
+  "id": "rec_006",
+  "slug": "ojakhuri",
+  "revision": 1,
+  "status": "DRAFT",
+  "title_ka": "ოჯახური",
+  "title_en": "Ojakhuri (Pork and Potato Skillet)",
+  "cuisine": "georgian",
+  "dishType": "main",
+  "mealSlots": ["lunch", "dinner"],
+  "baseServings": 4,
+  "activeMin": 30,
+  "totalMin": 45,
+  "equipment": { "required": ["stove"] },
+  "ingredients": [
+    {"ingredientId": "ing_009", "qty": 500, "unit": "g", "state": "cubed", "optional": false, "component": "main"},
+    {"ingredientId": "ing_024", "qty": 600, "unit": "g", "state": "cubed", "optional": false, "component": "main"},
+    {"ingredientId": "ing_017", "qty": 200, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
+    {"ingredientId": "ing_018", "qty": 20, "unit": "g", "state": "minced", "optional": false, "component": "main"},
+    {"ingredientId": "ing_022", "qty": 150, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
+    {"ingredientId": "ing_019", "qty": 200, "unit": "g", "state": "chopped", "optional": true, "component": "main"},
+    {"ingredientId": "ing_046", "qty": 60, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
+    {"ingredientId": "ing_068", "qty": 2, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_064", "qty": 7, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_047", "qty": 20, "unit": "g", "state": "chopped", "optional": false, "component": "garnish"}
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text_ka": "გახურეთ ზეთი ქვაბში. კარტოფილი შეწვით ოქროსფრამდე 10–12 წუთი, ამოიღეთ.",
+      "text_en": "Heat oil in a wide pan. Fry potato until golden, 10–12 minutes; remove.",
+      "ingredientRefs": ["ing_046", "ing_024"]
+    },
+    {
+      "n": 2,
+      "text_ka": "იმავე ზეთში შეწვით ღორის ხორცი მაღალ ცეცხლზე 8 წუთი ყოველი მხრიდან.",
+      "text_en": "In the same oil, brown pork over high heat for 8 minutes, turning.",
+      "ingredientRefs": ["ing_009"]
+    },
+    {
+      "n": 3,
+      "text_ka": "შეამცირეთ ცეცხლი, ჩაყარეთ ხახვი; შეწვით 5 წუთი.",
+      "text_en": "Reduce heat, add onion; cook 5 minutes.",
+      "ingredientRefs": ["ing_017"]
+    },
+    {
+      "n": 4,
+      "text_ka": "ჩაამატეთ ნიორი, წიწაკა, პომიდორი; შეწვით 5 წუთი.",
+      "text_en": "Add garlic, bell pepper, and tomato; cook 5 minutes.",
+      "ingredientRefs": ["ing_018", "ing_022", "ing_019"]
+    },
+    {
+      "n": 5,
+      "text_ka": "დაუბრუნეთ კარტოფილი ქვაბში. მოაყარეთ მარილი და შავი პილპილი; შეურიეთ და გამოაჩერეთ 3 წუთი.",
+      "text_en": "Return potato to pan. Season with salt and pepper; stir and cook 3 minutes.",
+      "ingredientRefs": ["ing_024", "ing_064", "ing_068"]
+    },
+    {
+      "n": 6,
+      "text_ka": "გადაიტანეთ თეფშში, მოაყარეთ ქინძი.",
+      "text_en": "Plate and scatter coriander on top.",
+      "ingredientRefs": ["ing_047"]
+    }
+  ],
+  "declaredAllergens": [],
+  "dietTags": [],
+  "fridgeDays": 3,
+  "reheat": true,
+  "source": "MVP-0 draft",
+  "license": "original",
+  "reviewedBy": "",
+  "reviewedAt": null
+}

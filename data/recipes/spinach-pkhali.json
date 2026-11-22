@@ -1,0 +1,67 @@
+{
+  "id": "rec_003",
+  "slug": "spinach-pkhali",
+  "revision": 1,
+  "status": "DRAFT",
+  "title_ka": "ისპანახის ფხალი",
+  "title_en": "Spinach Pkhali",
+  "cuisine": "georgian",
+  "dishType": "starter",
+  "mealSlots": ["lunch", "dinner"],
+  "baseServings": 4,
+  "activeMin": 25,
+  "totalMin": 35,
+  "equipment": { "required": ["stove"] },
+  "ingredients": [
+    {"ingredientId": "ing_028", "qty": 500, "unit": "g", "state": "fresh", "optional": false, "component": "main"},
+    {"ingredientId": "ing_063", "qty": 150, "unit": "g", "state": "ground", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_018", "qty": 10, "unit": "g", "state": "minced", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_017", "qty": 50, "unit": "g", "state": "minced", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_047", "qty": 15, "unit": "g", "state": "chopped", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_050", "qty": 3, "unit": "g", "state": "ground", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_056", "qty": 2, "unit": "g", "state": "ground", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_058", "qty": 10, "unit": "ml", "state": "liquid", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_064", "qty": 5, "unit": "g", "state": "ground", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_036", "qty": 30, "unit": "g", "state": "whole", "optional": false, "component": "garnish"}
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text_ka": "ისპანახი მოხარშეთ მდუღარე წყალში 3 წუთი, გარეცხეთ ცივ წყალში, კარგად გამოწურეთ.",
+      "text_en": "Blanch spinach in boiling water 3 minutes, rinse cold, squeeze out all water.",
+      "ingredientRefs": ["ing_028"]
+    },
+    {
+      "n": 2,
+      "text_ka": "კაკალი, ნიორი, ხახვი, ქინძი, ხმელი სუნელი, უცხო სუნელი გახეხეთ ან კომბაინში გახეხეთ პასტამდე.",
+      "text_en": "Grind walnuts, garlic, onion, coriander, khmeli suneli, fenugreek to a smooth paste.",
+      "ingredientRefs": ["ing_063", "ing_018", "ing_017", "ing_047", "ing_050", "ing_056"]
+    },
+    {
+      "n": 3,
+      "text_ka": "ისპანახი წვრილად დაჭერით. შეურიეთ კაკლის პასტას.",
+      "text_en": "Chop spinach finely. Mix into the walnut paste.",
+      "ingredientRefs": ["ing_028"]
+    },
+    {
+      "n": 4,
+      "text_ka": "ჩაამატეთ ძმარი, დაამარილეთ. კარგად მოზილეთ.",
+      "text_en": "Add vinegar and salt; knead well until uniform.",
+      "ingredientRefs": ["ing_058", "ing_064"]
+    },
+    {
+      "n": 5,
+      "text_ka": "გაკეთეთ პატარა ბურთები, ზედ მოაყარეთ ბროწეულის მარცვლები.",
+      "text_en": "Shape into small balls; press a few pomegranate seeds on top.",
+      "ingredientRefs": ["ing_036"]
+    }
+  ],
+  "declaredAllergens": ["celery", "walnut"],
+  "dietTags": ["vegan", "vegetarian"],
+  "fridgeDays": 3,
+  "reheat": false,
+  "source": "MVP-0 draft",
+  "license": "original",
+  "reviewedBy": "",
+  "reviewedAt": null
+}

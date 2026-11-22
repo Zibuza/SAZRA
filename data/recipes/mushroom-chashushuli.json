@@ -1,0 +1,67 @@
+{
+  "id": "rec_007",
+  "slug": "mushroom-chashushuli",
+  "revision": 1,
+  "status": "DRAFT",
+  "title_ka": "სოკოს ჩაშუშული",
+  "title_en": "Mushroom Chashushuli",
+  "cuisine": "georgian",
+  "dishType": "main",
+  "mealSlots": ["lunch", "dinner"],
+  "baseServings": 4,
+  "activeMin": 20,
+  "totalMin": 40,
+  "equipment": { "required": ["stove"] },
+  "ingredients": [
+    {"ingredientId": "ing_029", "qty": 600, "unit": "g", "state": "sliced", "optional": false, "component": "main"},
+    {"ingredientId": "ing_017", "qty": 200, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
+    {"ingredientId": "ing_018", "qty": 15, "unit": "g", "state": "minced", "optional": false, "component": "main"},
+    {"ingredientId": "ing_019", "qty": 300, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
+    {"ingredientId": "ing_050", "qty": 5, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_016", "qty": 40, "unit": "g", "state": "solid", "optional": false, "component": "main"},
+    {"ingredientId": "ing_046", "qty": 20, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
+    {"ingredientId": "ing_064", "qty": 6, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_068", "qty": 1, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_047", "qty": 20, "unit": "g", "state": "chopped", "optional": false, "component": "garnish"}
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text_ka": "ბ butter და ზეთი გახურეთ ქვაბში. შეწვით ხახვი 7 წუთი.",
+      "text_en": "Heat butter and oil in a pot. Fry onion 7 minutes.",
+      "ingredientRefs": ["ing_016", "ing_046", "ing_017"]
+    },
+    {
+      "n": 2,
+      "text_ka": "ჩაყარეთ სოკო; შეწვით მაღალ ცეცხლზე 5 წუთი სითხე რომ ავიდეს.",
+      "text_en": "Add mushrooms; cook over high heat 5 minutes until liquid releases and evaporates.",
+      "ingredientRefs": ["ing_029"]
+    },
+    {
+      "n": 3,
+      "text_ka": "ჩაამატეთ ნიორი, ხმელი სუნელი; შეწვით 2 წუთი.",
+      "text_en": "Add garlic and khmeli suneli; cook 2 minutes.",
+      "ingredientRefs": ["ing_018", "ing_050"]
+    },
+    {
+      "n": 4,
+      "text_ka": "ჩაყარეთ პომიდორი; ადუღეთ 15 წუთი სახურავის ქვეშ.",
+      "text_en": "Add tomato; cover and simmer 15 minutes.",
+      "ingredientRefs": ["ing_019"]
+    },
+    {
+      "n": 5,
+      "text_ka": "დაამარილეთ, მოაყარეთ შავი პილპილი. ჩაყარეთ ქინძი. მიართვით ცხელი.",
+      "text_en": "Season with salt and pepper. Stir in coriander. Serve hot.",
+      "ingredientRefs": ["ing_064", "ing_068", "ing_047"]
+    }
+  ],
+  "declaredAllergens": ["celery", "dairy"],
+  "dietTags": ["vegetarian"],
+  "fridgeDays": 3,
+  "reheat": true,
+  "source": "MVP-0 draft",
+  "license": "original",
+  "reviewedBy": "",
+  "reviewedAt": null
+}

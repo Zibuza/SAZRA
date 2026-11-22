@@ -1,0 +1,70 @@
+{
+  "id": "rec_011",
+  "slug": "imeretian-khachapuri",
+  "revision": 1,
+  "status": "DRAFT",
+  "title_ka": "იმერული ხაჭაპური",
+  "title_en": "Imeretian Khachapuri (Pan-Fried Cheese Bread)",
+  "cuisine": "georgian",
+  "dishType": "main",
+  "mealSlots": ["breakfast", "lunch", "dinner"],
+  "baseServings": 4,
+  "activeMin": 30,
+  "totalMin": 60,
+  "equipment": { "required": ["stove"] },
+  "ingredients": [
+    {"ingredientId": "ing_037", "qty": 400, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_014", "qty": 200, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
+    {"ingredientId": "ing_011", "qty": 1, "unit": "pcs", "state": "whole", "optional": false, "component": "main"},
+    {"ingredientId": "ing_060", "qty": 3, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_064", "qty": 5, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_046", "qty": 20, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
+    {"ingredientId": "ing_013", "qty": 400, "unit": "g", "state": "grated", "optional": false, "component": "sauce"}
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text_ka": "ჯამში შეურიეთ ფქვილი, მარილი, სოდა. ჩაყარეთ კვერცხი, მაწონი, ზეთი; მოზილეთ რბილ ცომამდე. 20 წუთი გააჩერეთ.",
+      "text_en": "Mix flour, salt, baking soda. Add egg, matsoni, oil; knead to a soft dough. Rest 20 minutes.",
+      "ingredientRefs": ["ing_037", "ing_064", "ing_060", "ing_011", "ing_014", "ing_046"]
+    },
+    {
+      "n": 2,
+      "text_ka": "ცომი გაყავით 4 ნაწილად. თითოეული გააბრტყელეთ 20 სმ წრეში.",
+      "text_en": "Divide dough into 4 pieces. Roll each into a 20 cm round.",
+      "ingredientRefs": []
+    },
+    {
+      "n": 3,
+      "text_ka": "გახეხილი ყველი გაანაწილეთ ერთ ნახევარზე. მეორე ნახევარი მოაფარეთ, კიდეები მოხაროთ.",
+      "text_en": "Spread grated cheese over one half. Fold over, crimp the edges tightly.",
+      "ingredientRefs": ["ing_013"]
+    },
+    {
+      "n": 4,
+      "text_ka": "ხელებით ნელ-ნელა ბრტყელი გახადეთ, მინ 5 მმ სისქემდე.",
+      "text_en": "Gently flatten the folded round to about 5 mm thick.",
+      "ingredientRefs": []
+    },
+    {
+      "n": 5,
+      "text_ka": "მშრალ ტაფაში საშუალო ცეცხლზე შეწვით 3–4 წუთი ყოველ მხარეს ოქროსფრამდე.",
+      "text_en": "Cook in a dry pan over medium heat 3–4 minutes per side until golden.",
+      "ingredientRefs": []
+    },
+    {
+      "n": 6,
+      "text_ka": "მიართვით ცხელი. სურვილისამებრ კარაქი წაუსვით ზედ.",
+      "text_en": "Serve hot. Optionally brush with butter.",
+      "ingredientRefs": []
+    }
+  ],
+  "declaredAllergens": ["gluten", "dairy", "egg"],
+  "dietTags": ["vegetarian"],
+  "fridgeDays": 2,
+  "reheat": true,
+  "source": "MVP-0 draft",
+  "license": "original",
+  "reviewedBy": "",
+  "reviewedAt": null
+}

@@ -1,0 +1,72 @@
+{
+  "id": "rec_008",
+  "slug": "chikhirtma",
+  "revision": 1,
+  "status": "DRAFT",
+  "title_ka": "ჩიხირთმა",
+  "title_en": "Chikhirtma (Georgian Egg-Lemon Chicken Soup)",
+  "cuisine": "georgian",
+  "dishType": "soup",
+  "mealSlots": ["lunch", "dinner"],
+  "baseServings": 4,
+  "activeMin": 25,
+  "totalMin": 60,
+  "equipment": { "required": ["stove"] },
+  "ingredients": [
+    {"ingredientId": "ing_005", "qty": 600, "unit": "g", "state": "raw", "optional": false, "component": "main"},
+    {"ingredientId": "ing_017", "qty": 150, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
+    {"ingredientId": "ing_046", "qty": 20, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
+    {"ingredientId": "ing_053", "qty": 2, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_037", "qty": 20, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_011", "qty": 3, "unit": "pcs", "state": "whole", "optional": false, "component": "main"},
+    {"ingredientId": "ing_035", "qty": 60, "unit": "g", "state": "whole", "optional": false, "component": "main"},
+    {"ingredientId": "ing_064", "qty": 7, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_047", "qty": 20, "unit": "g", "state": "chopped", "optional": false, "component": "garnish"}
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text_ka": "ქათამი ჩაყარეთ 1.5 ლ წყალში, 30 წუთი მოხარშეთ. ამოიღეთ, ძვლები ამოაცილეთ, ხორცი დაჭერით.",
+      "text_en": "Simmer chicken in 1.5 L water 30 minutes. Remove, debone, and shred the meat.",
+      "ingredientRefs": ["ing_005"]
+    },
+    {
+      "n": 2,
+      "text_ka": "ზეთი გახურეთ ქვაბში. ხახვი შეწვით 8 წუთი. ჩაყარეთ კურკუმა.",
+      "text_en": "Heat oil in a pot. Fry onion 8 minutes. Add turmeric.",
+      "ingredientRefs": ["ing_046", "ing_017", "ing_053"]
+    },
+    {
+      "n": 3,
+      "text_ka": "ბულიონი გაწიეთ ქვაბში. ჩაყარეთ ქათმის ხორცი, ადუღეთ 10 წუთი.",
+      "text_en": "Pour strained broth into pot. Add chicken, simmer 10 minutes.",
+      "ingredientRefs": ["ing_005"]
+    },
+    {
+      "n": 4,
+      "text_ka": "ჯამში ფქვილი შეურიეთ 50 მლ ცივ წყალს. ნელ-ნელა ჩაასხით ბულიონში, მორევით.",
+      "text_en": "Whisk flour into 50 ml cold water until smooth. Pour slowly into the simmering soup, stirring.",
+      "ingredientRefs": ["ing_037"]
+    },
+    {
+      "n": 5,
+      "text_ka": "კვერცხები და ლიმონის წვენი სცემეთ ჯამში. ჩამოიღეთ ქვაბი ცეცხლიდან, ნელ-ნელა ჩაასხით კვერცხის ნარევი მუდმივი მორევით.",
+      "text_en": "Beat eggs with lemon juice. Remove soup from heat; slowly stream in egg mixture while stirring constantly.",
+      "ingredientRefs": ["ing_011", "ing_035"]
+    },
+    {
+      "n": 6,
+      "text_ka": "დაამარილეთ. მოაყარეთ ქინძი. მიართვით დაუყოვნებლივ.",
+      "text_en": "Season with salt. Garnish with coriander. Serve immediately.",
+      "ingredientRefs": ["ing_064", "ing_047"]
+    }
+  ],
+  "declaredAllergens": ["egg", "gluten"],
+  "dietTags": [],
+  "fridgeDays": 2,
+  "reheat": false,
+  "source": "MVP-0 draft",
+  "license": "original",
+  "reviewedBy": "",
+  "reviewedAt": null
+}

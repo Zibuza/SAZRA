@@ -1,0 +1,74 @@
+{
+  "id": "rec_001",
+  "slug": "lobio",
+  "revision": 1,
+  "status": "DRAFT",
+  "title_ka": "ლობიო",
+  "title_en": "Lobio (Red Bean Stew)",
+  "cuisine": "georgian",
+  "dishType": "main",
+  "mealSlots": ["lunch", "dinner"],
+  "baseServings": 4,
+  "activeMin": 20,
+  "totalMin": 60,
+  "equipment": { "required": ["stove"] },
+  "ingredients": [
+    {"ingredientId": "ing_067", "qty": 800, "unit": "g", "state": "drained", "optional": false, "component": "main"},
+    {"ingredientId": "ing_017", "qty": 150, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
+    {"ingredientId": "ing_018", "qty": 20, "unit": "g", "state": "minced", "optional": false, "component": "main"},
+    {"ingredientId": "ing_046", "qty": 30, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
+    {"ingredientId": "ing_050", "qty": 5, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_056", "qty": 2, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_051", "qty": 2, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_055", "qty": 1, "unit": "g", "state": "dried", "optional": true, "component": "main"},
+    {"ingredientId": "ing_047", "qty": 20, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
+    {"ingredientId": "ing_064", "qty": 7, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_063", "qty": 50, "unit": "g", "state": "chopped", "optional": true, "component": "garnish"}
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text_ka": "ქვაბში გახურეთ ზეთი, შეწვით ხახვი 10 წუთი ოქროსფრამდე.",
+      "text_en": "Heat oil in a pot, fry onion for 10 minutes until golden.",
+      "ingredientRefs": ["ing_017", "ing_046"]
+    },
+    {
+      "n": 2,
+      "text_ka": "დაამატეთ ნიორი, ხმელი სუნელი, უცხო სუნელი, კამა, ცხარე წიწაკა; შეწვით 2 წუთი.",
+      "text_en": "Add garlic, khmeli suneli, fenugreek, cumin, chili; fry for 2 minutes.",
+      "ingredientRefs": ["ing_018", "ing_050", "ing_056", "ing_051", "ing_055"]
+    },
+    {
+      "n": 3,
+      "text_ka": "ჩაყარეთ გამოშხვება ლობიო, დაამატეთ 200 მლ წყალი, ადუღეთ.",
+      "text_en": "Add drained beans and 200 ml water, bring to a simmer.",
+      "ingredientRefs": ["ing_067"]
+    },
+    {
+      "n": 4,
+      "text_ka": "15 წუთი ადუღეთ; ლობიოს 2 კოვზი გამთელეთ, ჩაურიეთ გასასქელებლად.",
+      "text_en": "Simmer 15 minutes; mash 2 spoonfuls of beans in the pot to thicken.",
+      "ingredientRefs": []
+    },
+    {
+      "n": 5,
+      "text_ka": "დაამარილეთ, ჩაყარეთ ქინძი. 2 წუთი გამოაჩერეთ ცეცხლზე.",
+      "text_en": "Season with salt, stir in coriander. Rest 2 minutes on low heat.",
+      "ingredientRefs": ["ing_064", "ing_047"]
+    },
+    {
+      "n": 6,
+      "text_ka": "გადაიტანეთ თეფშებში. სურვილისამებრ მოაყარეთ დაჭრილი კაკალი.",
+      "text_en": "Ladle into bowls. Optionally top with chopped walnuts.",
+      "ingredientRefs": ["ing_063"]
+    }
+  ],
+  "declaredAllergens": ["celery", "walnut"],
+  "dietTags": ["vegan", "vegetarian"],
+  "fridgeDays": 4,
+  "reheat": true,
+  "source": "MVP-0 draft",
+  "license": "original",
+  "reviewedBy": "",
+  "reviewedAt": null
+}
