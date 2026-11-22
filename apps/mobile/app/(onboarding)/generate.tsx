@@ -158,7 +158,7 @@ export default function GenerateScreen() {
       usePlanStore.getState().saveAlternatives(allRevisions);
       setStage("saved", "done");
       await tick();
-      router.replace("/(tabs)");
+      router.replace("/(tabs)/week");
     } catch (e) {
       setError(e instanceof Error ? e.message : "UNKNOWN_ERROR");
     }
