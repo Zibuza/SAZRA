@@ -92,9 +92,9 @@ function formatDayRange(days: number[], t: TFunction): string {
   const sorted = [...days].sort((a, b) => a - b);
   const isContiguous = sorted.every((d, i) => i === 0 || d === sorted[i - 1]! + 1);
   if (isContiguous && sorted.length > 1) {
-    return `${t(`onboarding.day_${sorted[0]}`)}-${t(`onboarding.day_${sorted[sorted.length - 1]}`)}`;
+    return `${t(`onboarding.day_long_${sorted[0]}`)}-${t(`onboarding.day_long_${sorted[sorted.length - 1]}`)}`;
   }
-  return sorted.map((d) => t(`onboarding.day_${d}`)).join(", ");
+  return sorted.map((d) => t(`onboarding.day_long_${d}`)).join(", ");
 }
 
 function validationMessage(
@@ -114,7 +114,7 @@ function validationMessage(
           kind: "error",
           text: t("onboarding.err_eating_before_first_cook", {
             range: formatDayRange(v.error.uncoveredDays, t),
-            firstCook: t(`onboarding.day_${v.error.firstCookingDay}`),
+            firstCook: t(`onboarding.day_long_${v.error.firstCookingDay}`),
           }),
         };
     }
