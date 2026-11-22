@@ -3,4 +3,4 @@ export type { OnboardingDraft } from "./onboarding";
 export { usePlanStore, cookSlotKey } from "./plan";
 export type { PlanRevision, SerializedCookSlot, SerializedMeal } from "./plan";
 export type { SwapCandidate } from "../../../../packages/core/src/planner/swap";
-export type { WeightProfile } from "../../../../packages/core/src/planner/search";
+export type { WeightProfile, UncoveredDay } from "../../../../packages/core/src/planner/search";

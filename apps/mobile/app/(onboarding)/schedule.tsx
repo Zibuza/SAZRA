@@ -85,9 +85,19 @@ const rowStyles = StyleSheet.create({
   },
 });
 
+/** Longest stretch (in days) with no cooking, around the weekly cycle. 0 when every day is a cooking day. */
+function longestCookingGap(cookingDays: number[]): number {
+  if (cookingDays.length === 0 || cookingDays.length === 7) return cookingDays.length === 7 ? 1 : 0;
+  const sorted = [...cookingDays].sort((a, b) => a - b);
+  let max = sorted[0]! + 7 - sorted[sorted.length - 1]!; // wrap from last cooking day to the first next week
+  for (let i = 1; i < sorted.length; i++) max = Math.max(max, sorted[i]! - sorted[i - 1]!);
+  return max;
+}
+
 export default function ScheduleScreen() {
   const { t } = useTranslation();
   const { draft, setField } = useOnboardingStore();
+  const longGap = longestCookingGap(draft.cookingDays) >= 4;
 
   function toggleDay(field: "eatingDays" | "cookingDays", day: number) {
     const current = draft[field];
@@ -123,6 +133,7 @@ export default function ScheduleScreen() {
           onToggle={(d) => toggleDay("cookingDays", d)}
           t={t}
         />
+        {longGap && <Text style={styles.hint}>{`💡 ${t("onboarding.long_gap_hint")}`}</Text>}
       </View>
 
       <View style={styles.toggleRow}>
@@ -165,6 +176,11 @@ const styles = StyleSheet.create({
   },
   section: {
     paddingBottom: spacing.xxl,
+  },
+  hint: {
+    marginTop: spacing.sm,
+    fontSize: typography.sizes.sm,
+    color: colors.muted,
   },
   toggleRow: {
     flexDirection: "row",

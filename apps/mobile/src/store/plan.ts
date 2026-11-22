@@ -5,7 +5,7 @@ import type { PlanRequest } from "@sazra/core";
 import type { BasketResult } from "../../../../packages/core/src/pricing/basket";
 import type { BudgetResult } from "../../../../packages/core/src/planner/budget";
 import { evaluateBudget } from "../../../../packages/core/src/planner/budget";
-import type { MealSlotType, PlanDay, PlanSummary, WeightProfile } from "../../../../packages/core/src/planner/search";
+import type { MealSlotType, PlanDay, PlanSummary, UncoveredDay, WeightProfile } from "../../../../packages/core/src/planner/search";
 import type { Recipe } from "../../../../packages/core/src/recipes/schema";
 import type { SwapCandidate } from "../../../../packages/core/src/planner/swap";
 
@@ -53,6 +53,8 @@ export interface PlanRevision {
   meals?: SerializedMeal[];
   days?: PlanDay[];
   summary?: PlanSummary;
+  /** eating days the chosen cooking days cannot feed (S6.9+); absent on older revisions */
+  uncoveredDays?: UncoveredDay[];
   basket: BasketResult;
   budget: BudgetResult;
   warnings: string[];
@@ -122,6 +124,7 @@ export const usePlanStore = create<PlanState>()(
           meals: newMeals,
           days: current.days,
           summary: current.summary,
+          uncoveredDays: current.uncoveredDays,
           basket: candidate.basket,
           budget: newBudget,
           warnings: current.warnings,

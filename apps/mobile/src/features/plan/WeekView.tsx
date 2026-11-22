@@ -66,6 +66,8 @@ export function WeekView() {
   const sortedDates = Array.from(grouped.keys()).sort();
   const dayInfo = new Map((revision.days ?? []).map((d) => [d.date, d]));
   const summary = revision.summary;
+  const uncoveredCount = revision.uncoveredDays?.length ?? 0;
+  const eatingTotal = revision.request.eatingDays.length;
 
   const { basket, budget } = revision;
   const isPartial = basket.completeTotalTetri === null;
@@ -119,6 +121,11 @@ export function WeekView() {
               avg: summary.avgCookingMinutesPerCookingDay,
               recipes: summary.distinctRecipes,
             })}
+          </Text>
+        )}
+        {uncoveredCount > 0 && eatingTotal > 0 && (
+          <Text style={styles.uncoveredLine}>
+            {`⚠️ ${t("week.days_covered", { covered: eatingTotal - uncoveredCount, total: eatingTotal })}`}
           </Text>
         )}
         {budget.status === "AFFORDABILITY_UNDETERMINED" && (
@@ -198,6 +205,11 @@ const styles = StyleSheet.create({
   coverage: {
     fontSize: typography.sizes.sm,
     color: colors.muted,
+  },
+  uncoveredLine: {
+    fontSize: typography.sizes.sm,
+    color: "#92400E",
+    fontWeight: typography.weights.medium,
   },
   headroomRow: {
     flexDirection: "row",

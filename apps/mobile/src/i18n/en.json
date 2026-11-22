@@ -45,6 +45,7 @@
     "schedule_title": "Schedule",
     "eating_days": "Eating days",
     "cooking_days": "Cooking days",
+    "long_gap_hint": "Long gap between cooking days",
     "leftovers": "Use leftovers",
     "day_0": "Mo",
     "day_1": "Tu",
@@ -167,7 +168,10 @@
     "stage_prices": "Checking prices",
     "stage_saved": "Plan saved",
     "filter_detail": "{{eligible}} of {{total}} recipes eligible",
-    "basket_detail": "{{priced}} of {{required}} items priced"
+    "basket_detail": "{{priced}} of {{required}} items priced",
+    "uncovered_warning": "⚠️ {{days}} can't be covered by the chosen cooking days. Add a cooking day or reduce eating days.",
+    "change_schedule": "Change schedule",
+    "continue_anyway": "Continue anyway"
   },
   "week": {
     "this_week": "This Week",
@@ -211,7 +215,9 @@
     "cooking_minutes": "≈ {{min}} min cooking",
     "feeds_days": "Food for {{count}} days",
     "price_in_cook_day": "Cost counted on the cooking day",
-    "summary_cooking": "{{days}} cooking days · {{hours}} h · avg {{avg}} min · {{recipes}} recipes"
+    "summary_cooking": "{{days}} cooking days · {{hours}} h · avg {{avg}} min · {{recipes}} recipes",
+    "days_covered": "{{covered}} / {{total}} days covered",
+    "no_meal_planned": "No meal planned for this day"
   },
   "recipe": {
     "active_time": "Active: {{min}} min",

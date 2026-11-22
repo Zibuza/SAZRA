@@ -80,3 +80,8 @@ S6.9 | files: packages/core/src/planner/{search-types,search-spans,search,search
 Engine no longer auto-adds cooking days for unreachable eating days. generatePlans now returns uncoveredDays[] ({date, cookDate, gap, reason}) — eating days past max fridgeDays reach of their cooking day — and each PlanDay carries uncovered: boolean so uncovered days show an empty/"no meal" state, never silently blank.
 Tests: 50 search tests passing (T1–T4 added: Wed/Sat/Sun cook Tue → Sat+Sun uncovered; all-7 cook Mon+Thu covered; partial plan flags UNCOVERED days; fully covered → []). Typecheck clean.
 Open: mobile UI not wired — generation-screen warning + "continue anyway"/"change schedule", uncovered-day empty state, "5/7 covered" summary, schedule-screen long-gap hint. Core API ready for all four.
+
+S6.9-ui | files: apps/mobile/app/(onboarding)/{generate,schedule}.tsx; src/features/plan/{DaySection,WeekView}.tsx; src/store/{plan,index}.ts; i18n/{ka,en}.json
+Generate screen now pauses before the plan when uncoveredDays>0: amber warning listing the day names + "განრიგის შეცვლა" (→ schedule) / "მაინც გაგრძელება" (→ partial plan). Revisions persist uncoveredDays.
+Week view: uncovered days render an amber section; days with no meal show the "ამ დღეს საჭმელი არ არის დაგეგმილი" empty state; summary adds "{covered}/{total} დღე დაფარულია" when any day is uncovered. Schedule screen shows a long-gap hint when a cooking-day gap is 4+ days.
+Typecheck clean (core + mobile); not run on device.

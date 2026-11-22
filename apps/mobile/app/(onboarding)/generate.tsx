@@ -12,7 +12,9 @@ import { loadLocalCatalog } from "../../src/data/catalog";
 import { evaluateRecipe } from "../../../../packages/core/src/suitability/evaluate";
 import type { Household, Diet } from "../../../../packages/core/src/suitability/evaluate";
 import { generatePlans } from "../../../../packages/core/src/planner/search";
+import type { GeneratePlansResult, UncoveredDay } from "../../../../packages/core/src/planner/search";
 import type { MealType } from "../../../../packages/core/src/planner/slots";
+import { weekdayIndex } from "../../src/features/plan/MealBadge";
 
 type Stage = "filter" | "portions" | "basket" | "prices" | "saved";
 type StageStatus = "pending" | "active" | "done" | "error";
@@ -69,8 +71,11 @@ export default function GenerateScreen() {
   const [statuses, setStatuses] = useState<Record<Stage, StageStatus>>(initStatuses);
   const [detail, setDetail] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [uncovered, setUncovered] = useState<UncoveredDay[] | null>(null);
   const cancelled = useRef(false);
   const started = useRef(false);
+  const acknowledged = useRef(false);
+  const pending = useRef<{ genResult: GeneratePlansResult; request: PlanRequest } | null>(null);
 
   const setStage = (stage: Stage, status: StageStatus) =>
     setStatuses((prev) => ({ ...prev, [stage]: status }));
@@ -127,10 +132,23 @@ export default function GenerateScreen() {
       }
       setStage("portions", "done");
 
-      await tick();
-      if (cancelled.current) return;
+      // Some eating days fall outside fridge reach of the cooking days: warn before showing a partial plan.
+      if (genResult.uncoveredDays.length > 0 && !acknowledged.current) {
+        pending.current = { genResult, request };
+        setUncovered(genResult.uncoveredDays);
+        return;
+      }
+      await finishGeneration(genResult, request);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "UNKNOWN_ERROR");
+    }
+  }
+
+  async function finishGeneration(genResult: GeneratePlansResult, request: PlanRequest) {
+    try {
       setStage("basket", "active");
       await tick();
+      if (cancelled.current) return;
       const plan = genResult.plans[0]!;
       setDetail(t("generate.basket_detail", { priced: plan.basket.coverage.pricedLines, required: plan.basket.coverage.requiredLines }));
       setStage("basket", "done");
@@ -164,6 +182,7 @@ export default function GenerateScreen() {
           id: `rev_${now}_${i}`, createdAt, request,
           profile: p.profile, cookSlots: slots, meals,
           days: p.days.map((d) => ({ ...d })), summary: { ...p.summary },
+          uncoveredDays: genResult.uncoveredDays.map((u) => ({ ...u })),
           basket: JSON.parse(JSON.stringify(p.basket)),
           budget: JSON.parse(JSON.stringify(p.budget)),
           warnings: [...p.warnings, ...genResult.warnings],
@@ -178,6 +197,14 @@ export default function GenerateScreen() {
     }
   }
 
+  function continueAnyway() {
+    const p = pending.current;
+    if (!p) return;
+    acknowledged.current = true;
+    setUncovered(null);
+    finishGeneration(p.genResult, p.request);
+  }
+
   return (
     <Screen>
       <View style={styles.header}>
@@ -190,6 +217,21 @@ export default function GenerateScreen() {
         ))}
       </View>
       {detail ? <Text style={styles.detail}>{detail}</Text> : null}
+      {uncovered && !error ? (
+        <View style={styles.warnBox}>
+          <Text style={styles.warnText}>
+            {t("generate.uncovered_warning", { days: uncoveredDayNames(uncovered, t) })}
+          </Text>
+          <View style={styles.warnActions}>
+            <Pressable style={styles.warnPrimary} onPress={() => router.replace("/(onboarding)/schedule")}>
+              <Text style={styles.warnPrimaryText}>{t("generate.change_schedule")}</Text>
+            </Pressable>
+            <Pressable style={styles.warnSecondary} onPress={continueAnyway}>
+              <Text style={styles.warnSecondaryText}>{t("generate.continue_anyway")}</Text>
+            </Pressable>
+          </View>
+        </View>
+      ) : null}
       {error ? (
         <View style={styles.errorBox}>
           <Text style={styles.errorText}>{error}</Text>
@@ -199,11 +241,17 @@ export default function GenerateScreen() {
         </View>
       ) : null}
       <View style={styles.spacer} />
-      {!error && <Pressable style={styles.cancelBtn} onPress={() => { cancelled.current = true; router.back(); }}>
+      {!error && !uncovered && <Pressable style={styles.cancelBtn} onPress={() => { cancelled.current = true; router.back(); }}>
         <Text style={styles.cancelText}>{t("common.cancel")}</Text>
       </Pressable>}
     </Screen>
   );
+}
+
+/** Comma-joined weekday names of the uncovered dates, in the current locale. */
+function uncoveredDayNames(uncovered: UncoveredDay[], t: ReturnType<typeof useTranslation>["t"]): string {
+  const names = t("week.day_names", { returnObjects: true }) as string[];
+  return uncovered.map((u) => names[weekdayIndex(u.date)] ?? u.date).join(", ");
 }
 
 function StageRow({ label, status }: { label: string; status: StageStatus }) {
@@ -226,6 +274,13 @@ const styles = StyleSheet.create({
   subtitle: { fontSize: typography.sizes.md, color: colors.muted },
   stages: { gap: spacing.lg, paddingVertical: spacing.lg },
   detail: { fontSize: typography.sizes.sm, color: colors.muted, paddingTop: spacing.sm },
+  warnBox: { backgroundColor: "#FFFBEB", borderRadius: radius.md, padding: spacing.md, gap: spacing.md, borderWidth: 1, borderColor: "#FDE68A" },
+  warnText: { fontSize: typography.sizes.sm, color: "#92400E", lineHeight: 20 },
+  warnActions: { flexDirection: "row", gap: spacing.sm, flexWrap: "wrap" },
+  warnPrimary: { paddingVertical: spacing.sm, paddingHorizontal: spacing.lg, backgroundColor: colors.accent, borderRadius: radius.md },
+  warnPrimaryText: { color: "#fff", fontWeight: typography.weights.semibold, fontSize: typography.sizes.sm },
+  warnSecondary: { paddingVertical: spacing.sm, paddingHorizontal: spacing.lg, backgroundColor: colors.surface, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border },
+  warnSecondaryText: { color: colors.text, fontWeight: typography.weights.medium, fontSize: typography.sizes.sm },
   errorBox: { backgroundColor: "#FEF2F2", borderRadius: radius.md, padding: spacing.md, gap: spacing.sm, borderWidth: 1, borderColor: "#FECACA" },
   errorText: { fontSize: typography.sizes.sm, color: colors.error },
   retryBtn: { alignSelf: "flex-start", paddingVertical: spacing.sm, paddingHorizontal: spacing.lg, backgroundColor: colors.accent, borderRadius: radius.md },

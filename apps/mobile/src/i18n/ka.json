@@ -45,6 +45,7 @@
     "schedule_title": "განრიგი",
     "eating_days": "კვების დღეები",
     "cooking_days": "მომზადების დღეები",
+    "long_gap_hint": "დიდი შუალედი სამზარეულო დღეებს შორის",
     "leftovers": "ნარჩენების გამოყენება",
     "day_0": "ორ",
     "day_1": "სამ",
@@ -167,7 +168,10 @@
     "stage_prices": "ფასების შემოწმება",
     "stage_saved": "გეგმა შენახულია",
     "filter_detail": "{{eligible}} / {{total}} რეცეპტი შესაფერისია",
-    "basket_detail": "{{priced}} / {{required}} პროდუქტს აქვს ფასი"
+    "basket_detail": "{{priced}} / {{required}} პროდუქტს აქვს ფასი",
+    "uncovered_warning": "⚠️ {{days}} ვერ დაიფარება არჩეული სამზარეულო დღეებით. დაამატეთ სამზარეულო დღე ან შეამცირეთ კვების დღეები.",
+    "change_schedule": "განრიგის შეცვლა",
+    "continue_anyway": "მაინც გაგრძელება"
   },
   "week": {
     "this_week": "ეს კვირა",
@@ -211,7 +215,9 @@
     "cooking_minutes": "≈ {{min}} წთ მომზადება",
     "feeds_days": "{{count}} დღის საჭმელი",
     "price_in_cook_day": "ფასი შედის მომზადების დღეში",
-    "summary_cooking": "{{days}} სამზარეულო დღე · {{hours}} სთ · საშუალოდ {{avg}} წთ · {{recipes}} რეცეპტი"
+    "summary_cooking": "{{days}} სამზარეულო დღე · {{hours}} სთ · საშუალოდ {{avg}} წთ · {{recipes}} რეცეპტი",
+    "days_covered": "{{covered}} / {{total}} დღე დაფარულია",
+    "no_meal_planned": "ამ დღეს საჭმელი არ არის დაგეგმილი"
   },
   "recipe": {
     "active_time": "აქტიური: {{min}} წთ",
