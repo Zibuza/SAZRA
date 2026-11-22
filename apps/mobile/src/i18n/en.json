@@ -284,5 +284,28 @@
     "cat_condiment": "Condiments",
     "cat_beverage": "Beverages",
     "cat_other": "Other"
+  },
+  "pantry": {
+    "add": "Add",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirm_delete": "Delete this batch?",
+    "confirmed": "Confirmed",
+    "unconfirmed": "Unconfirmed",
+    "stale_warning": "Not confirmed for 14+ days",
+    "expires": "Expires {{date}}",
+    "unit_g": "g",
+    "unit_ml": "ml",
+    "unit_pcs": "pcs",
+    "qty_label": "Quantity",
+    "unit_label": "Unit",
+    "expiry_label": "Expiry date (YYYY-MM-DD)",
+    "ingredient_label": "Ingredient",
+    "mark_cooked": "Mark as cooked",
+    "already_cooked": "Cooked",
+    "consume_failed": "Not enough in pantry",
+    "recipe": {
+      "mark_cooked": "Mark as cooked"
+    }
   }
 }

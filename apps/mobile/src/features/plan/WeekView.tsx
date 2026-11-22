@@ -28,6 +28,7 @@ interface DayCard {
   swapSlot: SerializedCookSlot;
   type?: MealSlotType;
   cookDate?: string;
+  cookSlotId?: string;
 }
 
 /** Cards per date: eaten meals when the revision has them, else the legacy cook slots. */
@@ -44,7 +45,7 @@ function cardsByDate(revision: PlanRevision): Map<string, DayCard[]> {
       };
       add(m.date, {
         key: `${m.date}-${m.mealType}-${m.recipeId}`, slot, swapSlot: byId.get(m.cookSlotId) ?? slot,
-        type: m.type, cookDate: m.cookDate,
+        type: m.type, cookDate: m.cookDate, cookSlotId: m.cookSlotId,
       });
     }
     // Cook-only days have no eating meals; show ALL their cook slots directly.
@@ -52,11 +53,11 @@ function cardsByDate(revision: PlanRevision): Map<string, DayCard[]> {
     const datesWithMeals = new Set(revision.meals.map((m) => m.date));
     for (const s of revision.cookSlots) {
       if (!datesWithMeals.has(s.date)) {
-        add(s.date, { key: `${s.date}-${s.mealType}-${s.recipeId}`, slot: s, swapSlot: s, type: s.type ?? "fresh" });
+        add(s.date, { key: `${s.date}-${s.mealType}-${s.recipeId}`, slot: s, swapSlot: s, type: s.type ?? "fresh", cookSlotId: s.id });
       }
     }
   } else {
-    for (const s of revision.cookSlots) add(s.date, { key: `${s.date}-${s.mealType}-${s.recipeId}`, slot: s, swapSlot: s });
+    for (const s of revision.cookSlots) add(s.date, { key: `${s.date}-${s.mealType}-${s.recipeId}`, slot: s, swapSlot: s, cookSlotId: s.id });
   }
   return map;
 }
@@ -192,7 +193,11 @@ export function WeekView() {
               onPress={() =>
                 router.push({
                   pathname: "/(tabs)/week/recipe",
-                  params: { recipeId: card.slot.recipeId, servings: String(card.slot.servings) },
+                  params: {
+                    recipeId: card.slot.recipeId,
+                    servings: String(card.slot.servings),
+                    cookSlotId: card.cookSlotId ?? "",
+                  },
                 })
               }
               onSwap={() => setSwapSlot(card.swapSlot)}

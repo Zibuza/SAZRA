@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { applyPantryOffset } from "./pantry";
+import { applyPantryOffset, consumePantryBatches } from "./pantry";
 import type { PantryBatch, PantryOffsetResult } from "./pantry";
 import type { IngredientDemand } from "./demand";
 
@@ -69,6 +69,43 @@ it("eggs: 6 in pantry, demand 8, net demand 2", () => {
   const eggsDemand = result.netDemand.find((d) => d.ingredientId === "eggs");
   expect(eggsDemand?.qty).toBe(2);
   expect(result.flags).toHaveLength(0);
+});
+
+// consumePantryBatches: consuming exact available amount succeeds
+it("consumePantryBatches: consuming exact available succeeds and zeroes batch", () => {
+  const now = new Date("2026-11-22");
+  const batches: PantryBatch[] = [
+    { ingredientId: "rice", qty: 300, confirmed: true, expiresAt: new Date("2027-01-01") },
+  ];
+  const result = consumePantryBatches(batches, "rice", 300, now);
+  expect(result.ok).toBe(true);
+  if (result.ok) expect(result.batches[0]?.qty).toBe(0);
+});
+
+// consumePantryBatches: consuming more than available returns INSUFFICIENT
+it("consumePantryBatches: consuming more than available returns INSUFFICIENT", () => {
+  const now = new Date("2026-11-22");
+  const batches: PantryBatch[] = [
+    { ingredientId: "rice", qty: 200, confirmed: true, expiresAt: new Date("2027-01-01") },
+  ];
+  const result = consumePantryBatches(batches, "rice", 300, now);
+  expect(result.ok).toBe(false);
+  if (!result.ok) {
+    expect(result.error).toBe("INSUFFICIENT");
+    expect(result.available).toBe(200);
+  }
+});
+
+// consumePantryBatches: expired and unconfirmed batches excluded
+it("consumePantryBatches: expired and unconfirmed batches not counted as available", () => {
+  const now = new Date("2026-11-22");
+  const batches: PantryBatch[] = [
+    { ingredientId: "rice", qty: 200, confirmed: true, expiresAt: new Date("2026-11-01") }, // expired
+    { ingredientId: "rice", qty: 100, confirmed: false, expiresAt: new Date("2027-01-01") }, // unconfirmed
+  ];
+  const result = consumePantryBatches(batches, "rice", 50, now);
+  expect(result.ok).toBe(false);
+  if (!result.ok) expect(result.available).toBe(0);
 });
 
 // Recomputing reservations for revision 2 after revision 1 does not double-reserve

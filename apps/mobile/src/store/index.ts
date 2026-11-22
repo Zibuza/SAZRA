@@ -6,3 +6,5 @@ export type { SwapCandidate } from "../../../../packages/core/src/planner/swap";
 export type { WeightProfile, UncoveredDay } from "../../../../packages/core/src/planner/search";
 export { useShoppingStore } from "./shopping";
 export { useRepriceStore } from "./reprice";
+export { usePantryStore } from "./pantry";
+export type { StoredPantryBatch } from "./pantry";

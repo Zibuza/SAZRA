@@ -1,5 +1,9 @@
 import type { IngredientDemand } from "./demand";
 
+export type ConsumeOutcome =
+  | { ok: true; batches: PantryBatch[] }
+  | { ok: false; error: "INSUFFICIENT"; available: number };
+
 export interface PantryBatch {
   ingredientId: string;
   /** null means quantity unknown */
@@ -86,4 +90,51 @@ export function applyPantryOffset(input: PantryOffsetInput): PantryOffsetResult 
   const uniqueFlags = [...new Set(flags)];
 
   return { netDemand, reservations, flags: uniqueFlags };
+}
+
+/**
+ * Consume qty of ingredientId from batches, draining soonest-expiring first.
+ * Only confirmed, non-expired batches with known qty count toward available.
+ * Returns INSUFFICIENT if available < requested (no partial consumption).
+ */
+export function consumePantryBatches(
+  batches: PantryBatch[],
+  ingredientId: string,
+  qty: number,
+  now: Date,
+): ConsumeOutcome {
+  type Eligible = { b: PantryBatch & { qty: number }; idx: number };
+  const eligible = batches.reduce<Eligible[]>((acc, b, idx) => {
+    if (
+      b.ingredientId === ingredientId &&
+      b.confirmed &&
+      b.qty !== null &&
+      b.expiresAt > now
+    ) {
+      acc.push({ b: b as PantryBatch & { qty: number }, idx });
+    }
+    return acc;
+  }, []);
+
+  const available = eligible.reduce((sum, { b }) => sum + b.qty, 0);
+  if (available < qty) {
+    return { ok: false, error: "INSUFFICIENT", available };
+  }
+
+  const sorted = [...eligible].sort(
+    (a, b) => a.b.expiresAt.getTime() - b.b.expiresAt.getTime(),
+  );
+  const updated = new Map<number, number>();
+  let remaining = qty;
+  for (const { b, idx } of sorted) {
+    if (remaining <= 0) break;
+    const take = Math.min(b.qty, remaining);
+    updated.set(idx, b.qty - take);
+    remaining -= take;
+  }
+
+  const newBatches = batches.map((b, idx) =>
+    updated.has(idx) ? { ...b, qty: updated.get(idx)! } : b,
+  );
+  return { ok: true, batches: newBatches };
 }

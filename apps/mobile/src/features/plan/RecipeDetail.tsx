@@ -1,5 +1,5 @@
-import React from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import React, { useState } from "react";
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import type { Recipe, RecipeIngredient } from "../../../../../packages/core/src/recipes/schema";
 import type { BasketLine } from "../../../../../packages/core/src/pricing/basket";
@@ -7,7 +7,7 @@ import { MoneyText, StatusBadge } from "../../ui";
 import { colors, spacing, typography, cardStyle, radius } from "../../ui/theme";
 import { INGREDIENT_NAMES } from "../../data/localIngredientNames";
 import { localRecipes } from "../../data/localRecipes";
-import { usePlanStore } from "../../store";
+import { usePantryStore, usePlanStore } from "../../store";
 
 function ingredientName(id: string, isKa: boolean): string {
   const names = INGREDIENT_NAMES.get(id);
@@ -40,12 +40,16 @@ function equipmentName(key: string, isKa: boolean): string {
 interface RecipeDetailProps {
   recipeId: string;
   servings: number;
+  cookSlotId?: string;
 }
 
-export function RecipeDetail({ recipeId, servings }: RecipeDetailProps) {
+export function RecipeDetail({ recipeId, servings, cookSlotId }: RecipeDetailProps) {
   const { t, i18n } = useTranslation();
   const isKa = i18n.language === "ka";
   const revision = usePlanStore((s) => s.currentRevision);
+  const cookedSlotIds = usePantryStore((s) => s.cookedSlotIds);
+  const markCooked = usePantryStore((s) => s.markCooked);
+  const [cookError, setCookError] = useState<string | null>(null);
 
   const recipe = localRecipes.find((r) => r.id === recipeId);
   if (!recipe) return <Text style={styles.missing}>Recipe not found</Text>;
@@ -63,6 +67,25 @@ export function RecipeDetail({ recipeId, servings }: RecipeDetailProps) {
       break;
     }
     recipeTotalTetri += line.lineTetri;
+  }
+
+  const alreadyCooked = cookSlotId ? cookedSlotIds.includes(cookSlotId) : false;
+
+  function handleMarkCooked() {
+    if (!cookSlotId || alreadyCooked) return;
+    // Consume only fully pantry-covered ingredients (packCount === 0 in basket)
+    const basketByIng = new Map(basketLines.map((l) => [l.ingredientId, l]));
+    const consumptions = recipe!.ingredients
+      .filter((ing) => !ing.optional)
+      .flatMap((ing) => {
+        const line = basketByIng.get(ing.ingredientId);
+        if (line && line.packCount === 0) {
+          return [{ ingredientId: ing.ingredientId, qty: ing.qty * scale }];
+        }
+        return [];
+      });
+    const result = markCooked(cookSlotId, consumptions);
+    if (!result.ok) setCookError(t("pantry.consume_failed"));
   }
 
   return (
@@ -125,6 +148,21 @@ export function RecipeDetail({ recipeId, servings }: RecipeDetailProps) {
               <StatusBadge key={a} status="warning" label={a} />
             ))}
           </View>
+        </View>
+      )}
+
+      {cookSlotId && (
+        <View style={styles.section}>
+          {alreadyCooked ? (
+            <View style={styles.cookedBadge}>
+              <Text style={styles.cookedText}>✓ {t("pantry.already_cooked")}</Text>
+            </View>
+          ) : (
+            <TouchableOpacity style={styles.cookBtn} onPress={handleMarkCooked} activeOpacity={0.8}>
+              <Text style={styles.cookBtnText}>{t("pantry.mark_cooked")}</Text>
+            </TouchableOpacity>
+          )}
+          {cookError && <Text style={styles.cookError}>{cookError}</Text>}
         </View>
       )}
 
@@ -321,5 +359,33 @@ const styles = StyleSheet.create({
     fontSize: typography.sizes.md,
     color: colors.text,
     lineHeight: 22,
+  },
+  cookBtn: {
+    backgroundColor: colors.accent,
+    borderRadius: radius.md,
+    paddingVertical: spacing.md,
+    alignItems: "center",
+  },
+  cookBtnText: {
+    color: "#fff",
+    fontSize: typography.sizes.md,
+    fontWeight: typography.weights.semibold,
+  },
+  cookedBadge: {
+    backgroundColor: colors.success + "20",
+    borderRadius: radius.md,
+    paddingVertical: spacing.md,
+    alignItems: "center",
+  },
+  cookedText: {
+    color: colors.success,
+    fontSize: typography.sizes.md,
+    fontWeight: typography.weights.semibold,
+  },
+  cookError: {
+    fontSize: typography.sizes.sm,
+    color: colors.error,
+    marginTop: spacing.xs,
+    textAlign: "center",
   },
 });

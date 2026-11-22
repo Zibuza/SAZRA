@@ -3,9 +3,10 @@ import { Screen } from "../../../src/ui";
 import { RecipeDetail } from "../../../src/features/plan/RecipeDetail";
 
 export default function RecipeScreen() {
-  const { recipeId, servings } = useLocalSearchParams<{
+  const { recipeId, servings, cookSlotId } = useLocalSearchParams<{
     recipeId: string;
     servings: string;
+    cookSlotId: string;
   }>();
 
   return (
@@ -13,6 +14,7 @@ export default function RecipeScreen() {
       <RecipeDetail
         recipeId={recipeId ?? ""}
         servings={Number(servings) || 1}
+        cookSlotId={cookSlotId}
       />
     </Screen>
   );

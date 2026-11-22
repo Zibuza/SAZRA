@@ -284,5 +284,28 @@
     "cat_condiment": "სოუსები",
     "cat_beverage": "სასმელები",
     "cat_other": "სხვა"
+  },
+  "pantry": {
+    "add": "დამატება",
+    "edit": "რედაქტირება",
+    "delete": "წაშლა",
+    "confirm_delete": "გსურთ წაშლა?",
+    "confirmed": "დადასტურებული",
+    "unconfirmed": "გადასამოწმებელი",
+    "stale_warning": "14+ დღე გადაუმოწმებელია",
+    "expires": "ვარგობა {{date}}",
+    "unit_g": "გ",
+    "unit_ml": "მლ",
+    "unit_pcs": "ც",
+    "qty_label": "რაოდენობა",
+    "unit_label": "ერთეული",
+    "expiry_label": "ვარგობის ვადა (YYYY-MM-DD)",
+    "ingredient_label": "პროდუქტი",
+    "mark_cooked": "მოხარშვა მონიშნეთ",
+    "already_cooked": "მოხარშული",
+    "consume_failed": "მარაგში არ არის საკმარისი",
+    "recipe": {
+      "mark_cooked": "მოხარშვა მონიშნეთ"
+    }
   }
 }
