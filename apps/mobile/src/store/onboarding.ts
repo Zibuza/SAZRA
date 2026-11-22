@@ -76,6 +76,13 @@ export const useOnboardingStore = create<OnboardingState>()(
     {
       name: "onboarding-draft",
       storage: createJSONStorage(() => AsyncStorage),
+      merge: (persisted, current) => {
+        const p = persisted as Partial<OnboardingState> | undefined;
+        return {
+          ...current,
+          draft: { ...current.draft, ...(p?.draft ?? {}) },
+        };
+      },
     }
   )
 );

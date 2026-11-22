@@ -232,9 +232,11 @@ const styles = StyleSheet.create({
     borderTopColor: colors.border,
   },
   toggleTitle: {
-    fontSize: typography.sizes.md,
+    flex: 1,
+    fontSize: typography.sizes.sm,
     fontWeight: typography.weights.medium,
     color: colors.text,
+    marginRight: spacing.sm,
   },
   message: {
     marginTop: spacing.md,
