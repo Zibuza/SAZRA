@@ -60,7 +60,7 @@ it("AT-06: serving override replaces household servings", () => {
   if ("code" in result) return;
 
   expect(result.cookSlots).toHaveLength(1);
-  expect(result.cookSlots[0].servings).toBe(3);
+  expect(result.cookSlots[0]!.servings).toBe(3);
 
   const demand = computeDemand(result.cookSlots);
   const rice = demand.find((d) => d.ingredientId === "rice");
