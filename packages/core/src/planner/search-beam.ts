@@ -63,6 +63,7 @@ function expand(ctx: SearchContext, w: Weights, s: BeamState, parent: number, sl
       cuisineSeen: s.cuisineSeen.has(r.recipe.cuisine),
       proteinSeen: s.proteinSeen.has(r.protein),
       hardOnCookDay: s.dayHard[cookDay]! > 0,
+      cookedOnCookDay: batch < 0 && !!ctx.isCookDay[cookDay],
       portableLunch: ctx.portableLunch,
       cookDayMinutes: s.dayMin[cookDay]!,
       overLimit: batch < 0 && ctx.maxCookMin !== null && s.dayMin[cookDay]! + r.recipe.activeMin > ctx.maxCookMin,

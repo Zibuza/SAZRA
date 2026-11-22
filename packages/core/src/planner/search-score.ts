@@ -67,6 +67,8 @@ export interface ScoreInput {
   proteinSeen: boolean;
   /** a hard recipe is already cooked on this cook day */
   hardOnCookDay: boolean;
+  /** this new batch is being cooked on a designated cooking day (not quick-fresh on a non-cook day) */
+  cookedOnCookDay: boolean;
   portableLunch: boolean;
   /** active minutes already planned on the cook day of this move */
   cookDayMinutes: number;
@@ -83,7 +85,7 @@ export function moveScore(w: Weights, s: ScoreInput): number {
     v -= w.effort * r.recipe.activeMin;
     if (r.recipe.activeMin < 20) v += w.quick;
     if (r.hard && s.hardOnCookDay) v -= w.hardSameDay;
-    if (s.mealType === "breakfast" && r.recipe.activeMin >= 20) v -= w.slotFit;
+    if (s.mealType === "breakfast" && r.recipe.activeMin >= 20 && !s.cookedOnCookDay) v -= w.slotFit;
     const m0 = s.cookDayMinutes;
     const m1 = m0 + r.recipe.activeMin;
     v -= (w.balance * (m1 * m1 - m0 * m0)) / 3600;
