@@ -5,7 +5,7 @@ import { router } from "expo-router";
 import { Screen } from "../../src/ui";
 import { colors, spacing, typography, radius } from "../../src/ui/theme";
 import { useOnboardingStore, usePlanStore } from "../../src/store";
-import type { PlanRevision, SerializedCookSlot } from "../../src/store";
+import type { PlanRevision, SerializedCookSlot, SerializedMeal } from "../../src/store";
 import { buildPlanRequest } from "@sazra/core";
 import type { PlanRequest } from "@sazra/core";
 import { loadLocalCatalog } from "../../src/data/catalog";
@@ -52,7 +52,6 @@ function buildHousehold(req: PlanRequest): Household {
     diet,
     servings,
     equipment,
-    maxTotalMin: req.maxCookingMinutes,
     cuisinePreferences: req.cuisinePreferences,
     softDislikeIngredientIds: req.dislikes.filter((d) => d.level === "avoid").map((d) => d.ingredientId),
     strictAllergen: req.allergyStrictMode,
@@ -115,6 +114,11 @@ export default function GenerateScreen() {
         pantryBatches: [], catalog: catalog.catalog,
         branchId: request.branchId, now: new Date(),
         budgetTetri: request.budgetTetri, contingencyTetri: contingency,
+        // no cooking days picked = cook on every eating day
+        cookingDates: request.cookingDays.length > 0 ? weekDates(request.cookingDays) : undefined,
+        leftovers: request.leftovers,
+        // the time limit is per cooking day (S6.6), not a per-recipe filter
+        maxCookMinutesPerDay: request.maxCookingMinutes ?? undefined,
       });
       if (genResult.plans.length === 0) {
         setStage("portions", "error");
@@ -144,12 +148,20 @@ export default function GenerateScreen() {
       const createdAt = new Date().toISOString();
       const allRevisions: PlanRevision[] = genResult.plans.map((p, i) => {
         const slots: SerializedCookSlot[] = p.cookSlots.map((cs) => ({
-          date: cs.date, mealType: cs.mealType, recipeId: cs.recipe.id,
+          id: cs.id, date: cs.date, mealType: cs.mealType, recipeId: cs.recipe.id,
           recipeTitle_ka: cs.recipe.title_ka, recipeTitle_en: cs.recipe.title_en, servings: cs.servings,
+        }));
+        const titles = new Map(p.cookSlots.map((cs) => [cs.recipe.id, cs.recipe]));
+        const meals: SerializedMeal[] = p.meals.map((m) => ({
+          date: m.date, mealType: m.mealType, recipeId: m.recipeId,
+          recipeTitle_ka: titles.get(m.recipeId)?.title_ka ?? m.recipeId,
+          recipeTitle_en: titles.get(m.recipeId)?.title_en ?? m.recipeId,
+          type: m.type, cookDate: m.cookDate, cookSlotId: m.cookSlotId, scaledServings: m.scaledServings,
         }));
         return {
           id: `rev_${now}_${i}`, createdAt, request,
-          profile: p.profile, cookSlots: slots,
+          profile: p.profile, cookSlots: slots, meals,
+          days: p.days.map((d) => ({ ...d })), summary: { ...p.summary },
           basket: JSON.parse(JSON.stringify(p.basket)),
           budget: JSON.parse(JSON.stringify(p.budget)),
           warnings: [...p.warnings, ...genResult.warnings],

@@ -4,10 +4,11 @@ import { useTranslation } from "react-i18next";
 import { useRouter } from "expo-router";
 import { usePlanStore } from "../../store";
 import type { PlanRevision, SerializedCookSlot } from "../../store";
-import type { WeightProfile } from "../../../../../packages/core/src/planner/search";
+import type { MealSlotType, WeightProfile } from "../../../../../packages/core/src/planner/search";
 import { Chip, MoneyText, StatusBadge } from "../../ui";
 import { colors, spacing, typography, cardStyle } from "../../ui/theme";
 import { MealCard } from "./MealCard";
+import { DaySection } from "./DaySection";
 import { SwapSheet } from "./SwapSheet";
 
 const PROFILE_LABELS: Record<WeightProfile, string> = {
@@ -16,26 +17,37 @@ const PROFILE_LABELS: Record<WeightProfile, string> = {
   MORE_VARIETY: "week.variety",
 };
 
-function groupByDate(slots: SerializedCookSlot[]): Map<string, SerializedCookSlot[]> {
-  const map = new Map<string, SerializedCookSlot[]>();
-  for (const slot of slots) {
-    const list = map.get(slot.date) ?? [];
-    list.push(slot);
-    map.set(slot.date, list);
+interface DayCard {
+  key: string;
+  /** what the card shows (servings = cooked batch size) */
+  slot: SerializedCookSlot;
+  /** the cook slot a swap replaces */
+  swapSlot: SerializedCookSlot;
+  type?: MealSlotType;
+  cookDate?: string;
+}
+
+/** Cards per date: eaten meals when the revision has them, else the legacy cook slots. */
+function cardsByDate(revision: PlanRevision): Map<string, DayCard[]> {
+  const map = new Map<string, DayCard[]>();
+  const add = (date: string, card: DayCard) => map.set(date, [...(map.get(date) ?? []), card]);
+  for (const d of revision.days ?? []) map.set(d.date, []);
+  if (revision.meals) {
+    const byId = new Map(revision.cookSlots.filter((c) => c.id).map((c) => [c.id!, c]));
+    for (const m of revision.meals) {
+      const slot: SerializedCookSlot = {
+        date: m.date, mealType: m.mealType, recipeId: m.recipeId,
+        recipeTitle_ka: m.recipeTitle_ka, recipeTitle_en: m.recipeTitle_en, servings: m.scaledServings,
+      };
+      add(m.date, {
+        key: `${m.date}-${m.mealType}-${m.recipeId}`, slot, swapSlot: byId.get(m.cookSlotId) ?? slot,
+        type: m.type, cookDate: m.cookDate,
+      });
+    }
+  } else {
+    for (const s of revision.cookSlots) add(s.date, { key: `${s.date}-${s.mealType}-${s.recipeId}`, slot: s, swapSlot: s });
   }
   return map;
-}
-
-function dayLabel(dateStr: string, dayNames: string[]): string {
-  const d = new Date(dateStr + "T12:00:00");
-  const dow = d.getDay();
-  const idx = dow === 0 ? 6 : dow - 1;
-  return dayNames[idx] ?? dateStr;
-}
-
-function formatDate(dateStr: string): string {
-  const d = new Date(dateStr + "T12:00:00");
-  return `${d.getDate()}.${String(d.getMonth() + 1).padStart(2, "0")}`;
 }
 
 export function WeekView() {
@@ -50,9 +62,10 @@ export function WeekView() {
   if (!revision) return null;
 
   const hasAlternatives = alternatives.length > 1;
-  const dayNames = t("week.day_names", { returnObjects: true }) as string[];
-  const grouped = groupByDate(revision.cookSlots);
+  const grouped = cardsByDate(revision);
   const sortedDates = Array.from(grouped.keys()).sort();
+  const dayInfo = new Map((revision.days ?? []).map((d) => [d.date, d]));
+  const summary = revision.summary;
 
   const { basket, budget } = revision;
   const isPartial = basket.completeTotalTetri === null;
@@ -98,36 +111,41 @@ export function WeekView() {
             />
           </View>
         )}
+        {summary && (
+          <Text style={styles.coverage}>
+            {t("week.summary_cooking", {
+              days: summary.totalCookingDays,
+              hours: summary.totalCookingHours,
+              avg: summary.avgCookingMinutesPerCookingDay,
+              recipes: summary.distinctRecipes,
+            })}
+          </Text>
+        )}
         {budget.status === "AFFORDABILITY_UNDETERMINED" && (
           <StatusBadge status="warning" label={t("week.undetermined")} />
         )}
       </View>
 
-      {sortedDates.map((date) => {
-        const slots = grouped.get(date) ?? [];
-        return (
-          <View key={date} style={styles.daySection}>
-            <View style={styles.dayHeader}>
-              <Text style={styles.dayName}>{dayLabel(date, dayNames)}</Text>
-              <Text style={styles.dayDate}>{formatDate(date)}</Text>
-            </View>
-            {slots.map((slot) => (
-              <MealCard
-                key={`${slot.date}-${slot.mealType}-${slot.recipeId}`}
-                slot={slot}
-                basketLines={basket.lines}
-                onPress={() =>
-                  router.push({
-                    pathname: "/(tabs)/week/recipe",
-                    params: { recipeId: slot.recipeId, servings: String(slot.servings) },
-                  })
-                }
-                onSwap={() => setSwapSlot(slot)}
-              />
-            ))}
-          </View>
-        );
-      })}
+      {sortedDates.map((date) => (
+        <DaySection key={date} date={date} day={dayInfo.get(date)}>
+          {(grouped.get(date) ?? []).map((card) => (
+            <MealCard
+              key={card.key}
+              slot={card.slot}
+              type={card.type}
+              cookDate={card.cookDate}
+              basketLines={basket.lines}
+              onPress={() =>
+                router.push({
+                  pathname: "/(tabs)/week/recipe",
+                  params: { recipeId: card.slot.recipeId, servings: String(card.slot.servings) },
+                })
+              }
+              onSwap={() => setSwapSlot(card.swapSlot)}
+            />
+          ))}
+        </DaySection>
+      ))}
       <SwapSheet
         slot={swapSlot}
         visible={swapSlot !== null}
@@ -186,23 +204,5 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: spacing.sm,
     marginTop: spacing.xs,
-  },
-  daySection: {
-    marginBottom: spacing.lg,
-  },
-  dayHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "baseline",
-    marginBottom: spacing.sm,
-  },
-  dayName: {
-    fontSize: typography.sizes.lg,
-    fontWeight: typography.weights.semibold,
-    color: colors.text,
-  },
-  dayDate: {
-    fontSize: typography.sizes.sm,
-    color: colors.muted,
   },
 });

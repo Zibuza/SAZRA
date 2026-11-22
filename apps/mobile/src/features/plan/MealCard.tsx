@@ -6,6 +6,8 @@ import type { BasketLine } from "../../../../../packages/core/src/pricing/basket
 import { MoneyText } from "../../ui";
 import { colors, spacing, typography, cardStyle, radius } from "../../ui/theme";
 import { localRecipes } from "../../data/localRecipes";
+import type { MealSlotType } from "../../../../../packages/core/src/planner/search";
+import { MealBadge } from "./MealBadge";
 
 const MEAL_TYPE_KEYS: Record<string, string> = {
   breakfast: "week.meal_breakfast",
@@ -36,21 +38,28 @@ interface MealCardProps {
   basketLines: BasketLine[];
   onPress: () => void;
   onSwap?: () => void;
+  /** meal-prep badge; absent on revisions saved before S6.6 */
+  type?: MealSlotType;
+  /** leftovers: date the food was prepared */
+  cookDate?: string;
 }
 
-export function MealCard({ slot, basketLines, onPress, onSwap }: MealCardProps) {
+export function MealCard({ slot, basketLines, onPress, onSwap, type, cookDate }: MealCardProps) {
   const { t, i18n } = useTranslation();
   const isKa = i18n.language === "ka";
   const title = isKa ? slot.recipeTitle_ka : slot.recipeTitle_en;
   const recipe = localRecipes.find((r) => r.id === slot.recipeId);
-  const priceTetri = recipePriceTetri(slot.recipeId, basketLines);
+  const isLeftover = type === "leftover";
+  // a leftover was bought with its cooking day; pricing it again would double count
+  const priceTetri = isLeftover ? null : recipePriceTetri(slot.recipeId, basketLines);
   const mealLabel = t(MEAL_TYPE_KEYS[slot.mealType] ?? slot.mealType);
 
   return (
     <Pressable style={styles.card} onPress={onPress} accessibilityRole="button">
+      {type && <MealBadge type={type} cookDate={cookDate} />}
       <View style={styles.topRow}>
         <Text style={styles.mealType}>{mealLabel}</Text>
-        {recipe && (
+        {recipe && !isLeftover && (
           <Text style={styles.time}>
             {t("week.prep_min", { min: recipe.activeMin })}
           </Text>
@@ -58,7 +67,9 @@ export function MealCard({ slot, basketLines, onPress, onSwap }: MealCardProps) 
       </View>
       <Text style={styles.title} numberOfLines={2}>{title}</Text>
       <View style={styles.bottomRow}>
-        {priceTetri !== null ? (
+        {isLeftover ? (
+          <Text style={styles.priceMissing}>{t("week.price_in_cook_day")}</Text>
+        ) : priceTetri !== null ? (
           <MoneyText tetri={priceTetri} size="sm" />
         ) : (
           <Text style={styles.priceMissing}>{t("week.price_missing")}</Text>

@@ -8,6 +8,13 @@ export const colors = {
   success: "#16A34A",
   border: "#E5E7EB",
   overlay: "rgba(0,0,0,0.4)",
+  /** cooking-day accent and day-section tint */
+  cook: "#C2410C",
+  cookTint: "#FFF7ED",
+  leftover: "#1D4ED8",
+  leftoverTint: "#EFF6FF",
+  quick: "#A16207",
+  quickTint: "#FEFCE8",
 } as const;
 
 export const spacing = {

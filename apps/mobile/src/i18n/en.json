@@ -182,10 +182,36 @@
     "total": "Total",
     "prep_min": "{{min}} min",
     "price_missing": "Price missing",
-    "day_names": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    "day_names": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
     "meal_breakfast": "Breakfast",
     "meal_lunch": "Lunch",
-    "meal_dinner": "Dinner"
+    "meal_dinner": "Dinner",
+    "badge_fresh": "Cooking",
+    "badge_leftover": "Leftover",
+    "badge_quick": "Quick",
+    "prepared_on": "Prepared {{day}}",
+    "day_names_on": [
+      "on Monday",
+      "on Tuesday",
+      "on Wednesday",
+      "on Thursday",
+      "on Friday",
+      "on Saturday",
+      "on Sunday"
+    ],
+    "cooking_day": "Cooking day",
+    "cooking_minutes": "≈ {{min}} min cooking",
+    "feeds_days": "Food for {{count}} days",
+    "price_in_cook_day": "Cost counted on the cooking day",
+    "summary_cooking": "{{days}} cooking days · {{hours}} h · avg {{avg}} min · {{recipes}} recipes"
   },
   "recipe": {
     "active_time": "Active: {{min}} min",

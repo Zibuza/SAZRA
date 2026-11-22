@@ -5,11 +5,13 @@ import type { PlanRequest } from "@sazra/core";
 import type { BasketResult } from "../../../../packages/core/src/pricing/basket";
 import type { BudgetResult } from "../../../../packages/core/src/planner/budget";
 import { evaluateBudget } from "../../../../packages/core/src/planner/budget";
-import type { WeightProfile } from "../../../../packages/core/src/planner/search";
+import type { MealSlotType, PlanDay, PlanSummary, WeightProfile } from "../../../../packages/core/src/planner/search";
 import type { Recipe } from "../../../../packages/core/src/recipes/schema";
 import type { SwapCandidate } from "../../../../packages/core/src/planner/swap";
 
 export interface SerializedCookSlot {
+  /** engine cook slot id; absent on revisions saved before S6.6 */
+  id?: string;
   date: string;
   mealType: string;
   recipeId: string;
@@ -18,12 +20,29 @@ export interface SerializedCookSlot {
   servings: number;
 }
 
+/** One eaten meal: fresh = cooked that day, leftover = cooked on cookDate, quick = no-cook or quick breakfast */
+export interface SerializedMeal {
+  date: string;
+  mealType: string;
+  recipeId: string;
+  recipeTitle_ka: string;
+  recipeTitle_en: string;
+  type: MealSlotType;
+  cookDate: string;
+  cookSlotId: string;
+  scaledServings: number;
+}
+
 export interface PlanRevision {
   id: string;
   createdAt: string;
   request: PlanRequest;
   profile: WeightProfile;
   cookSlots: SerializedCookSlot[];
+  /** absent on revisions saved before S6.6: the week view then falls back to cookSlots */
+  meals?: SerializedMeal[];
+  days?: PlanDay[];
+  summary?: PlanSummary;
   basket: BasketResult;
   budget: BudgetResult;
   warnings: string[];
@@ -69,17 +88,15 @@ export const usePlanStore = create<PlanState>()(
         const current = get().currentRevision;
         if (!current) return;
 
+        const swapped = { recipeId: fullRecipe.id, recipeTitle_ka: fullRecipe.title_ka, recipeTitle_en: fullRecipe.title_en };
+        const swappedIds = new Set<string>();
         const newCookSlots: SerializedCookSlot[] = current.cookSlots.map((s) => {
-          if (`${s.date}|${s.mealType}` === slotKey) {
-            return {
-              ...s,
-              recipeId: fullRecipe.id,
-              recipeTitle_ka: fullRecipe.title_ka,
-              recipeTitle_en: fullRecipe.title_en,
-            };
-          }
-          return s;
+          if (`${s.date}|${s.mealType}` !== slotKey) return s;
+          if (s.id) swappedIds.add(s.id);
+          return { ...s, ...swapped };
         });
+        // every meal eaten from the swapped batch (fresh and its leftovers) shows the new recipe
+        const newMeals = current.meals?.map((m) => (swappedIds.has(m.cookSlotId) ? { ...m, ...swapped } : m));
 
         const contingencyTetri = Math.round(
           candidate.basket.knownSubtotalTetri * (current.request.contingencyPercent / 100),
@@ -92,6 +109,9 @@ export const usePlanStore = create<PlanState>()(
           request: current.request,
           profile: current.profile,
           cookSlots: newCookSlots,
+          meals: newMeals,
+          days: current.days,
+          summary: current.summary,
           basket: candidate.basket,
           budget: newBudget,
           warnings: current.warnings,
