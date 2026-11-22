@@ -1,0 +1,63 @@
+{
+  "id": "rec_027",
+  "slug": "oatmeal-with-apples",
+  "revision": 1,
+  "status": "DRAFT",
+  "title_ka": "შვრიის ფაფა ვაშლით",
+  "title_en": "Oatmeal with Apples",
+  "cuisine": "international",
+  "dishType": "breakfast",
+  "mealSlots": ["breakfast"],
+  "baseServings": 4,
+  "activeMin": 10,
+  "totalMin": 15,
+  "equipment": { "required": ["stove"] },
+  "ingredients": [
+    {"ingredientId": "ing_045", "qty": 200, "unit": "g", "state": "rolled", "optional": false, "component": "main"},
+    {"ingredientId": "ing_015", "qty": 500, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
+    {"ingredientId": "ing_033", "qty": 300, "unit": "g", "state": "diced", "optional": false, "component": "garnish"},
+    {"ingredientId": "ing_059", "qty": 20, "unit": "g", "state": "granulated", "optional": true, "component": "main"},
+    {"ingredientId": "ing_073", "qty": 4, "unit": "g", "state": "ground", "optional": true, "component": "garnish"},
+    {"ingredientId": "ing_064", "qty": 2, "unit": "g", "state": "ground", "optional": false, "component": "main"}
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text_ka": "ქვაბში ჩაასხით რძე და 300 მლ წყალი; ადუღეთ.",
+      "text_en": "Combine milk and 300 ml water in a pot; bring to a boil.",
+      "ingredientRefs": ["ing_015"]
+    },
+    {
+      "n": 2,
+      "text_ka": "ჩაყარეთ შვრია და მარილი; შეამცირეთ ცეცხლი.",
+      "text_en": "Add oats and a pinch of salt; reduce heat.",
+      "ingredientRefs": ["ing_045", "ing_064"]
+    },
+    {
+      "n": 3,
+      "text_ka": "ხშირი ურიეთ 5 წუთი სქელდება.",
+      "text_en": "Stir frequently for 5 minutes until thickened.",
+      "ingredientRefs": []
+    },
+    {
+      "n": 4,
+      "text_ka": "ამასობაში ვაშლი გახეთ პატარა კუბებად.",
+      "text_en": "Meanwhile dice the apple into small cubes.",
+      "ingredientRefs": ["ing_033"]
+    },
+    {
+      "n": 5,
+      "text_ka": "შაქარი ჩაამატეთ ფაფაში; გაანაწილეთ ჯამებზე; ზემოთ დაალაგეთ ვაშლი და სურვილის შემთხვევაში მოაყარეთ დარიჩინი.",
+      "text_en": "Stir in sugar; divide between bowls; top with apple and dust with cinnamon if using.",
+      "ingredientRefs": ["ing_059", "ing_073"]
+    }
+  ],
+  "declaredAllergens": ["dairy", "gluten"],
+  "dietTags": ["vegetarian"],
+  "fridgeDays": 1,
+  "reheat": true,
+  "source": "MVP-0 draft",
+  "license": "original",
+  "reviewedBy": null,
+  "reviewedAt": null
+}

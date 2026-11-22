@@ -1,0 +1,78 @@
+{
+  "id": "rec_030",
+  "slug": "pasta-with-lentils",
+  "revision": 1,
+  "status": "DRAFT",
+  "title_ka": "მაკარონი ოსპით",
+  "title_en": "Pasta with Lentils",
+  "cuisine": "international",
+  "dishType": "main",
+  "mealSlots": ["lunch", "dinner"],
+  "baseServings": 4,
+  "activeMin": 20,
+  "totalMin": 40,
+  "equipment": { "required": ["stove"] },
+  "ingredients": [
+    {"ingredientId": "ing_041", "qty": 300, "unit": "g", "state": "dry", "optional": false, "component": "main"},
+    {"ingredientId": "ing_004", "qty": 200, "unit": "g", "state": "dry", "optional": false, "component": "main"},
+    {"ingredientId": "ing_017", "qty": 150, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
+    {"ingredientId": "ing_018", "qty": 15, "unit": "g", "state": "minced", "optional": false, "component": "main"},
+    {"ingredientId": "ing_021", "qty": 70, "unit": "g", "state": "paste", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_051", "qty": 4, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_046", "qty": 40, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
+    {"ingredientId": "ing_064", "qty": 7, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_068", "qty": 2, "unit": "g", "state": "ground", "optional": false, "component": "main"}
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text_ka": "წითელი ოსპი ჩაყარეთ ქვაბში; დაასხით 500 მლ წყალი; ადუღეთ 20 წუთი რბილობამდე.",
+      "text_en": "Put red lentils in a pot; add 500 ml water; boil for 20 minutes until soft.",
+      "ingredientRefs": ["ing_004"]
+    },
+    {
+      "n": 2,
+      "text_ka": "გადაწუროთ ოსპი; მარილიანი წყლის ქვაბში მაკარონი მოხარშეთ პაკეტის მიხედვით.",
+      "text_en": "Drain lentils; in a pot of salted boiling water cook pasta according to package.",
+      "ingredientRefs": ["ing_041", "ing_064"]
+    },
+    {
+      "n": 3,
+      "text_ka": "ცალ ტაფაში გახურეთ ზეთი; შეწვით ხახვი 5 წუთი.",
+      "text_en": "In a separate pan heat oil; fry onion for 5 minutes.",
+      "ingredientRefs": ["ing_046", "ing_017"]
+    },
+    {
+      "n": 4,
+      "text_ka": "ჩაყარეთ ნიორი და კამა; შეწვით 1 წუთი.",
+      "text_en": "Add garlic and cumin; cook for 1 minute.",
+      "ingredientRefs": ["ing_018", "ing_051"]
+    },
+    {
+      "n": 5,
+      "text_ka": "ჩაყარეთ პომიდვრის პასტა; ურიეთ 2 წუთი.",
+      "text_en": "Add tomato paste and stir for 2 minutes.",
+      "ingredientRefs": ["ing_021"]
+    },
+    {
+      "n": 6,
+      "text_ka": "ჩაამატეთ ოსპი და გადაწურული მაკარონი; ყველაფერი შეურიეთ.",
+      "text_en": "Add lentils and drained pasta; stir everything together.",
+      "ingredientRefs": []
+    },
+    {
+      "n": 7,
+      "text_ka": "პილპილი მოაყარეთ; კიდევ 2 წუთი გაახურეთ და გაასხვავეთ.",
+      "text_en": "Season with black pepper; heat for 2 more minutes and serve.",
+      "ingredientRefs": ["ing_068"]
+    }
+  ],
+  "declaredAllergens": ["gluten"],
+  "dietTags": ["vegan", "vegetarian"],
+  "fridgeDays": 3,
+  "reheat": true,
+  "source": "MVP-0 draft",
+  "license": "original",
+  "reviewedBy": null,
+  "reviewedAt": null
+}
