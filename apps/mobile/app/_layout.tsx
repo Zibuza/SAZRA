@@ -27,6 +27,11 @@ export default function RootLayout() {
     function redirect() {
       SplashScreen.hideAsync();
       if (!usePlanStore.getState().savedPlan) {
+        console.log(
+          "[RootLayout] redirecting to onboarding, savedPlan:",
+          usePlanStore.getState().savedPlan,
+        );
+
         router.replace("/(onboarding)");
       }
     }

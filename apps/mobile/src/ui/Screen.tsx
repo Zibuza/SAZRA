@@ -20,7 +20,7 @@ export function Screen({ children, scroll = true, style, edges }: ScreenProps) {
       {children}
     </ScrollView>
   ) : (
-    <View style={[styles.content, style]}>{children}</View>
+    <View style={[styles.content, { flex: 1 }, style]}>{children}</View>
   );
 
   return (

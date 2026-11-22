@@ -13,5 +13,8 @@
   },
   "devDependencies": {
     "semver": "^7.8.6"
+  },
+  "dependencies": {
+    "@expo/vector-icons": "^15.1.1"
   }
 }
