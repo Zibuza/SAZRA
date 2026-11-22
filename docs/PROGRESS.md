@@ -17,3 +17,5 @@ S2.1 | files: data/ingredients.csv (67), data/aliases.csv (225), data/skus.csv (
 Tests: npm run validate:data passes. Pack sizes are guesses — verify in store before Day 6. Georgian spellings need manual review.
 S2.2 | files: packages/core/src/text.ts, packages/core/src/text.test.ts
 Tests: 19 passing (normalize, georgianToLatin, searchIngredients). AT-55 passes for ka/en/ru/padded queries. No open issues.
+S2.3 | files: packages/core/src/pricing/packs.ts, packages/core/src/pricing/packs.test.ts
+Tests: 7 passing (AT-18, AT-19, AT-20, mixed-1100g, mixed-900g, AT-21, UNKNOWN). No open issues.
