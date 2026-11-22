@@ -13,15 +13,16 @@ type ApplianceKey = keyof OnboardingDraft["kitchen"];
 interface ApplianceCard {
   key: ApplianceKey;
   icon: keyof typeof Ionicons.glyphMap;
+  selectedBg: string;
 }
 
 const APPLIANCES: ApplianceCard[] = [
-  { key: "stove",    icon: "flame-outline"    },
-  { key: "oven",     icon: "grid-outline"     },
-  { key: "microwave",icon: "radio-outline"    },
-  { key: "fridge",   icon: "snow-outline"     },
-  { key: "freezer",  icon: "cube-outline"     },
-  { key: "airFryer", icon: "aperture-outline" },
+  { key: "stove",    icon: "flame-outline",           selectedBg: "#FFEDD5" },
+  { key: "oven",     icon: "grid-outline",            selectedBg: "#FEE2E2" },
+  { key: "microwave",icon: "tv-outline",              selectedBg: "#DBEAFE" },
+  { key: "fridge",   icon: "file-tray-full-outline",  selectedBg: "#CFFAFE" },
+  { key: "freezer",  icon: "snow-outline",            selectedBg: "#E0E7FF" },
+  { key: "airFryer", icon: "thunderstorm-outline",    selectedBg: "#F3E8FF" },
 ];
 
 export default function KitchenScreen() {
@@ -41,13 +42,13 @@ export default function KitchenScreen() {
       </View>
 
       <View style={styles.grid}>
-        {APPLIANCES.map(({ key, icon }) => {
+        {APPLIANCES.map(({ key, icon, selectedBg }) => {
           const active = draft.kitchen[key];
           const label = t(`onboarding.appliance_${key}`);
           return (
             <Pressable
               key={key}
-              style={[styles.card, active && styles.cardActive]}
+              style={[styles.card, active && { backgroundColor: selectedBg, borderColor: colors.accent }]}
               onPress={() => toggle(key)}
               accessibilityRole="checkbox"
               accessibilityState={{ checked: active }}
@@ -109,10 +110,6 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     paddingVertical: spacing.lg,
     ...shadow.card,
-  },
-  cardActive: {
-    backgroundColor: "#D1FAE5",
-    borderColor: colors.accent,
   },
   cardEmoji: {
     fontSize: 28,
