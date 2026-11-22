@@ -1,0 +1,77 @@
+{
+  "id": "rec_022",
+  "slug": "chicken-roasted-potatoes",
+  "revision": 1,
+  "status": "DRAFT",
+  "title_ka": "გამომცხვარი ქათამი კარტოფილით",
+  "title_en": "Chicken with Roasted Potatoes",
+  "cuisine": "european",
+  "dishType": "main",
+  "mealSlots": ["lunch", "dinner"],
+  "baseServings": 4,
+  "activeMin": 15,
+  "totalMin": 65,
+  "equipment": { "required": ["oven"] },
+  "ingredients": [
+    {"ingredientId": "ing_005", "qty": 800, "unit": "g", "state": "raw", "optional": false, "component": "main"},
+    {"ingredientId": "ing_024", "qty": 800, "unit": "g", "state": "wedges", "optional": false, "component": "main"},
+    {"ingredientId": "ing_018", "qty": 30, "unit": "g", "state": "crushed", "optional": false, "component": "main"},
+    {"ingredientId": "ing_057", "qty": 5, "unit": "g", "state": "dried", "optional": false, "component": "main"},
+    {"ingredientId": "ing_046", "qty": 50, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
+    {"ingredientId": "ing_064", "qty": 10, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_068", "qty": 3, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_035", "qty": 60, "unit": "g", "state": "whole", "optional": true, "component": "garnish"}
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text_ka": "გახურეთ ღუმელი 200°C-მდე.",
+      "text_en": "Preheat oven to 200°C.",
+      "ingredientRefs": []
+    },
+    {
+      "n": 2,
+      "text_ka": "კარტოფილი გაჭერით სოლებად; ნიორი გამომბ.",
+      "text_en": "Cut potatoes into wedges; crush garlic.",
+      "ingredientRefs": ["ing_024", "ing_018"]
+    },
+    {
+      "n": 3,
+      "text_ka": "კარტოფილი შეაზავეთ ზეთში, ნიორს, მარილს, შავ პილპილს და ნახევარ როზმარინს.",
+      "text_en": "Toss potatoes with oil, garlic, salt, pepper and half the rosemary.",
+      "ingredientRefs": ["ing_046", "ing_064", "ing_068", "ing_057"]
+    },
+    {
+      "n": 4,
+      "text_ka": "ქათმის ბარკლებს მოაყარეთ მარილი, შავი პილპილი, დარჩენილი როზმარინი.",
+      "text_en": "Season chicken thighs with salt, pepper and remaining rosemary.",
+      "ingredientRefs": ["ing_005"]
+    },
+    {
+      "n": 5,
+      "text_ka": "გამოცხობის ფორმაში გაშალეთ კარტოფილი; ქათამი მიჯინეთ ზედ.",
+      "text_en": "Spread potatoes in a roasting dish; place chicken on top.",
+      "ingredientRefs": []
+    },
+    {
+      "n": 6,
+      "text_ka": "გამოაცხვეთ 45 წუთი ქათამი ოქრისფრამდე, კარტოფილი - ხრაშუნამდე.",
+      "text_en": "Roast for 45 minutes until chicken is golden and potatoes are crispy.",
+      "ingredientRefs": []
+    },
+    {
+      "n": 7,
+      "text_ka": "5 წუთი გამოაჩერეთ. სურვილისამებრ გამოწუროთ ლიმონი; სერვირება გააკეთეთ.",
+      "text_en": "Rest for 5 minutes. Squeeze lemon if using and serve.",
+      "ingredientRefs": ["ing_035"]
+    }
+  ],
+  "declaredAllergens": [],
+  "dietTags": [],
+  "fridgeDays": 2,
+  "reheat": true,
+  "source": "MVP-0 draft",
+  "license": "original",
+  "reviewedBy": "",
+  "reviewedAt": null
+}

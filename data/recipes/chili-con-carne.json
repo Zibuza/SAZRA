@@ -1,0 +1,82 @@
+{
+  "id": "rec_021",
+  "slug": "chili-con-carne",
+  "revision": 1,
+  "status": "DRAFT",
+  "title_ka": "ჩილი კონ კარნე",
+  "title_en": "Chili con Carne",
+  "cuisine": "mexican",
+  "dishType": "main",
+  "mealSlots": ["lunch", "dinner"],
+  "baseServings": 4,
+  "activeMin": 20,
+  "totalMin": 55,
+  "equipment": { "required": ["stove"] },
+  "ingredients": [
+    {"ingredientId": "ing_007", "qty": 500, "unit": "g", "state": "raw", "optional": false, "component": "main"},
+    {"ingredientId": "ing_067", "qty": 400, "unit": "g", "state": "canned", "optional": false, "component": "main"},
+    {"ingredientId": "ing_020", "qty": 800, "unit": "g", "state": "canned", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_021", "qty": 70, "unit": "g", "state": "paste", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_017", "qty": 150, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
+    {"ingredientId": "ing_018", "qty": 20, "unit": "g", "state": "minced", "optional": false, "component": "main"},
+    {"ingredientId": "ing_022", "qty": 150, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
+    {"ingredientId": "ing_051", "qty": 5, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_052", "qty": 5, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_055", "qty": 2, "unit": "g", "state": "dried", "optional": false, "component": "main"},
+    {"ingredientId": "ing_046", "qty": 30, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
+    {"ingredientId": "ing_064", "qty": 8, "unit": "g", "state": "ground", "optional": false, "component": "main"},
+    {"ingredientId": "ing_068", "qty": 2, "unit": "g", "state": "ground", "optional": false, "component": "main"}
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text_ka": "ქვაბში გახურეთ ზეთი; შეწვით ხახვი და ტკბილი წიწაკა 8 წუთი.",
+      "text_en": "Heat oil in a pot; fry onion and bell pepper for 8 minutes.",
+      "ingredientRefs": ["ing_046", "ing_017", "ing_022"]
+    },
+    {
+      "n": 2,
+      "text_ka": "ჩაყარეთ ნიორი; შეწვით 2 წუთი.",
+      "text_en": "Add garlic and fry for 2 minutes.",
+      "ingredientRefs": ["ing_018"]
+    },
+    {
+      "n": 3,
+      "text_ka": "ჩაყარეთ გატარებული ხორცი; შეწვით 5 წუთი, ჩაოჩვეთ ნაჭრები.",
+      "text_en": "Add ground beef; brown for 5 minutes, breaking up lumps.",
+      "ingredientRefs": ["ing_007"]
+    },
+    {
+      "n": 4,
+      "text_ka": "ჩაყარეთ კამა, პაპრიკა, ცხარე წიწაკა; ურიეთ 1 წუთი.",
+      "text_en": "Add cumin, paprika and chili; stir for 1 minute.",
+      "ingredientRefs": ["ing_051", "ing_052", "ing_055"]
+    },
+    {
+      "n": 5,
+      "text_ka": "ჩაყარეთ პომიდვრის პასტა; ურიეთ 2 წუთი.",
+      "text_en": "Add tomato paste and stir for 2 minutes.",
+      "ingredientRefs": ["ing_021"]
+    },
+    {
+      "n": 6,
+      "text_ka": "ჩაყარეთ დაკონსერვებული პომიდორი; ჩაასხით 200 მლ წყალი; ადუღეთ.",
+      "text_en": "Add canned tomato and 200 ml water; bring to boil.",
+      "ingredientRefs": ["ing_020"]
+    },
+    {
+      "n": 7,
+      "text_ka": "ჩაყარეთ გამოშხვება ლობიო; ადუღეთ 20 წუთი. დაამარილეთ, სერვირება გააკეთეთ.",
+      "text_en": "Add drained kidney beans; simmer for 20 minutes. Season and serve.",
+      "ingredientRefs": ["ing_067", "ing_064", "ing_068"]
+    }
+  ],
+  "declaredAllergens": [],
+  "dietTags": [],
+  "fridgeDays": 4,
+  "reheat": true,
+  "source": "MVP-0 draft",
+  "license": "original",
+  "reviewedBy": "",
+  "reviewedAt": null
+}

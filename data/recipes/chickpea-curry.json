@@ -1,0 +1,74 @@
+{
+  "id": "rec_018",
+  "slug": "chickpea-curry",
+  "revision": 1,
+  "status": "DRAFT",
+  "title_ka": "ნუტის კარი",
+  "title_en": "Chickpea Curry",
+  "cuisine": "indian",
+  "dishType": "main",
+  "mealSlots": ["lunch", "dinner"],
+  "baseServings": 4,
+  "activeMin": 20,
+  "totalMin": 35,
+  "equipment": { "required": ["stove"] },
+  "ingredients": [
+    {"ingredientId": "ing_002", "qty": 800, "unit": "g", "state": "canned", "optional": false, "component": "main"},
+    {"ingredientId": "ing_017", "qty": 200, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
+    {"ingredientId": "ing_018", "qty": 20, "unit": "g", "state": "minced", "optional": false, "component": "main"},
+    {"ingredientId": "ing_032", "qty": 20, "unit": "g", "state": "minced", "optional": false, "component": "main"},
+    {"ingredientId": "ing_020", "qty": 400, "unit": "g", "state": "canned", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_071", "qty": 400, "unit": "ml", "state": "liquid", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_054", "qty": 10, "unit": "g", "state": "ground", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_053", "qty": 3, "unit": "g", "state": "ground", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_051", "qty": 3, "unit": "g", "state": "ground", "optional": false, "component": "sauce"},
+    {"ingredientId": "ing_046", "qty": 30, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
+    {"ingredientId": "ing_064", "qty": 7, "unit": "g", "state": "ground", "optional": false, "component": "main"}
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text_ka": "ქვაბში გახურეთ ზეთი; შეწვით ხახვი 10 წუთი ოქრისფრამდე.",
+      "text_en": "Heat oil in a pot; fry onion for 10 minutes until golden.",
+      "ingredientRefs": ["ing_046", "ing_017"]
+    },
+    {
+      "n": 2,
+      "text_ka": "ჩაყარეთ ნიორი და კოჭა; შეწვით 2 წუთი.",
+      "text_en": "Add garlic and ginger; fry for 2 minutes.",
+      "ingredientRefs": ["ing_018", "ing_032"]
+    },
+    {
+      "n": 3,
+      "text_ka": "ჩაყარეთ კარის ფხვნილი, კურკუმა, კამა; ურიეთ 2 წუთი.",
+      "text_en": "Add curry powder, turmeric and cumin; stir for 2 minutes.",
+      "ingredientRefs": ["ing_054", "ing_053", "ing_051"]
+    },
+    {
+      "n": 4,
+      "text_ka": "ჩაყარეთ დაკონსერვებული პომიდორი; ადუღეთ 5 წუთი.",
+      "text_en": "Add canned tomato; simmer for 5 minutes.",
+      "ingredientRefs": ["ing_020"]
+    },
+    {
+      "n": 5,
+      "text_ka": "ჩაყარეთ გამოშხვება ნუტი და ქოქოსის რძე; ადუღეთ 15 წუთი.",
+      "text_en": "Add drained chickpeas and coconut milk; simmer for 15 minutes.",
+      "ingredientRefs": ["ing_002", "ing_071"]
+    },
+    {
+      "n": 6,
+      "text_ka": "დაამარილეთ; სერვირება გააკეთეთ ბრინჯთან ერთად.",
+      "text_en": "Season with salt and serve with rice.",
+      "ingredientRefs": ["ing_064"]
+    }
+  ],
+  "declaredAllergens": ["celery", "mustard"],
+  "dietTags": ["vegetarian", "vegan"],
+  "fridgeDays": 3,
+  "reheat": true,
+  "source": "MVP-0 draft",
+  "license": "original",
+  "reviewedBy": "",
+  "reviewedAt": null
+}
