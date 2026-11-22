@@ -18,7 +18,6 @@ const MEAL_OPTIONS: MealOption[] = [
   { id: "breakfast", icon: "sunny-outline",      color: "#D97706", bgColor: "#FEF3C7" },
   { id: "lunch",     icon: "restaurant-outline", color: "#16A34A", bgColor: "#DCFCE7" },
   { id: "dinner",    icon: "moon-outline",       color: "#EA580C", bgColor: "#FFEDD5" },
-  { id: "snack",     icon: "nutrition-outline",  color: "#DB2777", bgColor: "#FCE7F3" },
 ];
 
 export default function MealsScreen() {

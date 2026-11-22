@@ -22,7 +22,7 @@ export interface SearchConfig {
   maxIterations: number;
 }
 
-const DEFAULT_CONFIG: SearchConfig = { beamWidth: 5, maxIterations: 500 };
+const DEFAULT_CONFIG: SearchConfig = { beamWidth: 5, maxIterations: 5000 };
 
 export interface PlanOption {
   profile: WeightProfile;
