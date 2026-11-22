@@ -15,3 +15,5 @@ S1.3 | files: packages/core/src/types.ts, supabase/migrations/0001_catalog.sql, 
 Typecheck clean. Seed: Tbilisi / Nikora / Vazha-Pshavela branch. Apply migration+seed in Supabase SQL editor manually.
 S2.1 | files: data/ingredients.csv (67), data/aliases.csv (225), data/skus.csv (90), data/prices/template.csv (90), scripts/validate-data.ts
 Tests: npm run validate:data passes. Pack sizes are guesses — verify in store before Day 6. Georgian spellings need manual review.
+S2.2 | files: packages/core/src/text.ts, packages/core/src/text.test.ts
+Tests: 19 passing (normalize, georgianToLatin, searchIngredients). AT-55 passes for ka/en/ru/padded queries. No open issues.
