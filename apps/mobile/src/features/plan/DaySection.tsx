@@ -86,15 +86,15 @@ const styles = StyleSheet.create({
   cookBadgeText: { color: colors.surface, fontSize: typography.sizes.xs, fontWeight: typography.weights.semibold },
   cookMeta: { fontSize: typography.sizes.xs, color: colors.cook, fontWeight: typography.weights.medium },
   uncoveredSection: {
-    backgroundColor: "#FFFBEB",
+    backgroundColor: "#FEF3C7",
     borderLeftWidth: 4,
-    borderLeftColor: "#F59E0B",
+    borderLeftColor: colors.warn,
     borderRadius: radius.md,
     padding: spacing.sm,
   },
   emptyBox: {
     borderWidth: 1,
-    borderColor: "#FDE68A",
+    borderColor: colors.warn,
     borderStyle: "dashed",
     borderRadius: radius.md,
     paddingVertical: spacing.md,

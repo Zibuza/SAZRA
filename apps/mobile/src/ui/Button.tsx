@@ -8,7 +8,7 @@ import {
 } from "react-native";
 import { colors, minTouchTarget, radius, spacing, typography } from "./theme";
 
-type Variant = "primary" | "secondary" | "ghost" | "danger";
+type Variant = "primary" | "secondary" | "ghost" | "danger" | "warm";
 
 interface ButtonProps extends Omit<PressableProps, "style"> {
   label: string;
@@ -43,7 +43,7 @@ export function Button({
     >
       {loading ? (
         <ActivityIndicator
-          color={variant === "primary" ? colors.surface : colors.accent}
+          color={variant === "primary" || variant === "danger" || variant === "warm" ? colors.surface : colors.accent}
           size="small"
         />
       ) : (
@@ -56,7 +56,7 @@ export function Button({
 const styles = StyleSheet.create({
   base: {
     minHeight: minTouchTarget,
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
     paddingHorizontal: spacing.xl,
     paddingVertical: spacing.md,
     alignItems: "center",
@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     opacity: 0.4,
   },
   pressed: {
-    opacity: 0.8,
+    opacity: 0.85,
   },
   primary: {
     backgroundColor: colors.accent,
@@ -86,6 +86,9 @@ const styles = StyleSheet.create({
   danger: {
     backgroundColor: colors.error,
   },
+  warm: {
+    backgroundColor: colors.warn,
+  },
   label: {
     fontSize: typography.sizes.md,
     fontWeight: typography.weights.semibold,
@@ -100,6 +103,9 @@ const styles = StyleSheet.create({
     color: colors.accent,
   },
   dangerLabel: {
+    color: colors.surface,
+  },
+  warmLabel: {
     color: colors.surface,
   },
 });

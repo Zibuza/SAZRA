@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { router } from "expo-router";
 import { validateSchedule, type ScheduleValidation } from "@sazra/core";
-import { Screen, Button } from "../../src/ui";
+import { Screen, Button, ProgressDots } from "../../src/ui";
 import { colors, spacing, typography, radius, shadow, minTouchTarget } from "../../src/ui/theme";
 import { useOnboardingStore } from "../../src/store";
 
@@ -148,7 +148,7 @@ export default function ScheduleScreen() {
   return (
     <Screen>
       <View style={styles.header}>
-        <Text style={styles.step}>6 / 12</Text>
+        <ProgressDots total={11} current={4} />
         <Text style={styles.title}>{t("onboarding.schedule_title")}</Text>
       </View>
 

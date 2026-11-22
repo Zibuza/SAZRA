@@ -2,7 +2,7 @@ import React from "react";
 import { StyleSheet, Text, View, Pressable } from "react-native";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
-import { Screen, Button } from "../../src/ui";
+import { Screen, Button, ProgressDots } from "../../src/ui";
 import { colors, spacing, typography, radius, cardStyle } from "../../src/ui/theme";
 import { useOnboardingStore } from "../../src/store";
 
@@ -33,7 +33,7 @@ export default function CityScreen() {
   return (
     <Screen>
       <View style={styles.header}>
-        <Text style={styles.step}>2 / 6</Text>
+        <ProgressDots total={11} current={0} />
         <Text style={styles.title}>{t("onboarding.city_title")}</Text>
         <Text style={styles.subtitle}>{t("onboarding.city_subtitle")}</Text>
       </View>

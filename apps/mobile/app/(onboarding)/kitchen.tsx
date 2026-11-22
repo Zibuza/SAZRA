@@ -3,7 +3,7 @@ import { StyleSheet, Text, View, Pressable } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
-import { Screen, Button } from "../../src/ui";
+import { Screen, Button, ProgressDots } from "../../src/ui";
 import { colors, spacing, typography, radius, shadow, minTouchTarget } from "../../src/ui/theme";
 import { useOnboardingStore } from "../../src/store";
 import type { OnboardingDraft } from "../../src/store";
@@ -36,7 +36,7 @@ export default function KitchenScreen() {
   return (
     <Screen>
       <View style={styles.header}>
-        <Text style={styles.step}>7 / 12</Text>
+        <ProgressDots total={11} current={5} />
         <Text style={styles.title}>{t("onboarding.kitchen_title")}</Text>
         <Text style={styles.subtitle}>{t("onboarding.kitchen_subtitle")}</Text>
       </View>

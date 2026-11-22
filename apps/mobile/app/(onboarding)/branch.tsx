@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, View, Pressable, ActivityIndicator } from "react-native";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
-import { Screen, Button } from "../../src/ui";
+import { Screen, Button, ProgressDots } from "../../src/ui";
 import { colors, spacing, typography, radius, cardStyle } from "../../src/ui/theme";
 import { useOnboardingStore } from "../../src/store";
 import { supabaseUrl, supabaseAnonKey } from "../../src/data/supabase";
@@ -57,7 +57,7 @@ export default function BranchScreen() {
   return (
     <Screen>
       <View style={styles.header}>
-        <Text style={styles.step}>3 / 6</Text>
+        <ProgressDots total={11} current={1} />
         <Text style={styles.title}>{t("onboarding.branch_title")}</Text>
         <Text style={styles.subtitle}>{t("onboarding.branch_subtitle")}</Text>
       </View>

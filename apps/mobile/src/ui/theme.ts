@@ -1,20 +1,34 @@
 export const colors = {
-  accent: "#0D7C66",
-  background: "#FAFAFA",
+  /** Deep Green — primary brand, primary buttons, borders, headings on brand surfaces */
+  accent: "#0B6B4A",
+  /** Fresh Green — active/selected state tint and success */
+  active: "#22C55E",
+  /** Light Neutral — screen background */
+  background: "#F3F5F4",
+  /** White — cards, inputs, tab bar */
   surface: "#FFFFFF",
-  text: "#1A1A1A",
+  /** Mint Green — selected card tint, soft highlight */
+  softBg: "#DDF7EB",
+  /** Warm Sand — summary cards, hero surfaces */
+  cardWarm: "#F8EEDB",
+  /** Warm Amber — food accent, warnings, shopping CTA */
+  warn: "#F59E0B",
+  /** Charcoal — body text, icons */
+  text: "#1F2937",
   muted: "#6B7280",
-  error: "#DC2626",
-  success: "#16A34A",
   border: "#E5E7EB",
+  /** Status colors */
+  error: "#EF4444",
+  success: "#22C55E",
+  info: "#3B82F6",
   overlay: "rgba(0,0,0,0.4)",
-  /** cooking-day accent and day-section tint */
-  cook: "#C2410C",
-  cookTint: "#FFF7ED",
-  leftover: "#1D4ED8",
-  leftoverTint: "#EFF6FF",
-  quick: "#A16207",
-  quickTint: "#FEFCE8",
+  /** Meal-type strip colors */
+  cook: "#22C55E",
+  cookTint: "#DDF7EB",
+  leftover: "#F59E0B",
+  leftoverTint: "#FEF3C7",
+  quick: "#9CA3AF",
+  quickTint: "#F3F5F4",
 } as const;
 
 export const spacing = {
@@ -28,9 +42,10 @@ export const spacing = {
 } as const;
 
 export const radius = {
-  sm: 4,
+  sm: 6,
   md: 8,
-  lg: 16,
+  lg: 12,
+  xl: 16,
   full: 9999,
 } as const;
 
@@ -38,9 +53,16 @@ export const shadow = {
   card: {
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.08,
+    shadowOpacity: 0.06,
     shadowRadius: 4,
     elevation: 2,
+  },
+  raised: {
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 4,
   },
 } as const;
 
@@ -49,12 +71,12 @@ export const typography = {
   fontFamily: undefined as string | undefined,
   sizes: {
     xs: 11,
-    sm: 13,
-    md: 15,
-    lg: 17,
-    xl: 20,
+    sm: 12,
+    md: 14,
+    lg: 16,
+    xl: 18,
     xxl: 24,
-    xxxl: 30,
+    xxxl: 32,
   },
   weights: {
     regular: "400" as const,
@@ -68,7 +90,7 @@ export const minTouchTarget = 48;
 
 export const cardStyle = {
   backgroundColor: colors.surface,
-  borderRadius: radius.md,
+  borderRadius: radius.lg,
   ...shadow.card,
   padding: spacing.lg,
 } as const;

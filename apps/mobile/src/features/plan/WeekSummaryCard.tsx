@@ -5,7 +5,7 @@ import { useRepriceStore } from "../../store";
 import type { PlanRevision } from "../../store";
 import type { BasketResult } from "../../../../../packages/core/src/pricing/basket";
 import { MoneyText, StatusBadge } from "../../ui";
-import { colors, spacing, typography, cardStyle } from "../../ui/theme";
+import { colors, spacing, typography, radius, shadow } from "../../ui/theme";
 import { loadLocalCatalog } from "../../data/catalog";
 
 interface WeekSummaryCardProps {
@@ -104,7 +104,10 @@ function BudgetBadge({ budget, t }: { budget: PlanRevision["budget"]; t: ReturnT
 
 const styles = StyleSheet.create({
   summaryCard: {
-    ...cardStyle,
+    backgroundColor: colors.cardWarm,
+    borderRadius: radius.lg,
+    padding: spacing.lg,
+    ...shadow.card,
     marginBottom: spacing.lg,
     gap: spacing.sm,
   },
@@ -137,9 +140,10 @@ const styles = StyleSheet.create({
     marginTop: spacing.sm,
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.lg,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.accent,
-    borderRadius: 6,
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
     alignSelf: "flex-start",
     minHeight: 36,
     justifyContent: "center",

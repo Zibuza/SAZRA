@@ -48,34 +48,34 @@ const styles = StyleSheet.create({
   },
   text: {
     fontSize: typography.sizes.xs,
-    fontWeight: typography.weights.medium,
+    fontWeight: typography.weights.semibold,
   },
   ok: {
-    backgroundColor: "#F0FDF4",
+    backgroundColor: colors.softBg,
     borderColor: colors.success,
   },
   okText: {
-    color: colors.success,
+    color: colors.accent,
   },
   warning: {
-    backgroundColor: "#FFFBEB",
-    borderColor: "#D97706",
+    backgroundColor: "#FEF3C7",
+    borderColor: colors.warn,
   },
   warningText: {
     color: "#92400E",
   },
   error: {
-    backgroundColor: "#FEF2F2",
+    backgroundColor: "#FEE2E2",
     borderColor: colors.error,
   },
   errorText: {
     color: colors.error,
   },
   info: {
-    backgroundColor: "#EFF6FF",
-    borderColor: "#3B82F6",
+    backgroundColor: "#DBEAFE",
+    borderColor: colors.info,
   },
   infoText: {
-    color: "#1D4ED8",
+    color: colors.info,
   },
 });

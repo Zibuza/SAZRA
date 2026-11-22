@@ -1,10 +1,11 @@
 import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import type { SerializedCookSlot } from "../../store";
 import type { BasketLine } from "../../../../../packages/core/src/pricing/basket";
 import { MoneyText } from "../../ui";
-import { colors, spacing, typography, cardStyle, radius } from "../../ui/theme";
+import { colors, spacing, typography, radius, shadow } from "../../ui/theme";
 import { localRecipes } from "../../data/localRecipes";
 import type { MealSlotType } from "../../../../../packages/core/src/planner/search";
 import { MealBadge } from "./MealBadge";
@@ -33,6 +34,12 @@ function recipePriceTetri(
   return total;
 }
 
+function stripColor(type?: MealSlotType): string {
+  if (type === "leftover") return colors.leftover;
+  if (type === "quick") return colors.quick;
+  return colors.cook;
+}
+
 interface MealCardProps {
   slot: SerializedCookSlot;
   basketLines: BasketLine[];
@@ -52,41 +59,47 @@ export function MealCard({ slot, basketLines, onPress, onSwap, type, cookDate, f
   const title = isKa ? slot.recipeTitle_ka : slot.recipeTitle_en;
   const recipe = localRecipes.find((r) => r.id === slot.recipeId);
   const isLeftover = type === "leftover";
-  // a leftover was bought with its cooking day; pricing it again would double count
   const priceTetri = isLeftover ? null : recipePriceTetri(slot.recipeId, basketLines);
   const mealLabel = t(MEAL_TYPE_KEYS[slot.mealType] ?? slot.mealType);
 
   return (
-    <Pressable style={[styles.card, flag === "replace" && styles.cardReplace]} onPress={onPress} accessibilityRole="button">
-      {type && <MealBadge type={type} cookDate={cookDate} />}
-      {flag === "replace" && (
-        <Text style={[styles.flag, styles.flagReplace]}>{t("unavailable.needs_replacement")}</Text>
-      )}
-      {flag === "unavailable" && (
-        <Text style={[styles.flag, styles.flagWarning]}>{t("unavailable.ingredient_unavailable")}</Text>
-      )}
-      <View style={styles.topRow}>
-        <Text style={styles.mealType}>{mealLabel}</Text>
-        {recipe && !isLeftover && (
-          <Text style={styles.time}>
-            {t("week.prep_min", { min: recipe.activeMin })}
-          </Text>
+    <Pressable
+      style={[styles.card, flag === "replace" && styles.cardReplace]}
+      onPress={onPress}
+      accessibilityRole="button"
+    >
+      <View style={[styles.strip, { backgroundColor: stripColor(type) }]} />
+      <View style={styles.body}>
+        {type && <MealBadge type={type} cookDate={cookDate} />}
+        {flag === "replace" && (
+          <Text style={[styles.flag, styles.flagReplace]}>{t("unavailable.needs_replacement")}</Text>
         )}
-      </View>
-      <Text style={styles.title} numberOfLines={2}>{title}</Text>
-      <View style={styles.bottomRow}>
-        {isLeftover ? (
-          <Text style={styles.priceMissing}>{t("week.price_in_cook_day")}</Text>
-        ) : priceTetri !== null ? (
-          <MoneyText tetri={priceTetri} size="sm" />
-        ) : (
-          <Text style={styles.priceMissing}>{t("week.price_missing")}</Text>
+        {flag === "unavailable" && (
+          <Text style={[styles.flag, styles.flagWarning]}>{t("unavailable.ingredient_unavailable")}</Text>
         )}
-        {onSwap && (
-          <Pressable onPress={onSwap} style={styles.swapBtn} accessibilityLabel="swap meal">
-            <Text style={styles.swapIcon}>⇄</Text>
-          </Pressable>
-        )}
+        <View style={styles.topRow}>
+          <Text style={styles.mealType}>{mealLabel}</Text>
+          {recipe && !isLeftover && (
+            <Text style={styles.time}>
+              {t("week.prep_min", { min: recipe.activeMin })}
+            </Text>
+          )}
+        </View>
+        <Text style={styles.title} numberOfLines={2}>{title}</Text>
+        <View style={styles.bottomRow}>
+          {isLeftover ? (
+            <Text style={styles.priceMissing}>{t("week.price_in_cook_day")}</Text>
+          ) : priceTetri !== null ? (
+            <MoneyText tetri={priceTetri} size="sm" />
+          ) : (
+            <Text style={styles.priceMissing}>{t("week.price_missing")}</Text>
+          )}
+          {onSwap && (
+            <Pressable onPress={onSwap} style={styles.swapBtn} accessibilityLabel="swap meal">
+              <Ionicons name="swap-horizontal" size={16} color={colors.surface} />
+            </Pressable>
+          )}
+        </View>
       </View>
     </Pressable>
   );
@@ -94,12 +107,23 @@ export function MealCard({ slot, basketLines, onPress, onSwap, type, cookDate, f
 
 const styles = StyleSheet.create({
   card: {
-    ...cardStyle,
+    flexDirection: "row",
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
     marginBottom: spacing.sm,
+    overflow: "hidden",
+    ...shadow.card,
   },
   cardReplace: {
     borderColor: colors.error,
     borderWidth: 2,
+  },
+  strip: {
+    width: 4,
+  },
+  body: {
+    flex: 1,
+    padding: spacing.lg,
   },
   flag: {
     alignSelf: "flex-start",
@@ -130,6 +154,7 @@ const styles = StyleSheet.create({
     fontWeight: typography.weights.semibold,
     color: colors.accent,
     textTransform: "uppercase",
+    letterSpacing: 0.5,
   },
   time: {
     fontSize: typography.sizes.xs,
@@ -137,7 +162,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: typography.sizes.md,
-    fontWeight: typography.weights.medium,
+    fontWeight: typography.weights.semibold,
     color: colors.text,
     marginBottom: spacing.sm,
   },
@@ -152,11 +177,11 @@ const styles = StyleSheet.create({
     fontStyle: "italic",
   },
   swapBtn: {
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xs,
-  },
-  swapIcon: {
-    fontSize: typography.sizes.md,
-    color: colors.accent,
+    width: 32,
+    height: 32,
+    borderRadius: radius.full,
+    backgroundColor: colors.accent,
+    alignItems: "center",
+    justifyContent: "center",
   },
 });

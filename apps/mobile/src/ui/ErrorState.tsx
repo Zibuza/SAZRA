@@ -1,7 +1,8 @@
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { Button } from "./Button";
-import { colors, spacing, typography } from "./theme";
+import { colors, radius, spacing, typography } from "./theme";
 
 interface ErrorStateProps {
   title: string;
@@ -13,11 +14,15 @@ interface ErrorStateProps {
 export function ErrorState({ title, description, retryLabel, onRetry }: ErrorStateProps) {
   return (
     <View style={styles.container} accessibilityLiveRegion="assertive">
-      <Text style={styles.icon}>⚠</Text>
+      <View style={styles.iconWrap}>
+        <Ionicons name="alert-circle-outline" size={48} color={colors.error} />
+      </View>
       <Text style={styles.title}>{title}</Text>
       {description ? <Text style={styles.description}>{description}</Text> : null}
       {retryLabel && onRetry ? (
-        <Button label={retryLabel} onPress={onRetry} variant="danger" />
+        <View style={styles.action}>
+          <Button label={retryLabel} onPress={onRetry} variant="danger" />
+        </View>
       ) : null}
     </View>
   );
@@ -31,13 +36,17 @@ const styles = StyleSheet.create({
     padding: spacing.xxxl,
     gap: spacing.md,
   },
-  icon: {
-    fontSize: 48,
+  iconWrap: {
+    width: 88,
+    height: 88,
+    borderRadius: radius.full,
+    backgroundColor: "#FEE2E2",
+    alignItems: "center",
+    justifyContent: "center",
     marginBottom: spacing.sm,
-    color: colors.error,
   },
   title: {
-    fontSize: typography.sizes.lg,
+    fontSize: typography.sizes.xl,
     fontWeight: typography.weights.semibold,
     color: colors.error,
     textAlign: "center",
@@ -47,5 +56,9 @@ const styles = StyleSheet.create({
     color: colors.muted,
     textAlign: "center",
     lineHeight: 22,
+  },
+  action: {
+    marginTop: spacing.md,
+    alignSelf: "stretch",
   },
 });

@@ -2,7 +2,7 @@ import React from "react";
 import { StyleSheet, Text, View, Pressable } from "react-native";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
-import { Screen, Button, Chip } from "../../src/ui";
+import { Screen, Button, Chip, ProgressDots } from "../../src/ui";
 import { colors, spacing, typography, radius, shadow } from "../../src/ui/theme";
 import { useOnboardingStore } from "../../src/store";
 
@@ -37,7 +37,7 @@ export default function DietScreen() {
   return (
     <Screen>
       <View style={styles.header}>
-        <Text style={styles.step}>8 / 12</Text>
+        <ProgressDots total={11} current={6} />
         <Text style={styles.title}>{t("onboarding.diet_title")}</Text>
         <Text style={styles.subtitle}>{t("onboarding.diet_subtitle")}</Text>
       </View>

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { StyleSheet, Text, View, TextInput, FlatList, Pressable } from "react-native";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
-import { Screen, Button } from "../../src/ui";
+import { Screen, Button, ProgressDots } from "../../src/ui";
 import { colors, spacing, typography, radius, shadow, minTouchTarget } from "../../src/ui/theme";
 import { useOnboardingStore } from "../../src/store";
 import { searchIngredients } from "@sazra/core";
@@ -54,7 +54,7 @@ export default function DislikesScreen() {
   return (
     <Screen>
       <View style={styles.header}>
-        <Text style={styles.step}>10 / 12</Text>
+        <ProgressDots total={11} current={8} />
         <Text style={styles.title}>{t("onboarding.dislikes_title")}</Text>
         <Text style={styles.subtitle}>{t("onboarding.dislikes_subtitle")}</Text>
       </View>

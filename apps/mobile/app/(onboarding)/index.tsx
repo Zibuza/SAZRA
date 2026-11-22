@@ -1,5 +1,6 @@
 import React from "react";
 import { StyleSheet, Text, View, Pressable } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
 import { Screen, Button } from "../../src/ui";
@@ -9,12 +10,11 @@ import i18n from "../../src/i18n";
 import type { Language } from "../../src/i18n";
 
 const LANGUAGES: { code: Language; label: string }[] = [
-  { code: "ka", label: "ქართ" },
-  { code: "en", label: "Eng" },
+  { code: "ka", label: "ქართული" },
+  { code: "en", label: "English" },
 ];
 
 export default function WelcomeScreen() {
-  console.log("[WelcomeScreen] rendered");
   const { t } = useTranslation();
   const { draft, setField } = useOnboardingStore();
 
@@ -28,7 +28,10 @@ export default function WelcomeScreen() {
       <View style={styles.spacerTop} />
 
       <View style={styles.hero}>
-        <Text style={styles.appName}>Sazra</Text>
+        <View style={styles.logoBadge}>
+          <Ionicons name="restaurant" size={56} color={colors.accent} />
+        </View>
+        <Text style={styles.appName}>SAZRA</Text>
         <Text style={styles.subtitle}>{t("onboarding.welcome_subtitle")}</Text>
         <View style={styles.langRow}>
           {LANGUAGES.map((l) => (
@@ -66,43 +69,53 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: spacing.lg,
   },
+  logoBadge: {
+    width: 112,
+    height: 112,
+    borderRadius: radius.full,
+    backgroundColor: colors.softBg,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: spacing.md,
+    ...shadow.card,
+  },
   appName: {
-    fontSize: 48,
+    fontSize: 40,
     fontWeight: typography.weights.bold,
-    color: "#0D7C66",
-    letterSpacing: -1,
+    color: colors.accent,
+    letterSpacing: 4,
   },
   subtitle: {
     fontSize: typography.sizes.lg,
-    color: "#6B7280",
+    color: colors.muted,
     textAlign: "center",
+    paddingHorizontal: spacing.xl,
   },
   langRow: {
     flexDirection: "row",
     justifyContent: "center",
     gap: spacing.sm,
-    marginTop: spacing.sm,
+    marginTop: spacing.md,
   },
   langPill: {
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
     borderRadius: radius.full,
     borderWidth: 1.5,
-    borderColor: "#9CA3AF",
+    borderColor: colors.border,
     backgroundColor: colors.surface,
-    ...shadow.card,
   },
   langPillActive: {
-    backgroundColor: "#0D7C66",
-    borderColor: "#0D7C66",
+    backgroundColor: colors.accent,
+    borderColor: colors.accent,
   },
   langText: {
     fontSize: typography.sizes.sm,
-    fontWeight: typography.weights.medium,
-    color: "#6B7280",
+    fontWeight: typography.weights.semibold,
+    color: colors.muted,
   },
   langTextActive: {
-    color: "#FFFFFF",
+    color: colors.surface,
   },
   spacerBottom: {
     flex: 3,

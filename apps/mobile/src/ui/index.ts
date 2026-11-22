@@ -7,4 +7,5 @@ export { MoneyText } from "./MoneyText";
 export { StatusBadge } from "./StatusBadge";
 export { EmptyState } from "./EmptyState";
 export { ErrorState } from "./ErrorState";
+export { ProgressDots } from "./ProgressDots";
 export * from "./theme";
