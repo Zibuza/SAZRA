@@ -23,3 +23,5 @@ S2.4 | files: packages/core/src/pricing/status.ts, pricing/basket.ts, pricing/st
 Tests: 12 passing (AT-03, AT-26, AT-22, AT-23, AT-25, AT-64, AT-67, 6 status). Typecheck clean.
 S3.1 | files: packages/core/src/recipes/schema.ts, recipes/validate.ts, recipes/recipes.test.ts, scripts/validate-data.ts
 Tests: 10 passing. Acceptance tests: walnut-garnish allergen mismatch, PUBLISHED without reviewedBy, unknown ingredientId. validate-data.ts extended for data/recipes/*.json. No open issues.
+S3.2 | files: packages/core/src/suitability/evaluate.ts, suitability/codes.ts, suitability/suitability.test.ts
+Tests: 7 passing (AT-09, AT-11, AT-12, AT-13, AT-14, AT-36, vegetarian DIET_CONFLICT). Typecheck clean. Gates in spec order; unknown SKU allergen status never designated safe. No open issues.
