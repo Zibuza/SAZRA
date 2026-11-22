@@ -24,9 +24,9 @@ export const usePlanStore = create<PlanState>()(
       name: "saved-plan",
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (state) => ({ savedPlan: state.savedPlan }),
-      onRehydrateStorage: () => (state) => {
-        state?.setHasHydrated(true);
+      onRehydrateStorage: () => () => {
+        usePlanStore.getState().setHasHydrated(true);
       },
-    }
-  )
+    },
+  ),
 );
