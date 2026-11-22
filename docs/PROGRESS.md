@@ -29,3 +29,5 @@ S3.3 | files: data/recipes/{lobio,ajapsandali,spinach-pkhali,eggplant-with-walnu
 validate:data passes (68 ingredients, 91 skus, 12 recipes). All DRAFT, reviewedBy empty. Open: reheat schema uses bool not method string — worth revisiting when reheat instructions are added.
 S4.1 | files: packages/core/src/planner/slots.ts, planner/demand.ts, planner/slots.test.ts, planner/demand.test.ts
 Tests: 6 passing (AT-06, AT-07, AT-08, AT-17, AT-57, AT-58). Typecheck clean. Leftover model: cook slots only produce demand; reheated slots add none. No open issues.
+S4.2 | files: packages/core/src/planner/pantry.ts, planner/pantry.test.ts
+Tests: 5 passing (AT-15, AT-16, AT-56, eggs 6-pantry-net-2, revision-no-double-reserve). Reservations keyed by revisionId; expired and unconfirmed batches skipped. No open issues.
