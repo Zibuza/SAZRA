@@ -1,0 +1,229 @@
+import React, { useEffect, useRef, useState } from "react";
+import { StyleSheet, Text, View, ActivityIndicator, Pressable } from "react-native";
+import { useTranslation } from "react-i18next";
+import { router } from "expo-router";
+import { Screen } from "../../src/ui";
+import { colors, spacing, typography, radius } from "../../src/ui/theme";
+import { useOnboardingStore, usePlanStore } from "../../src/store";
+import type { PlanRevision, SerializedCookSlot } from "../../src/store";
+import { buildPlanRequest } from "@sazra/core";
+import type { PlanRequest } from "@sazra/core";
+import { loadLocalCatalog } from "../../src/data/catalog";
+import { evaluateRecipe } from "../../../../packages/core/src/suitability/evaluate";
+import type { Household, Diet } from "../../../../packages/core/src/suitability/evaluate";
+import { generatePlans } from "../../../../packages/core/src/planner/search";
+import type { MealType } from "../../../../packages/core/src/planner/slots";
+
+type Stage = "filter" | "portions" | "basket" | "prices" | "saved";
+type StageStatus = "pending" | "active" | "done" | "error";
+const STAGES: Stage[] = ["filter", "portions", "basket", "prices", "saved"];
+
+function tick(): Promise<void> {
+  return new Promise((r) => setTimeout(r, 80));
+}
+
+function nextMonday(): Date {
+  const d = new Date();
+  const day = d.getDay();
+  const offset = day === 0 ? 1 : 8 - day;
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + offset);
+}
+
+function weekDates(eatingDays: number[]): string[] {
+  const mon = nextMonday();
+  return eatingDays.map((d) => {
+    const dt = new Date(mon.getTime() + d * 86400000);
+    return dt.toISOString().slice(0, 10);
+  }).sort();
+}
+
+const DIET_MAP: Record<string, Diet> = {
+  vegetarian: "vegetarian", vegan: "vegan", none: "none",
+};
+
+function buildHousehold(req: PlanRequest): Household {
+  const equipment = (Object.entries(req.kitchen) as [string, boolean][])
+    .filter(([, v]) => v).map(([k]) => k);
+  const diet: Diet = req.diets.reduce<Diet>((d, s) => DIET_MAP[s] ?? d, "none");
+  const servings = req.adults + req.children * 0.6;
+  return {
+    allergens: req.allergies,
+    excludedIngredientIds: req.dislikes.filter((d) => d.level === "never").map((d) => d.ingredientId),
+    diet,
+    servings,
+    equipment,
+    maxTotalMin: req.maxCookingMinutes,
+    cuisinePreferences: req.cuisinePreferences,
+    softDislikeIngredientIds: req.dislikes.filter((d) => d.level === "avoid").map((d) => d.ingredientId),
+    strictAllergen: req.allergyStrictMode,
+  };
+}
+
+function initStatuses(): Record<Stage, StageStatus> {
+  return Object.fromEntries(STAGES.map((s) => [s, "pending"])) as Record<Stage, StageStatus>;
+}
+
+export default function GenerateScreen() {
+  const { t } = useTranslation();
+  const draft = useOnboardingStore((s) => s.draft);
+  const { savePlan, saveRevision } = usePlanStore();
+  const [statuses, setStatuses] = useState<Record<Stage, StageStatus>>(initStatuses);
+  const [detail, setDetail] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const cancelled = useRef(false);
+  const started = useRef(false);
+
+  const setStage = (stage: Stage, status: StageStatus) =>
+    setStatuses((prev) => ({ ...prev, [stage]: status }));
+
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    runGeneration();
+  }, []);
+
+  async function runGeneration() {
+    try {
+      const result = buildPlanRequest(draft);
+      if (!result.ok) { setError("VALIDATION_FAILED"); return; }
+      const request = result.request;
+      savePlan(request);
+
+      setStage("filter", "active");
+      await tick();
+      if (cancelled.current) return;
+      const catalog = loadLocalCatalog(request.branchId);
+      const household = buildHousehold(request);
+      let eligible = 0;
+      for (const recipe of catalog.recipes) {
+        const sr = evaluateRecipe(recipe, household, "any", catalog.context, { confirmedIngredientIds: [] }, {});
+        if (sr.eligible) eligible++;
+      }
+      setDetail(t("generate.filter_detail", { eligible, total: catalog.recipes.length }));
+      setStage("filter", "done");
+
+      await tick();
+      if (cancelled.current) return;
+      setStage("portions", "active");
+      await tick();
+      const dates = weekDates(request.eatingDays);
+      const contingency = Math.round(request.budgetTetri * request.contingencyPercent / 100);
+      const genResult = generatePlans({
+        dates, mealTypes: request.mealTypes as MealType[],
+        household: { ...household, adults: request.adults, children: request.children, hasFridge: request.kitchen.fridge },
+        recipes: catalog.recipes, context: catalog.context,
+        pantryBatches: [], catalog: catalog.catalog,
+        branchId: request.branchId, now: new Date(),
+        budgetTetri: request.budgetTetri, contingencyTetri: contingency,
+      });
+      if (genResult.plans.length === 0) {
+        setStage("portions", "error");
+        setError(genResult.warnings.join(", ") || "NO_PLANS");
+        return;
+      }
+      setStage("portions", "done");
+
+      await tick();
+      if (cancelled.current) return;
+      setStage("basket", "active");
+      await tick();
+      const plan = genResult.plans[0]!;
+      setDetail(t("generate.basket_detail", { priced: plan.basket.coverage.pricedLines, required: plan.basket.coverage.requiredLines }));
+      setStage("basket", "done");
+
+      await tick();
+      if (cancelled.current) return;
+      setStage("prices", "active");
+      await tick();
+      setStage("prices", "done");
+
+      await tick();
+      if (cancelled.current) return;
+      setStage("saved", "active");
+      const cookSlots: SerializedCookSlot[] = plan.cookSlots.map((cs) => ({
+        date: cs.date, mealType: cs.mealType, recipeId: cs.recipe.id,
+        recipeTitle_ka: cs.recipe.title_ka, recipeTitle_en: cs.recipe.title_en, servings: cs.servings,
+      }));
+      const revision: PlanRevision = {
+        id: `rev_${Date.now()}`, createdAt: new Date().toISOString(), request,
+        profile: plan.profile, cookSlots,
+        basket: JSON.parse(JSON.stringify(plan.basket)),
+        budget: JSON.parse(JSON.stringify(plan.budget)),
+        warnings: [...plan.warnings, ...genResult.warnings],
+      };
+      saveRevision(revision);
+      setStage("saved", "done");
+      await tick();
+      router.replace("/(tabs)");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "UNKNOWN_ERROR");
+    }
+  }
+
+  return (
+    <Screen>
+      <View style={styles.header}>
+        <Text style={styles.title}>{t("generate.title")}</Text>
+        <Text style={styles.subtitle}>{t("generate.subtitle")}</Text>
+      </View>
+      <View style={styles.stages}>
+        {STAGES.map((s) => (
+          <StageRow key={s} label={t(`generate.stage_${s}`)} status={statuses[s]} />
+        ))}
+      </View>
+      {detail ? <Text style={styles.detail}>{detail}</Text> : null}
+      {error ? (
+        <View style={styles.errorBox}>
+          <Text style={styles.errorText}>{error}</Text>
+          <Pressable style={styles.retryBtn} onPress={() => { setError(null); setStatuses(initStatuses()); setDetail(""); started.current = false; cancelled.current = false; runGeneration(); }}>
+            <Text style={styles.retryText}>{t("common.retry")}</Text>
+          </Pressable>
+        </View>
+      ) : null}
+      <View style={styles.spacer} />
+      {!error && <Pressable style={styles.cancelBtn} onPress={() => { cancelled.current = true; router.back(); }}>
+        <Text style={styles.cancelText}>{t("common.cancel")}</Text>
+      </Pressable>}
+    </Screen>
+  );
+}
+
+function StageRow({ label, status }: { label: string; status: StageStatus }) {
+  return (
+    <View style={stageStyles.row}>
+      <View style={stageStyles.icon}>
+        {status === "pending" && <View style={stageStyles.dot} />}
+        {status === "active" && <ActivityIndicator size="small" color={colors.accent} />}
+        {status === "done" && <Text style={stageStyles.check}>✓</Text>}
+        {status === "error" && <Text style={stageStyles.cross}>✗</Text>}
+      </View>
+      <Text style={[stageStyles.label, status === "done" && stageStyles.labelDone, status === "active" && stageStyles.labelActive]}>{label}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  header: { paddingBottom: spacing.xxl, gap: spacing.sm },
+  title: { fontSize: typography.sizes.xxl, fontWeight: typography.weights.bold, color: colors.text },
+  subtitle: { fontSize: typography.sizes.md, color: colors.muted },
+  stages: { gap: spacing.lg, paddingVertical: spacing.lg },
+  detail: { fontSize: typography.sizes.sm, color: colors.muted, paddingTop: spacing.sm },
+  errorBox: { backgroundColor: "#FEF2F2", borderRadius: radius.md, padding: spacing.md, gap: spacing.sm, borderWidth: 1, borderColor: "#FECACA" },
+  errorText: { fontSize: typography.sizes.sm, color: colors.error },
+  retryBtn: { alignSelf: "flex-start", paddingVertical: spacing.sm, paddingHorizontal: spacing.lg, backgroundColor: colors.accent, borderRadius: radius.md },
+  retryText: { color: "#fff", fontWeight: typography.weights.semibold, fontSize: typography.sizes.sm },
+  spacer: { flex: 1 },
+  cancelBtn: { alignSelf: "center", paddingVertical: spacing.md },
+  cancelText: { fontSize: typography.sizes.md, color: colors.muted },
+});
+
+const stageStyles = StyleSheet.create({
+  row: { flexDirection: "row", alignItems: "center", gap: spacing.md },
+  icon: { width: 24, height: 24, alignItems: "center", justifyContent: "center" },
+  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.border },
+  check: { fontSize: 16, color: colors.success, fontWeight: typography.weights.bold },
+  cross: { fontSize: 16, color: colors.error, fontWeight: typography.weights.bold },
+  label: { fontSize: typography.sizes.md, color: colors.muted },
+  labelDone: { color: colors.text },
+  labelActive: { color: colors.accent, fontWeight: typography.weights.semibold },
+});

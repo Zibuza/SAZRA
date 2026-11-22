@@ -24,6 +24,7 @@ export default function OnboardingLayout() {
       <Stack.Screen name="dislikes" options={{ title: "" }} />
       <Stack.Screen name="budget" options={{ title: "" }} />
       <Stack.Screen name="review" options={{ title: "" }} />
+      <Stack.Screen name="generate" options={{ title: "", headerBackVisible: false, gestureEnabled: false }} />
     </Stack>
   );
 }

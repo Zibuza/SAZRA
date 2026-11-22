@@ -158,6 +158,17 @@
     "recipes_title": "Recipes loading",
     "pantry_title": "Pantry is empty"
   },
+  "generate": {
+    "title": "Generating Plan",
+    "subtitle": "Building your weekly meal plan",
+    "stage_filter": "Filtering recipes",
+    "stage_portions": "Allocating portions",
+    "stage_basket": "Mapping basket",
+    "stage_prices": "Checking prices",
+    "stage_saved": "Plan saved",
+    "filter_detail": "{{eligible}} of {{total}} recipes eligible",
+    "basket_detail": "{{priced}} of {{required}} items priced"
+  },
   "error": {
     "generic_title": "Something went wrong",
     "network_description": "Please check your internet connection",

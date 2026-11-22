@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
 import { Screen, Button } from "../../src/ui";
 import { colors, spacing, typography, radius, shadow } from "../../src/ui/theme";
-import { useOnboardingStore, usePlanStore } from "../../src/store";
+import { useOnboardingStore } from "../../src/store";
 import { buildPlanRequest } from "@sazra/core";
 import type { RequestValidationCode } from "@sazra/core";
 
@@ -64,7 +64,6 @@ const rowStyles = StyleSheet.create({
 export default function ReviewScreen() {
   const { t } = useTranslation();
   const { draft } = useOnboardingStore();
-  const { savePlan } = usePlanStore();
 
   const result = buildPlanRequest(draft);
   const validationCodes: RequestValidationCode[] = result.ok ? [] : result.codes;
@@ -72,8 +71,7 @@ export default function ReviewScreen() {
 
   function generate() {
     if (!result.ok) return;
-    savePlan(result.request);
-    router.replace("/(tabs)");
+    router.push("/(onboarding)/generate");
   }
 
   const gelDisplay =

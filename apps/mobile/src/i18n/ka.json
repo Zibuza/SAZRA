@@ -158,6 +158,17 @@
     "recipes_title": "რეცეპტები ჩაიტვირთება",
     "pantry_title": "სამარაგო ცარიელია"
   },
+  "generate": {
+    "title": "გეგმის გენერაცია",
+    "subtitle": "თქვენი კვირის გეგმა მზადდება",
+    "stage_filter": "რეცეპტების ფილტრაცია",
+    "stage_portions": "პორციების განაწილება",
+    "stage_basket": "კალათის შედგენა",
+    "stage_prices": "ფასების შემოწმება",
+    "stage_saved": "გეგმა შენახულია",
+    "filter_detail": "{{eligible}} / {{total}} რეცეპტი შესაფერისია",
+    "basket_detail": "{{priced}} / {{required}} პროდუქტს აქვს ფასი"
+  },
   "error": {
     "generic_title": "რაღაც შეფერხდა",
     "network_description": "ინტერნეტ კავშირი შეამოწმეთ",
