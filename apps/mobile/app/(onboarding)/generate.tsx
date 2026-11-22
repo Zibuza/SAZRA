@@ -66,7 +66,7 @@ function initStatuses(): Record<Stage, StageStatus> {
 export default function GenerateScreen() {
   const { t } = useTranslation();
   const draft = useOnboardingStore((s) => s.draft);
-  const { savePlan, saveRevision } = usePlanStore();
+  const { savePlan } = usePlanStore();
   const [statuses, setStatuses] = useState<Record<Stage, StageStatus>>(initStatuses);
   const [detail, setDetail] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -140,18 +140,22 @@ export default function GenerateScreen() {
       await tick();
       if (cancelled.current) return;
       setStage("saved", "active");
-      const cookSlots: SerializedCookSlot[] = plan.cookSlots.map((cs) => ({
-        date: cs.date, mealType: cs.mealType, recipeId: cs.recipe.id,
-        recipeTitle_ka: cs.recipe.title_ka, recipeTitle_en: cs.recipe.title_en, servings: cs.servings,
-      }));
-      const revision: PlanRevision = {
-        id: `rev_${Date.now()}`, createdAt: new Date().toISOString(), request,
-        profile: plan.profile, cookSlots,
-        basket: JSON.parse(JSON.stringify(plan.basket)),
-        budget: JSON.parse(JSON.stringify(plan.budget)),
-        warnings: [...plan.warnings, ...genResult.warnings],
-      };
-      saveRevision(revision);
+      const now = Date.now();
+      const createdAt = new Date().toISOString();
+      const allRevisions: PlanRevision[] = genResult.plans.map((p, i) => {
+        const slots: SerializedCookSlot[] = p.cookSlots.map((cs) => ({
+          date: cs.date, mealType: cs.mealType, recipeId: cs.recipe.id,
+          recipeTitle_ka: cs.recipe.title_ka, recipeTitle_en: cs.recipe.title_en, servings: cs.servings,
+        }));
+        return {
+          id: `rev_${now}_${i}`, createdAt, request,
+          profile: p.profile, cookSlots: slots,
+          basket: JSON.parse(JSON.stringify(p.basket)),
+          budget: JSON.parse(JSON.stringify(p.budget)),
+          warnings: [...p.warnings, ...genResult.warnings],
+        };
+      });
+      usePlanStore.getState().saveAlternatives(allRevisions);
       setStage("saved", "done");
       await tick();
       router.replace("/(tabs)");

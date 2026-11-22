@@ -15,7 +15,7 @@ export default function TabLayout() {
         headerTintColor: colors.text,
       }}
     >
-      <Tabs.Screen name="index" options={{ title: t("tabs.week") }} />
+      <Tabs.Screen name="week" options={{ title: t("tabs.week"), headerShown: false }} />
       <Tabs.Screen name="shopping" options={{ title: t("tabs.shopping") }} />
       <Tabs.Screen name="recipes" options={{ title: t("tabs.recipes") }} />
       <Tabs.Screen name="pantry" options={{ title: t("tabs.pantry") }} />

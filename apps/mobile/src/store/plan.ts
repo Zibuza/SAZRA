@@ -29,9 +29,13 @@ export interface PlanRevision {
 interface PlanState {
   savedPlan: PlanRequest | null;
   currentRevision: PlanRevision | null;
+  alternatives: PlanRevision[];
+  selectedAlternativeIndex: number;
   _hasHydrated: boolean;
   savePlan: (request: PlanRequest) => void;
   saveRevision: (revision: PlanRevision) => void;
+  saveAlternatives: (revisions: PlanRevision[]) => void;
+  selectAlternative: (index: number) => void;
   clearPlan: () => void;
   setHasHydrated: (val: boolean) => void;
 }
@@ -41,10 +45,19 @@ export const usePlanStore = create<PlanState>()(
     (set) => ({
       savedPlan: null,
       currentRevision: null,
+      alternatives: [],
+      selectedAlternativeIndex: 0,
       _hasHydrated: false,
       savePlan: (request) => set({ savedPlan: request }),
       saveRevision: (revision) => set({ currentRevision: revision }),
-      clearPlan: () => set({ savedPlan: null, currentRevision: null }),
+      saveAlternatives: (revisions) =>
+        set({ alternatives: revisions, selectedAlternativeIndex: 0, currentRevision: revisions[0] ?? null }),
+      selectAlternative: (index) =>
+        set((state) => ({
+          selectedAlternativeIndex: index,
+          currentRevision: state.alternatives[index] ?? state.currentRevision,
+        })),
+      clearPlan: () => set({ savedPlan: null, currentRevision: null, alternatives: [], selectedAlternativeIndex: 0 }),
       setHasHydrated: (val) => set({ _hasHydrated: val }),
     }),
     {
@@ -53,6 +66,8 @@ export const usePlanStore = create<PlanState>()(
       partialize: (state) => ({
         savedPlan: state.savedPlan,
         currentRevision: state.currentRevision,
+        alternatives: state.alternatives,
+        selectedAlternativeIndex: state.selectedAlternativeIndex,
       }),
       onRehydrateStorage: () => () => {
         usePlanStore.getState().setHasHydrated(true);

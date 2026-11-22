@@ -1,0 +1,106 @@
+import React from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
+import type { SerializedCookSlot } from "../../store";
+import type { BasketLine } from "../../../../../packages/core/src/pricing/basket";
+import { MoneyText } from "../../ui";
+import { colors, spacing, typography, cardStyle, radius } from "../../ui/theme";
+import { localRecipes } from "../../data/localRecipes";
+
+const MEAL_TYPE_KEYS: Record<string, string> = {
+  breakfast: "week.meal_breakfast",
+  lunch: "week.meal_lunch",
+  dinner: "week.meal_dinner",
+};
+
+function recipePriceTetri(
+  recipeId: string,
+  basketLines: BasketLine[],
+): number | null {
+  const recipe = localRecipes.find((r) => r.id === recipeId);
+  if (!recipe) return null;
+  const ingredientIds = recipe.ingredients
+    .filter((i) => !i.optional)
+    .map((i) => i.ingredientId);
+  let total = 0;
+  for (const id of ingredientIds) {
+    const line = basketLines.find((l) => l.ingredientId === id);
+    if (!line || line.lineTetri === null) return null;
+    total += line.lineTetri;
+  }
+  return total;
+}
+
+interface MealCardProps {
+  slot: SerializedCookSlot;
+  basketLines: BasketLine[];
+  onPress: () => void;
+}
+
+export function MealCard({ slot, basketLines, onPress }: MealCardProps) {
+  const { t, i18n } = useTranslation();
+  const isKa = i18n.language === "ka";
+  const title = isKa ? slot.recipeTitle_ka : slot.recipeTitle_en;
+  const recipe = localRecipes.find((r) => r.id === slot.recipeId);
+  const priceTetri = recipePriceTetri(slot.recipeId, basketLines);
+  const mealLabel = t(MEAL_TYPE_KEYS[slot.mealType] ?? slot.mealType);
+
+  return (
+    <Pressable style={styles.card} onPress={onPress} accessibilityRole="button">
+      <View style={styles.topRow}>
+        <Text style={styles.mealType}>{mealLabel}</Text>
+        {recipe && (
+          <Text style={styles.time}>
+            {t("week.prep_min", { min: recipe.activeMin })}
+          </Text>
+        )}
+      </View>
+      <Text style={styles.title} numberOfLines={2}>{title}</Text>
+      <View style={styles.bottomRow}>
+        {priceTetri !== null ? (
+          <MoneyText tetri={priceTetri} size="sm" />
+        ) : (
+          <Text style={styles.priceMissing}>{t("week.price_missing")}</Text>
+        )}
+      </View>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    ...cardStyle,
+    marginBottom: spacing.sm,
+  },
+  topRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: spacing.xs,
+  },
+  mealType: {
+    fontSize: typography.sizes.xs,
+    fontWeight: typography.weights.semibold,
+    color: colors.accent,
+    textTransform: "uppercase",
+  },
+  time: {
+    fontSize: typography.sizes.xs,
+    color: colors.muted,
+  },
+  title: {
+    fontSize: typography.sizes.md,
+    fontWeight: typography.weights.medium,
+    color: colors.text,
+    marginBottom: spacing.sm,
+  },
+  bottomRow: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  priceMissing: {
+    fontSize: typography.sizes.sm,
+    color: colors.muted,
+    fontStyle: "italic",
+  },
+});

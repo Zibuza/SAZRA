@@ -169,6 +169,35 @@
     "filter_detail": "{{eligible}} of {{total}} recipes eligible",
     "basket_detail": "{{priced}} of {{required}} items priced"
   },
+  "week": {
+    "this_week": "This Week",
+    "cheapest": "Cheapest",
+    "easiest": "Easiest",
+    "variety": "Most Variety",
+    "coverage": "{{priced}} of {{required}} items priced",
+    "headroom": "Budget headroom",
+    "over_budget": "Over budget",
+    "undetermined": "Budget undetermined",
+    "partial_total": "Partial total",
+    "total": "Total",
+    "prep_min": "{{min}} min",
+    "price_missing": "Price missing",
+    "day_names": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    "meal_breakfast": "Breakfast",
+    "meal_lunch": "Lunch",
+    "meal_dinner": "Dinner"
+  },
+  "recipe": {
+    "active_time": "Active: {{min}} min",
+    "total_time": "Total: {{min}} min",
+    "equipment": "Equipment",
+    "ingredients": "Ingredients",
+    "servings": "{{count}} servings",
+    "allergens": "Allergens",
+    "steps": "Steps",
+    "price_contribution": "Plan cost",
+    "optional": "optional"
+  },
   "error": {
     "generic_title": "Something went wrong",
     "network_description": "Please check your internet connection",

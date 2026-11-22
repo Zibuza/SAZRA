@@ -169,6 +169,35 @@
     "filter_detail": "{{eligible}} / {{total}} რეცეპტი შესაფერისია",
     "basket_detail": "{{priced}} / {{required}} პროდუქტს აქვს ფასი"
   },
+  "week": {
+    "this_week": "ეს კვირა",
+    "cheapest": "ყველაზე იაფი",
+    "easiest": "ყველაზე მარტივი",
+    "variety": "მეტი მრავალფეროვნება",
+    "coverage": "{{priced}} / {{required}} პროდუქტს აქვს ფასი",
+    "headroom": "ბიუჯეტის ნაშთი",
+    "over_budget": "ბიუჯეტზე მეტი",
+    "undetermined": "ბიუჯეტი ვერ შეფასდა",
+    "partial_total": "ნაწილობრივი ჯამი",
+    "total": "სულ",
+    "prep_min": "{{min}} წთ",
+    "price_missing": "ფასი უცნობია",
+    "day_names": ["ორშაბათი", "სამშაბათი", "ოთხშაბათი", "ხუთშაბათი", "პარასკევი", "შაბათი", "კვირა"],
+    "meal_breakfast": "საუზმე",
+    "meal_lunch": "სადილი",
+    "meal_dinner": "ვახშამი"
+  },
+  "recipe": {
+    "active_time": "აქტიური: {{min}} წთ",
+    "total_time": "სულ: {{min}} წთ",
+    "equipment": "მოწყობილობა",
+    "ingredients": "ინგრედიენტები",
+    "servings": "{{count}} პორცია",
+    "allergens": "ალერგენები",
+    "steps": "მომზადების ნაბიჯები",
+    "price_contribution": "ფასი გეგმაში",
+    "optional": "არასავალდებულო"
+  },
   "error": {
     "generic_title": "რაღაც შეფერხდა",
     "network_description": "ინტერნეტ კავშირი შეამოწმეთ",

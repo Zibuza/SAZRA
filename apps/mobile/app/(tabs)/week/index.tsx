@@ -1,10 +1,9 @@
 import { Redirect } from "expo-router";
-import { useTranslation } from "react-i18next";
-import { EmptyState, Screen } from "../../src/ui";
-import { usePlanStore } from "../../src/store";
+import { usePlanStore } from "../../../src/store";
+import { Screen } from "../../../src/ui";
+import { WeekView } from "../../../src/features/plan/WeekView";
 
 export default function WeekScreen() {
-  const { t } = useTranslation();
   const savedPlan = usePlanStore((s) => s.savedPlan);
   const hasHydrated = usePlanStore((s) => s._hasHydrated);
 
@@ -12,11 +11,8 @@ export default function WeekScreen() {
   if (!savedPlan) return <Redirect href="/(onboarding)" />;
 
   return (
-    <Screen>
-      <EmptyState
-        title={t("empty.week_title")}
-        description={t("empty.week_description")}
-      />
+    <Screen scroll={false} edges={["left", "right", "bottom"]}>
+      <WeekView />
     </Screen>
   );
 }
