@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "expo-router";
-import { usePlanStore } from "../../store";
+import { usePlanStore, useRepriceStore } from "../../store";
 import type { PlanRevision, SerializedCookSlot } from "../../store";
 import type { MealSlotType, WeightProfile } from "../../../../../packages/core/src/planner/search";
 import { Chip, MoneyText, StatusBadge } from "../../ui";
@@ -10,6 +10,9 @@ import { colors, spacing, typography, cardStyle } from "../../ui/theme";
 import { MealCard } from "./MealCard";
 import { DaySection } from "./DaySection";
 import { SwapSheet } from "./SwapSheet";
+import { PriceChangeSummary } from "../shopping/PriceChangeSummary";
+import { computeSpending } from "../../../../../packages/core/src/shopping/totals";
+import { loadLocalCatalog } from "../../data/catalog";
 
 const PROFILE_LABELS: Record<WeightProfile, string> = {
   LOWEST_CHECKOUT_COST: "week.cheapest",
@@ -67,6 +70,10 @@ export function WeekView() {
   const revision = usePlanStore((s) => s.currentRevision);
   const [swapSlot, setSwapSlot] = useState<SerializedCookSlot | null>(null);
 
+  const currentBasketFromStore = useRepriceStore((s) => s.currentBasket);
+  const isRepricing = useRepriceStore((s) => s.isRepricing);
+  const reprice = useRepriceStore((s) => s.reprice);
+
   if (!revision) return null;
 
   const hasAlternatives = alternatives.length > 1;
@@ -77,9 +84,23 @@ export function WeekView() {
   const uncoveredCount = revision.uncoveredDays?.length ?? 0;
   const eatingTotal = revision.request.eatingDays.length;
 
+  // Current basket: use repriced version if available, else fall back to planned.
+  const currentBasket = currentBasketFromStore ?? revision.basket;
   const { basket, budget } = revision;
-  const isPartial = basket.completeTotalTetri === null;
-  const displayTotal = basket.completeTotalTetri ?? basket.knownSubtotalTetri;
+  const spending = computeSpending(basket, currentBasket, new Map());
+  const displayTotal = spending.currentTotalTetri ?? currentBasket.knownSubtotalTetri;
+  const isPartial = spending.currentTotalTetri === null;
+
+  const changedLines = spending.lineDeltas.filter(
+    (d) => d.plannedLineTetri !== null && d.currentLineTetri !== null && d.deltaTetri !== 0,
+  );
+
+  function handleReprice() {
+    const demands = revision?.basketDemands;
+    if (!demands || demands.length === 0) return;
+    const catalog = loadLocalCatalog(revision!.request.branchId);
+    reprice(demands, catalog.catalog, revision!.request.branchId);
+  }
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={styles.container}>
@@ -107,8 +128,8 @@ export function WeekView() {
         </View>
         <Text style={styles.coverage}>
           {t("week.coverage", {
-            priced: basket.coverage.pricedLines,
-            required: basket.coverage.requiredLines,
+            priced: currentBasket.coverage.pricedLines,
+            required: currentBasket.coverage.requiredLines,
           })}
         </Text>
         {budget.headroomTetri !== null && (
@@ -139,7 +160,25 @@ export function WeekView() {
         {budget.status === "AFFORDABILITY_UNDETERMINED" && (
           <StatusBadge status="warning" label={t("week.undetermined")} />
         )}
+        {revision.basketDemands && revision.basketDemands.length > 0 && (
+          <TouchableOpacity
+            style={[styles.repriceBtn, isRepricing && styles.repriceBtnDisabled]}
+            onPress={handleReprice}
+            disabled={isRepricing}
+            activeOpacity={0.7}
+          >
+            {isRepricing ? (
+              <ActivityIndicator size="small" color={colors.accent} />
+            ) : (
+              <Text style={styles.repriceBtnText}>{t("week.reprice")}</Text>
+            )}
+          </TouchableOpacity>
+        )}
       </View>
+
+      {changedLines.length > 0 && currentBasketFromStore && (
+        <PriceChangeSummary lineDeltas={spending.lineDeltas} currentLines={currentBasket.lines} />
+      )}
 
       {sortedDates.map((date) => (
         <DaySection key={date} date={date} day={dayInfo.get(date)}>
@@ -224,5 +263,24 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: spacing.sm,
     marginTop: spacing.xs,
+  },
+  repriceBtn: {
+    marginTop: spacing.sm,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.lg,
+    borderWidth: 1,
+    borderColor: colors.accent,
+    borderRadius: 6,
+    alignSelf: "flex-start",
+    minHeight: 36,
+    justifyContent: "center",
+  },
+  repriceBtnDisabled: {
+    opacity: 0.5,
+  },
+  repriceBtnText: {
+    fontSize: typography.sizes.sm,
+    color: colors.accent,
+    fontWeight: typography.weights.semibold,
   },
 });

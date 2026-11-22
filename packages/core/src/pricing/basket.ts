@@ -24,6 +24,8 @@ export type BasketLine = {
   lineTetri: number | null;
   status: PriceStatus;
   includeInFoodBudget: boolean;
+  /** ISO 8601 timestamp when the best offer was observed; null if no price. */
+  observedAt?: string | null;
 };
 
 export type BasketResult = {
@@ -104,6 +106,7 @@ export function priceBasket(
         lineTetri: null,
         status: "UNKNOWN",
         includeInFoodBudget: inFood,
+        observedAt: null,
       });
       continue;
     }
@@ -119,6 +122,7 @@ export function priceBasket(
         lineTetri: null,
         status: "UNKNOWN",
         includeInFoodBudget: inFood,
+        observedAt: null,
       });
       continue;
     }
@@ -150,6 +154,8 @@ export function priceBasket(
 
     const unitPriceTetri =
       pricedOpts.find((p) => p.sku.id === skuId)?.priceTetri ?? null;
+    const observedAt =
+      pricedOpts.find((p) => p.sku.id === skuId)?.observedAt ?? null;
 
     lines.push({
       ingredientId: demand.ingredientId,
@@ -159,6 +165,7 @@ export function priceBasket(
       lineTetri,
       status: lineStatus,
       includeInFoodBudget: inFood,
+      observedAt,
     });
   }
 

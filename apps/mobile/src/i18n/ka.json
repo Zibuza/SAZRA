@@ -217,7 +217,8 @@
     "price_in_cook_day": "ფასი შედის მომზადების დღეში",
     "summary_cooking": "{{days}} სამზარეულო დღე · {{hours}} სთ · საშუალოდ {{avg}} წთ · {{recipes}} რეცეპტი",
     "days_covered": "{{covered}} / {{total}} დღე დაფარულია",
-    "no_meal_planned": "ამ დღეს საჭმელი არ არის დაგეგმილი"
+    "no_meal_planned": "ამ დღეს საჭმელი არ არის დაგეგმილი",
+    "reprice": "ფასების განახლება"
   },
   "recipe": {
     "active_time": "აქტიური: {{min}} წთ",
@@ -244,6 +245,15 @@
     "generic_title": "რაღაც შეფერხდა",
     "network_description": "ინტერნეტ კავშირი შეამოწმეთ",
     "retry": "ხელახლა ცდა"
+  },
+  "spending": {
+    "title": "ხარჯები",
+    "planned": "გეგმა",
+    "current": "მიმდინარე",
+    "paid": "გადახდილი",
+    "price_unknown": "ფასი უცნობია",
+    "price_changes": "{{count}} ფასის ცვლილება",
+    "reprice_unavailable": "ახალი ფასი ვერ ჩაიტვირთა"
   },
   "shopping": {
     "title": "სასყიდლო სია",

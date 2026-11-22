@@ -36,6 +36,8 @@ interface GroceryListProps {
   lines: BasketLine[];
   lineStates: Map<string, ShoppingLineState>;
   hasUnavailable: boolean;
+  /** Optional spending review card shown above the list header. */
+  spendingHeader?: React.ReactNode;
 }
 
 const CATEGORY_ORDER: IngredientCategory[] = [
@@ -62,7 +64,7 @@ function getEffectiveStatus(line: BasketLine, state: ShoppingLineState | undefin
   return state?.status ?? "pending";
 }
 
-export function GroceryList({ lines, lineStates, hasUnavailable }: GroceryListProps) {
+export function GroceryList({ lines, lineStates, hasUnavailable, spendingHeader }: GroceryListProps) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const isKa = i18n.language === "ka";
@@ -130,13 +132,16 @@ export function GroceryList({ lines, lineStates, hasUnavailable }: GroceryListPr
         <GroceryRow item={item} isKa={isKa} t={t} />
       )}
       ListHeaderComponent={
-        <ListHeader
-          boughtCount={boughtCount}
-          totalItems={totalItems}
-          hasUnavailable={hasUnavailable}
-          t={t}
-          onStartShopping={() => router.push("/(tabs)/shopping/mode")}
-        />
+        <>
+          {spendingHeader}
+          <ListHeader
+            boughtCount={boughtCount}
+            totalItems={totalItems}
+            hasUnavailable={hasUnavailable}
+            t={t}
+            onStartShopping={() => router.push("/(tabs)/shopping/mode")}
+          />
+        </>
       }
       contentContainerStyle={styles.list}
       stickySectionHeadersEnabled={false}

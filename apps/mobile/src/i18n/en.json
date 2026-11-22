@@ -217,7 +217,8 @@
     "price_in_cook_day": "Cost counted on the cooking day",
     "summary_cooking": "{{days}} cooking days · {{hours}} h · avg {{avg}} min · {{recipes}} recipes",
     "days_covered": "{{covered}} / {{total}} days covered",
-    "no_meal_planned": "No meal planned for this day"
+    "no_meal_planned": "No meal planned for this day",
+    "reprice": "Reprice basket"
   },
   "recipe": {
     "active_time": "Active: {{min}} min",
@@ -244,6 +245,15 @@
     "generic_title": "Something went wrong",
     "network_description": "Please check your internet connection",
     "retry": "Try again"
+  },
+  "spending": {
+    "title": "Spending",
+    "planned": "Planned",
+    "current": "Current",
+    "paid": "Paid",
+    "price_unknown": "ფასი უცნობია",
+    "price_changes": "{{count}} price change(s)",
+    "reprice_unavailable": "Reprice unavailable for older plans"
   },
   "shopping": {
     "title": "Grocery List",

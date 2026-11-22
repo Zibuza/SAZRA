@@ -2,7 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import type { PlanRequest } from "@sazra/core";
-import type { BasketResult } from "../../../../packages/core/src/pricing/basket";
+import type { BasketResult, Demand } from "../../../../packages/core/src/pricing/basket";
 import type { BudgetResult } from "../../../../packages/core/src/planner/budget";
 import { evaluateBudget } from "../../../../packages/core/src/planner/budget";
 import type { MealSlotType, PlanDay, PlanSummary, UncoveredDay, WeightProfile } from "../../../../packages/core/src/planner/search";
@@ -58,6 +58,8 @@ export interface PlanRevision {
   basket: BasketResult;
   budget: BudgetResult;
   warnings: string[];
+  /** Demands passed to priceBasket; stored for reprice (S7.2+). Absent on older revisions. */
+  basketDemands?: Demand[];
 }
 
 interface PlanState {

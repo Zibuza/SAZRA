@@ -183,6 +183,9 @@ export default function GenerateScreen() {
           recipeTitle_en: titles.get(m.recipeId)?.title_en ?? m.recipeId,
           type: m.type, cookDate: m.cookDate, cookSlotId: m.cookSlotId, scaledServings: m.scaledServings,
         }));
+        const basketDemands = p.demands
+          .filter((d) => d.qty > 0)
+          .map((d) => ({ ingredientId: d.ingredientId, neededBaseUnits: d.qty, required: true as const }));
         return {
           id: `rev_${now}_${i}`, createdAt, request,
           profile: p.profile, cookSlots: slots, meals,
@@ -191,6 +194,7 @@ export default function GenerateScreen() {
           basket: JSON.parse(JSON.stringify(p.basket)),
           budget: JSON.parse(JSON.stringify(p.budget)),
           warnings: [...p.warnings, ...genResult.warnings],
+          basketDemands,
         };
       });
       usePlanStore.getState().saveAlternatives(allRevisions);
