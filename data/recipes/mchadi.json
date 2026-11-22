@@ -1,54 +1,97 @@
 {
-  "id": "rec_010",
-  "slug": "mchadi",
-  "revision": 1,
-  "status": "DRAFT",
-  "title_ka": "მჭადი",
-  "title_en": "Mchadi (Georgian Cornbread)",
-  "cuisine": "georgian",
-  "dishType": "bread",
-  "mealSlots": ["breakfast", "lunch", "dinner"],
-  "baseServings": 4,
-  "activeMin": 10,
-  "totalMin": 25,
-  "equipment": { "required": ["stove"] },
-  "ingredients": [
-    {"ingredientId": "ing_038", "qty": 300, "unit": "g", "state": "ground", "optional": false, "component": "main"},
-    {"ingredientId": "ing_064", "qty": 4, "unit": "g", "state": "ground", "optional": false, "component": "main"},
-    {"ingredientId": "ing_046", "qty": 30, "unit": "ml", "state": "liquid", "optional": false, "component": "main"}
-  ],
-  "steps": [
-    {
-      "n": 1,
-      "text_ka": "სიმინდის ფქვილს ჩაყარეთ მარილი, ნელ-ნელა ჩაასხით თბილი წყალი (200–220 მლ), მოზილეთ მკვრივ ცომამდე.",
-      "text_en": "Mix cornmeal and salt; gradually add warm water (200–220 ml) and knead to a firm dough.",
-      "ingredientRefs": ["ing_038", "ing_064"]
-    },
-    {
-      "n": 2,
-      "text_ka": "ცომი გაყავით 4 ნაწილად. ხელებით გაიარეთ ოვალური ბრტყელი ნამცხვრები (1.5 სმ სისქე).",
-      "text_en": "Divide dough into 4 pieces. Shape each by hand into an oval patty about 1.5 cm thick.",
-      "ingredientRefs": []
-    },
-    {
-      "n": 3,
-      "text_ka": "ტაფაში გახურეთ ზეთი საშუალო ცეცხლზე. მჭადები შეწვით 5–6 წუთი ერთ მხარეს ოქროსფრამდე.",
-      "text_en": "Heat oil in a pan over medium heat. Fry patties 5–6 minutes on the first side until golden.",
-      "ingredientRefs": ["ing_046"]
-    },
-    {
-      "n": 4,
-      "text_ka": "გადაატრიეთ, შეწვით კიდევ 5 წუთი. მიართვით ცხელი სულგუნისთან ერთად.",
-      "text_en": "Flip and cook another 5 minutes. Serve hot, traditionally alongside sulguni cheese.",
-      "ingredientRefs": []
-    }
-  ],
-  "declaredAllergens": [],
-  "dietTags": ["vegan", "vegetarian"],
-  "fridgeDays": 2,
-  "reheat": true,
-  "source": "MVP-0 draft",
-  "license": "original",
-  "reviewedBy": "",
-  "reviewedAt": null
+    "id":  "rec_010",
+    "slug":  "mchadi",
+    "revision":  1,
+    "status":  "PUBLISHED",
+    "title_ka":  "მჭადი",
+    "title_en":  "Mchadi (Georgian Cornbread)",
+    "cuisine":  "georgian",
+    "dishType":  "bread",
+    "mealSlots":  [
+                      "breakfast",
+                      "lunch",
+                      "dinner"
+                  ],
+    "baseServings":  4,
+    "activeMin":  10,
+    "totalMin":  25,
+    "equipment":  {
+                      "required":  [
+                                       "stove"
+                                   ]
+                  },
+    "ingredients":  [
+                        {
+                            "ingredientId":  "ing_038",
+                            "qty":  300,
+                            "unit":  "g",
+                            "state":  "ground",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_064",
+                            "qty":  4,
+                            "unit":  "g",
+                            "state":  "ground",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_046",
+                            "qty":  30,
+                            "unit":  "ml",
+                            "state":  "liquid",
+                            "optional":  false,
+                            "component":  "main"
+                        }
+                    ],
+    "steps":  [
+                  {
+                      "n":  1,
+                      "text_ka":  "სიმინდის ფქვილს ჩაყარეთ მარილი, ნელ-ნელა ჩაასხით თბილი წყალი (200–220 მლ), მოზილეთ მკვრივ ცომამდე.",
+                      "text_en":  "Mix cornmeal and salt; gradually add warm water (200–220 ml) and knead to a firm dough.",
+                      "ingredientRefs":  [
+                                             "ing_038",
+                                             "ing_064"
+                                         ]
+                  },
+                  {
+                      "n":  2,
+                      "text_ka":  "ცომი გაყავით 4 ნაწილად. ხელებით გაიარეთ ოვალური ბრტყელი ნამცხვრები (1.5 სმ სისქე).",
+                      "text_en":  "Divide dough into 4 pieces. Shape each by hand into an oval patty about 1.5 cm thick.",
+                      "ingredientRefs":  [
+
+                                         ]
+                  },
+                  {
+                      "n":  3,
+                      "text_ka":  "ტაფაში გახურეთ ზეთი საშუალო ცეცხლზე. მჭადები შეწვით 5–6 წუთი ერთ მხარეს ოქროსფრამდე.",
+                      "text_en":  "Heat oil in a pan over medium heat. Fry patties 5–6 minutes on the first side until golden.",
+                      "ingredientRefs":  [
+                                             "ing_046"
+                                         ]
+                  },
+                  {
+                      "n":  4,
+                      "text_ka":  "გადაატრიეთ, შეწვით კიდევ 5 წუთი. მიართვით ცხელი სულგუნისთან ერთად.",
+                      "text_en":  "Flip and cook another 5 minutes. Serve hot, traditionally alongside sulguni cheese.",
+                      "ingredientRefs":  [
+
+                                         ]
+                  }
+              ],
+    "declaredAllergens":  [
+
+                          ],
+    "dietTags":  [
+                     "vegan",
+                     "vegetarian"
+                 ],
+    "fridgeDays":  2,
+    "reheat":  true,
+    "source":  "MVP-0 draft",
+    "license":  "original",
+    "reviewedBy":  "Mikheil",
+    "reviewedAt":  "2026-11-22"
 }

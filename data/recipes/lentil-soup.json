@@ -1,75 +1,189 @@
 {
-  "id": "rec_017",
-  "slug": "lentil-soup",
-  "revision": 1,
-  "status": "DRAFT",
-  "title_ka": "ოსპის წვნიანი",
-  "title_en": "Lentil Soup",
-  "cuisine": "middle_eastern",
-  "dishType": "soup",
-  "mealSlots": ["lunch", "dinner"],
-  "baseServings": 4,
-  "activeMin": 15,
-  "totalMin": 40,
-  "equipment": { "required": ["stove"] },
-  "ingredients": [
-    {"ingredientId": "ing_004", "qty": 300, "unit": "g", "state": "dry", "optional": false, "component": "main"},
-    {"ingredientId": "ing_017", "qty": 150, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
-    {"ingredientId": "ing_018", "qty": 20, "unit": "g", "state": "minced", "optional": false, "component": "main"},
-    {"ingredientId": "ing_025", "qty": 150, "unit": "g", "state": "diced", "optional": false, "component": "main"},
-    {"ingredientId": "ing_021", "qty": 70, "unit": "g", "state": "paste", "optional": false, "component": "main"},
-    {"ingredientId": "ing_051", "qty": 3, "unit": "g", "state": "ground", "optional": false, "component": "main"},
-    {"ingredientId": "ing_053", "qty": 3, "unit": "g", "state": "ground", "optional": false, "component": "main"},
-    {"ingredientId": "ing_052", "qty": 3, "unit": "g", "state": "ground", "optional": false, "component": "main"},
-    {"ingredientId": "ing_046", "qty": 30, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
-    {"ingredientId": "ing_064", "qty": 8, "unit": "g", "state": "ground", "optional": false, "component": "main"},
-    {"ingredientId": "ing_068", "qty": 2, "unit": "g", "state": "ground", "optional": false, "component": "main"},
-    {"ingredientId": "ing_035", "qty": 60, "unit": "g", "state": "whole", "optional": true, "component": "garnish"}
-  ],
-  "steps": [
-    {
-      "n": 1,
-      "text_ka": "ქვაბში გახურეთ ზეთი; შეწვით ხახვი და სტაფილო 10 წუთი.",
-      "text_en": "Heat oil in a pot; fry onion and carrot for 10 minutes.",
-      "ingredientRefs": ["ing_046", "ing_017", "ing_025"]
-    },
-    {
-      "n": 2,
-      "text_ka": "ჩაყარეთ ნიორი, კამა, კურკუმა, პაპრიკა; შეწვით 2 წუთი.",
-      "text_en": "Add garlic, cumin, turmeric and paprika; fry for 2 minutes.",
-      "ingredientRefs": ["ing_018", "ing_051", "ing_053", "ing_052"]
-    },
-    {
-      "n": 3,
-      "text_ka": "ჩაყარეთ პომიდვრის პასტა; ურიეთ 2 წუთი.",
-      "text_en": "Add tomato paste and stir for 2 minutes.",
-      "ingredientRefs": ["ing_021"]
-    },
-    {
-      "n": 4,
-      "text_ka": "ჩაყარეთ გარეცხილი ოსპი; ჩაასხით 1,2 ლ წყალი; ადუღეთ.",
-      "text_en": "Add rinsed lentils and 1.2 L water; bring to boil.",
-      "ingredientRefs": ["ing_004"]
-    },
-    {
-      "n": 5,
-      "text_ka": "ადუღეთ 20 წუთი ოსპი სარბილდება. დაამარილეთ, შავი პილპილი მოაყარეთ.",
-      "text_en": "Simmer for 20 minutes until lentils are soft. Season with salt and pepper.",
-      "ingredientRefs": ["ing_064", "ing_068"]
-    },
-    {
-      "n": 6,
-      "text_ka": "სერვირებისას სურვილისამებრ გამოწუროთ ლიმონი.",
-      "text_en": "Squeeze lemon over each bowl to serve, if using.",
-      "ingredientRefs": ["ing_035"]
-    }
-  ],
-  "declaredAllergens": [],
-  "dietTags": ["vegetarian", "vegan"],
-  "fridgeDays": 4,
-  "reheat": true,
-  "source": "MVP-0 draft",
-  "license": "original",
-  "reviewedBy": "",
-  "reviewedAt": null
+    "id":  "rec_017",
+    "slug":  "lentil-soup",
+    "revision":  1,
+    "status":  "PUBLISHED",
+    "title_ka":  "ოსპის წვნიანი",
+    "title_en":  "Lentil Soup",
+    "cuisine":  "middle_eastern",
+    "dishType":  "soup",
+    "mealSlots":  [
+                      "lunch",
+                      "dinner"
+                  ],
+    "baseServings":  4,
+    "activeMin":  15,
+    "totalMin":  40,
+    "equipment":  {
+                      "required":  [
+                                       "stove"
+                                   ]
+                  },
+    "ingredients":  [
+                        {
+                            "ingredientId":  "ing_004",
+                            "qty":  300,
+                            "unit":  "g",
+                            "state":  "dry",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_017",
+                            "qty":  150,
+                            "unit":  "g",
+                            "state":  "chopped",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_018",
+                            "qty":  20,
+                            "unit":  "g",
+                            "state":  "minced",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_025",
+                            "qty":  150,
+                            "unit":  "g",
+                            "state":  "diced",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_021",
+                            "qty":  70,
+                            "unit":  "g",
+                            "state":  "paste",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_051",
+                            "qty":  3,
+                            "unit":  "g",
+                            "state":  "ground",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_053",
+                            "qty":  3,
+                            "unit":  "g",
+                            "state":  "ground",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_052",
+                            "qty":  3,
+                            "unit":  "g",
+                            "state":  "ground",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_046",
+                            "qty":  30,
+                            "unit":  "ml",
+                            "state":  "liquid",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_064",
+                            "qty":  8,
+                            "unit":  "g",
+                            "state":  "ground",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_068",
+                            "qty":  2,
+                            "unit":  "g",
+                            "state":  "ground",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_035",
+                            "qty":  60,
+                            "unit":  "g",
+                            "state":  "whole",
+                            "optional":  true,
+                            "component":  "garnish"
+                        }
+                    ],
+    "steps":  [
+                  {
+                      "n":  1,
+                      "text_ka":  "ქვაბში გახურეთ ზეთი; შეწვით ხახვი და სტაფილო 10 წუთი.",
+                      "text_en":  "Heat oil in a pot; fry onion and carrot for 10 minutes.",
+                      "ingredientRefs":  [
+                                             "ing_046",
+                                             "ing_017",
+                                             "ing_025"
+                                         ]
+                  },
+                  {
+                      "n":  2,
+                      "text_ka":  "ჩაყარეთ ნიორი, კამა, კურკუმა, პაპრიკა; შეწვით 2 წუთი.",
+                      "text_en":  "Add garlic, cumin, turmeric and paprika; fry for 2 minutes.",
+                      "ingredientRefs":  [
+                                             "ing_018",
+                                             "ing_051",
+                                             "ing_053",
+                                             "ing_052"
+                                         ]
+                  },
+                  {
+                      "n":  3,
+                      "text_ka":  "ჩაყარეთ პომიდვრის პასტა; ურიეთ 2 წუთი.",
+                      "text_en":  "Add tomato paste and stir for 2 minutes.",
+                      "ingredientRefs":  [
+                                             "ing_021"
+                                         ]
+                  },
+                  {
+                      "n":  4,
+                      "text_ka":  "ჩაყარეთ გარეცხილი ოსპი; ჩაასხით 1,2 ლ წყალი; ადუღეთ.",
+                      "text_en":  "Add rinsed lentils and 1.2 L water; bring to boil.",
+                      "ingredientRefs":  [
+                                             "ing_004"
+                                         ]
+                  },
+                  {
+                      "n":  5,
+                      "text_ka":  "ადუღეთ 20 წუთი ოსპი სარბილდება. დაამარილეთ, შავი პილპილი მოაყარეთ.",
+                      "text_en":  "Simmer for 20 minutes until lentils are soft. Season with salt and pepper.",
+                      "ingredientRefs":  [
+                                             "ing_064",
+                                             "ing_068"
+                                         ]
+                  },
+                  {
+                      "n":  6,
+                      "text_ka":  "სერვირებისას სურვილისამებრ გამოწუროთ ლიმონი.",
+                      "text_en":  "Squeeze lemon over each bowl to serve, if using.",
+                      "ingredientRefs":  [
+                                             "ing_035"
+                                         ]
+                  }
+              ],
+    "declaredAllergens":  [
+
+                          ],
+    "dietTags":  [
+                     "vegetarian",
+                     "vegan"
+                 ],
+    "fridgeDays":  4,
+    "reheat":  true,
+    "source":  "MVP-0 draft",
+    "license":  "original",
+    "reviewedBy":  "Mikheil",
+    "reviewedAt":  "2026-11-22"
 }

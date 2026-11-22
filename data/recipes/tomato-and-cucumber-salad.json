@@ -1,53 +1,132 @@
 {
-  "id": "rec_012",
-  "slug": "tomato-and-cucumber-salad",
-  "revision": 1,
-  "status": "DRAFT",
-  "title_ka": "პომიდვრისა და კიტრის სალათი",
-  "title_en": "Tomato and Cucumber Salad",
-  "cuisine": "georgian",
-  "dishType": "salad",
-  "mealSlots": ["lunch", "dinner"],
-  "baseServings": 4,
-  "activeMin": 10,
-  "totalMin": 10,
-  "equipment": { "required": [] },
-  "ingredients": [
-    {"ingredientId": "ing_019", "qty": 400, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
-    {"ingredientId": "ing_030", "qty": 300, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
-    {"ingredientId": "ing_017", "qty": 80, "unit": "g", "state": "sliced", "optional": false, "component": "main"},
-    {"ingredientId": "ing_031", "qty": 30, "unit": "g", "state": "chopped", "optional": true, "component": "garnish"},
-    {"ingredientId": "ing_047", "qty": 15, "unit": "g", "state": "chopped", "optional": false, "component": "garnish"},
-    {"ingredientId": "ing_046", "qty": 20, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
-    {"ingredientId": "ing_058", "qty": 10, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
-    {"ingredientId": "ing_064", "qty": 4, "unit": "g", "state": "ground", "optional": false, "component": "main"}
-  ],
-  "steps": [
-    {
-      "n": 1,
-      "text_ka": "პომიდორი და კიტრი დაჭერით საშუალო ნაჭრებად. ხახვი გაჭერით ნახევარ რგოლებად.",
-      "text_en": "Chop tomato and cucumber into medium pieces. Slice onion into half-rings.",
-      "ingredientRefs": ["ing_019", "ing_030", "ing_017"]
-    },
-    {
-      "n": 2,
-      "text_ka": "ჯამში შეურიეთ ყველაფერი. დაამარილეთ, ჩაასხით ზეთი და ძმარი.",
-      "text_en": "Combine all in a bowl. Season with salt; drizzle oil and vinegar.",
-      "ingredientRefs": ["ing_064", "ing_046", "ing_058"]
-    },
-    {
-      "n": 3,
-      "text_ka": "მოაყარეთ ქინძი და მწვანე ხახვი. მიართვით დაუყოვნებლივ.",
-      "text_en": "Scatter coriander and spring onion on top. Serve immediately.",
-      "ingredientRefs": ["ing_047", "ing_031"]
-    }
-  ],
-  "declaredAllergens": [],
-  "dietTags": ["vegan", "vegetarian"],
-  "fridgeDays": 1,
-  "reheat": false,
-  "source": "MVP-0 draft",
-  "license": "original",
-  "reviewedBy": "",
-  "reviewedAt": null
+    "id":  "rec_012",
+    "slug":  "tomato-and-cucumber-salad",
+    "revision":  1,
+    "status":  "PUBLISHED",
+    "title_ka":  "პომიდვრისა და კიტრის სალათი",
+    "title_en":  "Tomato and Cucumber Salad",
+    "cuisine":  "georgian",
+    "dishType":  "salad",
+    "mealSlots":  [
+                      "lunch",
+                      "dinner"
+                  ],
+    "baseServings":  4,
+    "activeMin":  10,
+    "totalMin":  10,
+    "equipment":  {
+                      "required":  [
+
+                                   ]
+                  },
+    "ingredients":  [
+                        {
+                            "ingredientId":  "ing_019",
+                            "qty":  400,
+                            "unit":  "g",
+                            "state":  "chopped",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_030",
+                            "qty":  300,
+                            "unit":  "g",
+                            "state":  "chopped",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_017",
+                            "qty":  80,
+                            "unit":  "g",
+                            "state":  "sliced",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_031",
+                            "qty":  30,
+                            "unit":  "g",
+                            "state":  "chopped",
+                            "optional":  true,
+                            "component":  "garnish"
+                        },
+                        {
+                            "ingredientId":  "ing_047",
+                            "qty":  15,
+                            "unit":  "g",
+                            "state":  "chopped",
+                            "optional":  false,
+                            "component":  "garnish"
+                        },
+                        {
+                            "ingredientId":  "ing_046",
+                            "qty":  20,
+                            "unit":  "ml",
+                            "state":  "liquid",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_058",
+                            "qty":  10,
+                            "unit":  "ml",
+                            "state":  "liquid",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_064",
+                            "qty":  4,
+                            "unit":  "g",
+                            "state":  "ground",
+                            "optional":  false,
+                            "component":  "main"
+                        }
+                    ],
+    "steps":  [
+                  {
+                      "n":  1,
+                      "text_ka":  "პომიდორი და კიტრი დაჭერით საშუალო ნაჭრებად. ხახვი გაჭერით ნახევარ რგოლებად.",
+                      "text_en":  "Chop tomato and cucumber into medium pieces. Slice onion into half-rings.",
+                      "ingredientRefs":  [
+                                             "ing_019",
+                                             "ing_030",
+                                             "ing_017"
+                                         ]
+                  },
+                  {
+                      "n":  2,
+                      "text_ka":  "ჯამში შეურიეთ ყველაფერი. დაამარილეთ, ჩაასხით ზეთი და ძმარი.",
+                      "text_en":  "Combine all in a bowl. Season with salt; drizzle oil and vinegar.",
+                      "ingredientRefs":  [
+                                             "ing_064",
+                                             "ing_046",
+                                             "ing_058"
+                                         ]
+                  },
+                  {
+                      "n":  3,
+                      "text_ka":  "მოაყარეთ ქინძი და მწვანე ხახვი. მიართვით დაუყოვნებლივ.",
+                      "text_en":  "Scatter coriander and spring onion on top. Serve immediately.",
+                      "ingredientRefs":  [
+                                             "ing_047",
+                                             "ing_031"
+                                         ]
+                  }
+              ],
+    "declaredAllergens":  [
+
+                          ],
+    "dietTags":  [
+                     "vegan",
+                     "vegetarian"
+                 ],
+    "fridgeDays":  1,
+    "reheat":  false,
+    "source":  "MVP-0 draft",
+    "license":  "original",
+    "reviewedBy":  "Mikheil",
+    "reviewedAt":  "2026-11-22"
 }

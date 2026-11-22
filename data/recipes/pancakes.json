@@ -1,77 +1,164 @@
 {
-  "id": "rec_028",
-  "slug": "pancakes",
-  "revision": 1,
-  "status": "DRAFT",
-  "title_ka": "პანქეიქი",
-  "title_en": "Pancakes",
-  "cuisine": "international",
-  "dishType": "breakfast",
-  "mealSlots": ["breakfast"],
-  "baseServings": 4,
-  "activeMin": 20,
-  "totalMin": 25,
-  "equipment": { "required": ["stove"] },
-  "ingredients": [
-    {"ingredientId": "ing_037", "qty": 200, "unit": "g", "state": "sifted", "optional": false, "component": "main"},
-    {"ingredientId": "ing_011", "qty": 2, "unit": "pcs", "state": "whole", "optional": false, "component": "main"},
-    {"ingredientId": "ing_015", "qty": 300, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
-    {"ingredientId": "ing_059", "qty": 20, "unit": "g", "state": "granulated", "optional": false, "component": "main"},
-    {"ingredientId": "ing_060", "qty": 4, "unit": "g", "state": "powder", "optional": false, "component": "main"},
-    {"ingredientId": "ing_064", "qty": 3, "unit": "g", "state": "ground", "optional": false, "component": "main"},
-    {"ingredientId": "ing_016", "qty": 20, "unit": "g", "state": "melted", "optional": false, "component": "main"},
-    {"ingredientId": "ing_046", "qty": 10, "unit": "ml", "state": "liquid", "optional": false, "component": "main"}
-  ],
-  "steps": [
-    {
-      "n": 1,
-      "text_ka": "ჯამში შეურიეთ ფქვილი, შაქარი, მარილი, სოდა.",
-      "text_en": "In a bowl mix flour, sugar, salt and baking soda.",
-      "ingredientRefs": ["ing_037", "ing_059", "ing_064", "ing_060"]
-    },
-    {
-      "n": 2,
-      "text_ka": "ცალ ჯამში გაქაჩეთ კვერცხები; ჩაამატეთ რძე და დნობილი კარაქი.",
-      "text_en": "In another bowl beat eggs; add milk and melted butter.",
-      "ingredientRefs": ["ing_011", "ing_015", "ing_016"]
-    },
-    {
-      "n": 3,
-      "text_ka": "სველი ნარევი ჩაასხით მშრალ ნარევში; ნელა შეურიეთ გლუვ ცომად.",
-      "text_en": "Pour wet mixture into dry; stir gently until a smooth batter forms.",
-      "ingredientRefs": []
-    },
-    {
-      "n": 4,
-      "text_ka": "ტაფა გაახურეთ; მსუბუქად გაასხვავეთ ზეთი.",
-      "text_en": "Heat a pan over medium heat; lightly brush with oil.",
-      "ingredientRefs": ["ing_046"]
-    },
-    {
-      "n": 5,
-      "text_ka": "ჩაასხით ერთი ჩამჩა ცომი; შეწვით 2 წუთი ბუშტები გამოჩნდება.",
-      "text_en": "Pour one ladleful of batter; cook 2 minutes until bubbles appear on the surface.",
-      "ingredientRefs": []
-    },
-    {
-      "n": 6,
-      "text_ka": "გადაბრუნეთ; კიდევ 1 წუთი შეწვით ოქროსფრად.",
-      "text_en": "Flip and cook 1 minute more until golden.",
-      "ingredientRefs": []
-    },
-    {
-      "n": 7,
-      "text_ka": "გაიმეორეთ ყველა ცომზე; ცხელ-ცხელა მიართვით.",
-      "text_en": "Repeat with remaining batter and serve warm.",
-      "ingredientRefs": []
-    }
-  ],
-  "declaredAllergens": ["dairy", "egg", "gluten"],
-  "dietTags": ["vegetarian"],
-  "fridgeDays": 1,
-  "reheat": true,
-  "source": "MVP-0 draft",
-  "license": "original",
-  "reviewedBy": null,
-  "reviewedAt": null
+    "id":  "rec_028",
+    "slug":  "pancakes",
+    "revision":  1,
+    "status":  "PUBLISHED",
+    "title_ka":  "პანქეიქი",
+    "title_en":  "Pancakes",
+    "cuisine":  "international",
+    "dishType":  "breakfast",
+    "mealSlots":  [
+                      "breakfast"
+                  ],
+    "baseServings":  4,
+    "activeMin":  20,
+    "totalMin":  25,
+    "equipment":  {
+                      "required":  [
+                                       "stove"
+                                   ]
+                  },
+    "ingredients":  [
+                        {
+                            "ingredientId":  "ing_037",
+                            "qty":  200,
+                            "unit":  "g",
+                            "state":  "sifted",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_011",
+                            "qty":  2,
+                            "unit":  "pcs",
+                            "state":  "whole",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_015",
+                            "qty":  300,
+                            "unit":  "ml",
+                            "state":  "liquid",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_059",
+                            "qty":  20,
+                            "unit":  "g",
+                            "state":  "granulated",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_060",
+                            "qty":  4,
+                            "unit":  "g",
+                            "state":  "powder",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_064",
+                            "qty":  3,
+                            "unit":  "g",
+                            "state":  "ground",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_016",
+                            "qty":  20,
+                            "unit":  "g",
+                            "state":  "melted",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_046",
+                            "qty":  10,
+                            "unit":  "ml",
+                            "state":  "liquid",
+                            "optional":  false,
+                            "component":  "main"
+                        }
+                    ],
+    "steps":  [
+                  {
+                      "n":  1,
+                      "text_ka":  "ჯამში შეურიეთ ფქვილი, შაქარი, მარილი, სოდა.",
+                      "text_en":  "In a bowl mix flour, sugar, salt and baking soda.",
+                      "ingredientRefs":  [
+                                             "ing_037",
+                                             "ing_059",
+                                             "ing_064",
+                                             "ing_060"
+                                         ]
+                  },
+                  {
+                      "n":  2,
+                      "text_ka":  "ცალ ჯამში გაქაჩეთ კვერცხები; ჩაამატეთ რძე და დნობილი კარაქი.",
+                      "text_en":  "In another bowl beat eggs; add milk and melted butter.",
+                      "ingredientRefs":  [
+                                             "ing_011",
+                                             "ing_015",
+                                             "ing_016"
+                                         ]
+                  },
+                  {
+                      "n":  3,
+                      "text_ka":  "სველი ნარევი ჩაასხით მშრალ ნარევში; ნელა შეურიეთ გლუვ ცომად.",
+                      "text_en":  "Pour wet mixture into dry; stir gently until a smooth batter forms.",
+                      "ingredientRefs":  [
+
+                                         ]
+                  },
+                  {
+                      "n":  4,
+                      "text_ka":  "ტაფა გაახურეთ; მსუბუქად გაასხვავეთ ზეთი.",
+                      "text_en":  "Heat a pan over medium heat; lightly brush with oil.",
+                      "ingredientRefs":  [
+                                             "ing_046"
+                                         ]
+                  },
+                  {
+                      "n":  5,
+                      "text_ka":  "ჩაასხით ერთი ჩამჩა ცომი; შეწვით 2 წუთი ბუშტები გამოჩნდება.",
+                      "text_en":  "Pour one ladleful of batter; cook 2 minutes until bubbles appear on the surface.",
+                      "ingredientRefs":  [
+
+                                         ]
+                  },
+                  {
+                      "n":  6,
+                      "text_ka":  "გადაბრუნეთ; კიდევ 1 წუთი შეწვით ოქროსფრად.",
+                      "text_en":  "Flip and cook 1 minute more until golden.",
+                      "ingredientRefs":  [
+
+                                         ]
+                  },
+                  {
+                      "n":  7,
+                      "text_ka":  "გაიმეორეთ ყველა ცომზე; ცხელ-ცხელა მიართვით.",
+                      "text_en":  "Repeat with remaining batter and serve warm.",
+                      "ingredientRefs":  [
+
+                                         ]
+                  }
+              ],
+    "declaredAllergens":  [
+                              "dairy",
+                              "egg",
+                              "gluten"
+                          ],
+    "dietTags":  [
+                     "vegetarian"
+                 ],
+    "fridgeDays":  1,
+    "reheat":  true,
+    "source":  "MVP-0 draft",
+    "license":  "original",
+    "reviewedBy":  "Mikheil",
+    "reviewedAt":  "2026-11-22"
 }

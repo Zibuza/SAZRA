@@ -1,69 +1,135 @@
 {
-  "id": "rec_026",
-  "slug": "potato-and-egg-skillet",
-  "revision": 1,
-  "status": "DRAFT",
-  "title_ka": "კარტოფილი კვერცხით",
-  "title_en": "Potato and Egg Skillet",
-  "cuisine": "georgian",
-  "dishType": "breakfast",
-  "mealSlots": ["breakfast", "lunch"],
-  "baseServings": 4,
-  "activeMin": 20,
-  "totalMin": 30,
-  "equipment": { "required": ["stove"] },
-  "ingredients": [
-    {"ingredientId": "ing_024", "qty": 800, "unit": "g", "state": "diced", "optional": false, "component": "main"},
-    {"ingredientId": "ing_011", "qty": 6, "unit": "pcs", "state": "whole", "optional": false, "component": "main"},
-    {"ingredientId": "ing_017", "qty": 150, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
-    {"ingredientId": "ing_046", "qty": 50, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
-    {"ingredientId": "ing_064", "qty": 6, "unit": "g", "state": "ground", "optional": false, "component": "main"},
-    {"ingredientId": "ing_068", "qty": 2, "unit": "g", "state": "ground", "optional": false, "component": "main"}
-  ],
-  "steps": [
-    {
-      "n": 1,
-      "text_ka": "კარტოფილი განახევრეთ ან კუბებად დახეთ; ადუღეთ მარილიან წყალში 10 წუთი თითქმის რბილამდე.",
-      "text_en": "Dice potato; boil in salted water for 10 minutes until just tender.",
-      "ingredientRefs": ["ing_024", "ing_064"]
-    },
-    {
-      "n": 2,
-      "text_ka": "გადაწუროთ და გააშრეთ.",
-      "text_en": "Drain and pat dry.",
-      "ingredientRefs": []
-    },
-    {
-      "n": 3,
-      "text_ka": "გახურეთ ზეთი ფართო ტაფაში; შეწვით კარტოფილი 7–8 წუთი ოქროსფრად.",
-      "text_en": "Heat oil in a wide pan; fry potato for 7–8 minutes until golden.",
-      "ingredientRefs": ["ing_046"]
-    },
-    {
-      "n": 4,
-      "text_ka": "ჩაყარეთ ხახვი; შეწვით კიდევ 4 წუთი რბილობამდე.",
-      "text_en": "Add onion and cook for 4 more minutes until softened.",
-      "ingredientRefs": ["ing_017"]
-    },
-    {
-      "n": 5,
-      "text_ka": "გარიყეთ ტაფის ერთ მხარეს; გაქაჩეთ კვერცხები და ჩაასხით; ნელა ურიეთ სქელდება.",
-      "text_en": "Push potato to one side; crack in eggs and scramble gently until just set.",
-      "ingredientRefs": ["ing_011"]
-    },
-    {
-      "n": 6,
-      "text_ka": "ყველაფერი ერთად შეურიეთ; პილპილი მოაყარეთ და გაასხვავეთ.",
-      "text_en": "Combine everything; season with black pepper and serve.",
-      "ingredientRefs": ["ing_068"]
-    }
-  ],
-  "declaredAllergens": ["egg"],
-  "dietTags": ["vegetarian"],
-  "fridgeDays": 2,
-  "reheat": true,
-  "source": "MVP-0 draft",
-  "license": "original",
-  "reviewedBy": null,
-  "reviewedAt": null
+    "id":  "rec_026",
+    "slug":  "potato-and-egg-skillet",
+    "revision":  1,
+    "status":  "PUBLISHED",
+    "title_ka":  "კარტოფილი კვერცხით",
+    "title_en":  "Potato and Egg Skillet",
+    "cuisine":  "georgian",
+    "dishType":  "breakfast",
+    "mealSlots":  [
+                      "breakfast",
+                      "lunch"
+                  ],
+    "baseServings":  4,
+    "activeMin":  20,
+    "totalMin":  30,
+    "equipment":  {
+                      "required":  [
+                                       "stove"
+                                   ]
+                  },
+    "ingredients":  [
+                        {
+                            "ingredientId":  "ing_024",
+                            "qty":  800,
+                            "unit":  "g",
+                            "state":  "diced",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_011",
+                            "qty":  6,
+                            "unit":  "pcs",
+                            "state":  "whole",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_017",
+                            "qty":  150,
+                            "unit":  "g",
+                            "state":  "chopped",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_046",
+                            "qty":  50,
+                            "unit":  "ml",
+                            "state":  "liquid",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_064",
+                            "qty":  6,
+                            "unit":  "g",
+                            "state":  "ground",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_068",
+                            "qty":  2,
+                            "unit":  "g",
+                            "state":  "ground",
+                            "optional":  false,
+                            "component":  "main"
+                        }
+                    ],
+    "steps":  [
+                  {
+                      "n":  1,
+                      "text_ka":  "კარტოფილი განახევრეთ ან კუბებად დახეთ; ადუღეთ მარილიან წყალში 10 წუთი თითქმის რბილამდე.",
+                      "text_en":  "Dice potato; boil in salted water for 10 minutes until just tender.",
+                      "ingredientRefs":  [
+                                             "ing_024",
+                                             "ing_064"
+                                         ]
+                  },
+                  {
+                      "n":  2,
+                      "text_ka":  "გადაწუროთ და გააშრეთ.",
+                      "text_en":  "Drain and pat dry.",
+                      "ingredientRefs":  [
+
+                                         ]
+                  },
+                  {
+                      "n":  3,
+                      "text_ka":  "გახურეთ ზეთი ფართო ტაფაში; შეწვით კარტოფილი 7–8 წუთი ოქროსფრად.",
+                      "text_en":  "Heat oil in a wide pan; fry potato for 7–8 minutes until golden.",
+                      "ingredientRefs":  [
+                                             "ing_046"
+                                         ]
+                  },
+                  {
+                      "n":  4,
+                      "text_ka":  "ჩაყარეთ ხახვი; შეწვით კიდევ 4 წუთი რბილობამდე.",
+                      "text_en":  "Add onion and cook for 4 more minutes until softened.",
+                      "ingredientRefs":  [
+                                             "ing_017"
+                                         ]
+                  },
+                  {
+                      "n":  5,
+                      "text_ka":  "გარიყეთ ტაფის ერთ მხარეს; გაქაჩეთ კვერცხები და ჩაასხით; ნელა ურიეთ სქელდება.",
+                      "text_en":  "Push potato to one side; crack in eggs and scramble gently until just set.",
+                      "ingredientRefs":  [
+                                             "ing_011"
+                                         ]
+                  },
+                  {
+                      "n":  6,
+                      "text_ka":  "ყველაფერი ერთად შეურიეთ; პილპილი მოაყარეთ და გაასხვავეთ.",
+                      "text_en":  "Combine everything; season with black pepper and serve.",
+                      "ingredientRefs":  [
+                                             "ing_068"
+                                         ]
+                  }
+              ],
+    "declaredAllergens":  [
+                              "egg"
+                          ],
+    "dietTags":  [
+                     "vegetarian"
+                 ],
+    "fridgeDays":  2,
+    "reheat":  true,
+    "source":  "MVP-0 draft",
+    "license":  "original",
+    "reviewedBy":  "Mikheil",
+    "reviewedAt":  "2026-11-22"
 }

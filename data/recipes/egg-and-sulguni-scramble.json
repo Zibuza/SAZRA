@@ -1,63 +1,128 @@
 {
-  "id": "rec_023",
-  "slug": "egg-and-sulguni-scramble",
-  "revision": 1,
-  "status": "DRAFT",
-  "title_ka": "კვერცხის სქრემბლი სულგუნით",
-  "title_en": "Egg and Sulguni Scramble",
-  "cuisine": "georgian",
-  "dishType": "breakfast",
-  "mealSlots": ["breakfast"],
-  "baseServings": 4,
-  "activeMin": 10,
-  "totalMin": 10,
-  "equipment": { "required": ["stove"] },
-  "ingredients": [
-    {"ingredientId": "ing_011", "qty": 8, "unit": "pcs", "state": "whole", "optional": false, "component": "main"},
-    {"ingredientId": "ing_012", "qty": 150, "unit": "g", "state": "grated", "optional": false, "component": "main"},
-    {"ingredientId": "ing_046", "qty": 20, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
-    {"ingredientId": "ing_064", "qty": 4, "unit": "g", "state": "ground", "optional": false, "component": "main"},
-    {"ingredientId": "ing_068", "qty": 2, "unit": "g", "state": "ground", "optional": false, "component": "main"},
-    {"ingredientId": "ing_031", "qty": 20, "unit": "g", "state": "chopped", "optional": true, "component": "garnish"}
-  ],
-  "steps": [
-    {
-      "n": 1,
-      "text_ka": "კვერცხები გაქაჩეთ თასში; მარილი და პილპილი დაამატეთ, კარგად მოიზელეთ.",
-      "text_en": "Crack eggs into a bowl; add salt and pepper and beat well.",
-      "ingredientRefs": ["ing_011", "ing_064", "ing_068"]
-    },
-    {
-      "n": 2,
-      "text_ka": "ტაფაში გახურეთ ზეთი საშუალო ცეცხლზე.",
-      "text_en": "Heat oil in a pan over medium heat.",
-      "ingredientRefs": ["ing_046"]
-    },
-    {
-      "n": 3,
-      "text_ka": "კვერცხის ნარევი ჩაასხით ტაფაში; ნელა ურიეთ ხის კოვზით სქელდება.",
-      "text_en": "Pour in the egg mixture; stir slowly with a wooden spoon until just set.",
-      "ingredientRefs": []
-    },
-    {
-      "n": 4,
-      "text_ka": "ჩაყარეთ გახეხილი სულგუნი; კიდევ 1 წუთი ურიეთ ყველი დნება.",
-      "text_en": "Add grated sulguni and stir for 1 minute more until cheese melts.",
-      "ingredientRefs": ["ing_012"]
-    },
-    {
-      "n": 5,
-      "text_ka": "გადაიტანეთ თეფშზე; სურვილის შემთხვევაში გაასხვავეთ მწვანე ხახვი.",
-      "text_en": "Transfer to plates and garnish with spring onion if using.",
-      "ingredientRefs": ["ing_031"]
-    }
-  ],
-  "declaredAllergens": ["dairy", "egg"],
-  "dietTags": ["vegetarian"],
-  "fridgeDays": 1,
-  "reheat": true,
-  "source": "MVP-0 draft",
-  "license": "original",
-  "reviewedBy": null,
-  "reviewedAt": null
+    "id":  "rec_023",
+    "slug":  "egg-and-sulguni-scramble",
+    "revision":  1,
+    "status":  "PUBLISHED",
+    "title_ka":  "კვერცხის სქრემბლი სულგუნით",
+    "title_en":  "Egg and Sulguni Scramble",
+    "cuisine":  "georgian",
+    "dishType":  "breakfast",
+    "mealSlots":  [
+                      "breakfast"
+                  ],
+    "baseServings":  4,
+    "activeMin":  10,
+    "totalMin":  10,
+    "equipment":  {
+                      "required":  [
+                                       "stove"
+                                   ]
+                  },
+    "ingredients":  [
+                        {
+                            "ingredientId":  "ing_011",
+                            "qty":  8,
+                            "unit":  "pcs",
+                            "state":  "whole",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_012",
+                            "qty":  150,
+                            "unit":  "g",
+                            "state":  "grated",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_046",
+                            "qty":  20,
+                            "unit":  "ml",
+                            "state":  "liquid",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_064",
+                            "qty":  4,
+                            "unit":  "g",
+                            "state":  "ground",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_068",
+                            "qty":  2,
+                            "unit":  "g",
+                            "state":  "ground",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_031",
+                            "qty":  20,
+                            "unit":  "g",
+                            "state":  "chopped",
+                            "optional":  true,
+                            "component":  "garnish"
+                        }
+                    ],
+    "steps":  [
+                  {
+                      "n":  1,
+                      "text_ka":  "კვერცხები გაქაჩეთ თასში; მარილი და პილპილი დაამატეთ, კარგად მოიზელეთ.",
+                      "text_en":  "Crack eggs into a bowl; add salt and pepper and beat well.",
+                      "ingredientRefs":  [
+                                             "ing_011",
+                                             "ing_064",
+                                             "ing_068"
+                                         ]
+                  },
+                  {
+                      "n":  2,
+                      "text_ka":  "ტაფაში გახურეთ ზეთი საშუალო ცეცხლზე.",
+                      "text_en":  "Heat oil in a pan over medium heat.",
+                      "ingredientRefs":  [
+                                             "ing_046"
+                                         ]
+                  },
+                  {
+                      "n":  3,
+                      "text_ka":  "კვერცხის ნარევი ჩაასხით ტაფაში; ნელა ურიეთ ხის კოვზით სქელდება.",
+                      "text_en":  "Pour in the egg mixture; stir slowly with a wooden spoon until just set.",
+                      "ingredientRefs":  [
+
+                                         ]
+                  },
+                  {
+                      "n":  4,
+                      "text_ka":  "ჩაყარეთ გახეხილი სულგუნი; კიდევ 1 წუთი ურიეთ ყველი დნება.",
+                      "text_en":  "Add grated sulguni and stir for 1 minute more until cheese melts.",
+                      "ingredientRefs":  [
+                                             "ing_012"
+                                         ]
+                  },
+                  {
+                      "n":  5,
+                      "text_ka":  "გადაიტანეთ თეფშზე; სურვილის შემთხვევაში გაასხვავეთ მწვანე ხახვი.",
+                      "text_en":  "Transfer to plates and garnish with spring onion if using.",
+                      "ingredientRefs":  [
+                                             "ing_031"
+                                         ]
+                  }
+              ],
+    "declaredAllergens":  [
+                              "dairy",
+                              "egg"
+                          ],
+    "dietTags":  [
+                     "vegetarian"
+                 ],
+    "fridgeDays":  1,
+    "reheat":  true,
+    "source":  "MVP-0 draft",
+    "license":  "original",
+    "reviewedBy":  "Mikheil",
+    "reviewedAt":  "2026-11-22"
 }

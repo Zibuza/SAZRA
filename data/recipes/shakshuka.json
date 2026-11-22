@@ -1,80 +1,188 @@
 {
-  "id": "rec_016",
-  "slug": "shakshuka",
-  "revision": 1,
-  "status": "DRAFT",
-  "title_ka": "შაქშუქა",
-  "title_en": "Shakshuka",
-  "cuisine": "middle_eastern",
-  "dishType": "main",
-  "mealSlots": ["breakfast", "lunch", "dinner"],
-  "baseServings": 4,
-  "activeMin": 25,
-  "totalMin": 35,
-  "equipment": { "required": ["stove"] },
-  "ingredients": [
-    {"ingredientId": "ing_011", "qty": 8, "unit": "pcs", "state": "whole", "optional": false, "component": "main"},
-    {"ingredientId": "ing_020", "qty": 800, "unit": "g", "state": "canned", "optional": false, "component": "sauce"},
-    {"ingredientId": "ing_022", "qty": 200, "unit": "g", "state": "chopped", "optional": false, "component": "sauce"},
-    {"ingredientId": "ing_017", "qty": 150, "unit": "g", "state": "chopped", "optional": false, "component": "sauce"},
-    {"ingredientId": "ing_018", "qty": 15, "unit": "g", "state": "minced", "optional": false, "component": "sauce"},
-    {"ingredientId": "ing_021", "qty": 70, "unit": "g", "state": "paste", "optional": false, "component": "sauce"},
-    {"ingredientId": "ing_052", "qty": 5, "unit": "g", "state": "ground", "optional": false, "component": "sauce"},
-    {"ingredientId": "ing_051", "qty": 3, "unit": "g", "state": "ground", "optional": false, "component": "sauce"},
-    {"ingredientId": "ing_055", "qty": 1, "unit": "g", "state": "dried", "optional": true, "component": "sauce"},
-    {"ingredientId": "ing_046", "qty": 30, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
-    {"ingredientId": "ing_064", "qty": 7, "unit": "g", "state": "ground", "optional": false, "component": "main"}
-  ],
-  "steps": [
-    {
-      "n": 1,
-      "text_ka": "ფართო ტაფაში გახურეთ ზეთი; შეწვით ხახვი და ტკბილი წიწაკა 8 წუთი რბილობამდე.",
-      "text_en": "Heat oil in a wide pan; fry onion and bell pepper for 8 minutes until soft.",
-      "ingredientRefs": ["ing_046", "ing_017", "ing_022"]
-    },
-    {
-      "n": 2,
-      "text_ka": "ჩაყარეთ ნიორი, პაპრიკა, კამა, ცხარე წიწაკა; შეწვით 2 წუთი.",
-      "text_en": "Add garlic, paprika, cumin and chili; fry for 2 minutes.",
-      "ingredientRefs": ["ing_018", "ing_052", "ing_051", "ing_055"]
-    },
-    {
-      "n": 3,
-      "text_ka": "ჩაყარეთ პომიდვრის პასტა; ურიეთ 2 წუთი.",
-      "text_en": "Add tomato paste and stir for 2 minutes.",
-      "ingredientRefs": ["ing_021"]
-    },
-    {
-      "n": 4,
-      "text_ka": "ჩაყარეთ დაკონსერვებული პომიდორი; ადუღეთ 10 წუთი სოუსი სქელდება.",
-      "text_en": "Add canned tomato; simmer for 10 minutes until sauce thickens.",
-      "ingredientRefs": ["ing_020"]
-    },
-    {
-      "n": 5,
-      "text_ka": "გაარჩიეთ 8 ლდო სოუსში; ყოველ ლდოში გატეხეთ ერთი კვერცხი.",
-      "text_en": "Make 8 wells in the sauce; crack one egg into each well.",
-      "ingredientRefs": ["ing_011"]
-    },
-    {
-      "n": 6,
-      "text_ka": "დახურეთ სახური; ადუღეთ 5–7 წუთი ცილამდე გამოირჩება.",
-      "text_en": "Cover and cook for 5–7 minutes until egg whites are set.",
-      "ingredientRefs": []
-    },
-    {
-      "n": 7,
-      "text_ka": "დაამარილეთ; ტაფიდან პირდაპირ სერვირება გააკეთეთ.",
-      "text_en": "Season with salt and serve directly from the pan.",
-      "ingredientRefs": ["ing_064"]
-    }
-  ],
-  "declaredAllergens": ["egg"],
-  "dietTags": ["vegetarian"],
-  "fridgeDays": 1,
-  "reheat": false,
-  "source": "MVP-0 draft",
-  "license": "original",
-  "reviewedBy": "",
-  "reviewedAt": null
+    "id":  "rec_016",
+    "slug":  "shakshuka",
+    "revision":  1,
+    "status":  "PUBLISHED",
+    "title_ka":  "შაქშუქა",
+    "title_en":  "Shakshuka",
+    "cuisine":  "middle_eastern",
+    "dishType":  "main",
+    "mealSlots":  [
+                      "breakfast",
+                      "lunch",
+                      "dinner"
+                  ],
+    "baseServings":  4,
+    "activeMin":  25,
+    "totalMin":  35,
+    "equipment":  {
+                      "required":  [
+                                       "stove"
+                                   ]
+                  },
+    "ingredients":  [
+                        {
+                            "ingredientId":  "ing_011",
+                            "qty":  8,
+                            "unit":  "pcs",
+                            "state":  "whole",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_020",
+                            "qty":  800,
+                            "unit":  "g",
+                            "state":  "canned",
+                            "optional":  false,
+                            "component":  "sauce"
+                        },
+                        {
+                            "ingredientId":  "ing_022",
+                            "qty":  200,
+                            "unit":  "g",
+                            "state":  "chopped",
+                            "optional":  false,
+                            "component":  "sauce"
+                        },
+                        {
+                            "ingredientId":  "ing_017",
+                            "qty":  150,
+                            "unit":  "g",
+                            "state":  "chopped",
+                            "optional":  false,
+                            "component":  "sauce"
+                        },
+                        {
+                            "ingredientId":  "ing_018",
+                            "qty":  15,
+                            "unit":  "g",
+                            "state":  "minced",
+                            "optional":  false,
+                            "component":  "sauce"
+                        },
+                        {
+                            "ingredientId":  "ing_021",
+                            "qty":  70,
+                            "unit":  "g",
+                            "state":  "paste",
+                            "optional":  false,
+                            "component":  "sauce"
+                        },
+                        {
+                            "ingredientId":  "ing_052",
+                            "qty":  5,
+                            "unit":  "g",
+                            "state":  "ground",
+                            "optional":  false,
+                            "component":  "sauce"
+                        },
+                        {
+                            "ingredientId":  "ing_051",
+                            "qty":  3,
+                            "unit":  "g",
+                            "state":  "ground",
+                            "optional":  false,
+                            "component":  "sauce"
+                        },
+                        {
+                            "ingredientId":  "ing_055",
+                            "qty":  1,
+                            "unit":  "g",
+                            "state":  "dried",
+                            "optional":  true,
+                            "component":  "sauce"
+                        },
+                        {
+                            "ingredientId":  "ing_046",
+                            "qty":  30,
+                            "unit":  "ml",
+                            "state":  "liquid",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_064",
+                            "qty":  7,
+                            "unit":  "g",
+                            "state":  "ground",
+                            "optional":  false,
+                            "component":  "main"
+                        }
+                    ],
+    "steps":  [
+                  {
+                      "n":  1,
+                      "text_ka":  "ფართო ტაფაში გახურეთ ზეთი; შეწვით ხახვი და ტკბილი წიწაკა 8 წუთი რბილობამდე.",
+                      "text_en":  "Heat oil in a wide pan; fry onion and bell pepper for 8 minutes until soft.",
+                      "ingredientRefs":  [
+                                             "ing_046",
+                                             "ing_017",
+                                             "ing_022"
+                                         ]
+                  },
+                  {
+                      "n":  2,
+                      "text_ka":  "ჩაყარეთ ნიორი, პაპრიკა, კამა, ცხარე წიწაკა; შეწვით 2 წუთი.",
+                      "text_en":  "Add garlic, paprika, cumin and chili; fry for 2 minutes.",
+                      "ingredientRefs":  [
+                                             "ing_018",
+                                             "ing_052",
+                                             "ing_051",
+                                             "ing_055"
+                                         ]
+                  },
+                  {
+                      "n":  3,
+                      "text_ka":  "ჩაყარეთ პომიდვრის პასტა; ურიეთ 2 წუთი.",
+                      "text_en":  "Add tomato paste and stir for 2 minutes.",
+                      "ingredientRefs":  [
+                                             "ing_021"
+                                         ]
+                  },
+                  {
+                      "n":  4,
+                      "text_ka":  "ჩაყარეთ დაკონსერვებული პომიდორი; ადუღეთ 10 წუთი სოუსი სქელდება.",
+                      "text_en":  "Add canned tomato; simmer for 10 minutes until sauce thickens.",
+                      "ingredientRefs":  [
+                                             "ing_020"
+                                         ]
+                  },
+                  {
+                      "n":  5,
+                      "text_ka":  "გაარჩიეთ 8 ლდო სოუსში; ყოველ ლდოში გატეხეთ ერთი კვერცხი.",
+                      "text_en":  "Make 8 wells in the sauce; crack one egg into each well.",
+                      "ingredientRefs":  [
+                                             "ing_011"
+                                         ]
+                  },
+                  {
+                      "n":  6,
+                      "text_ka":  "დახურეთ სახური; ადუღეთ 5–7 წუთი ცილამდე გამოირჩება.",
+                      "text_en":  "Cover and cook for 5–7 minutes until egg whites are set.",
+                      "ingredientRefs":  [
+
+                                         ]
+                  },
+                  {
+                      "n":  7,
+                      "text_ka":  "დაამარილეთ; ტაფიდან პირდაპირ სერვირება გააკეთეთ.",
+                      "text_en":  "Season with salt and serve directly from the pan.",
+                      "ingredientRefs":  [
+                                             "ing_064"
+                                         ]
+                  }
+              ],
+    "declaredAllergens":  [
+                              "egg"
+                          ],
+    "dietTags":  [
+                     "vegetarian"
+                 ],
+    "fridgeDays":  1,
+    "reheat":  false,
+    "source":  "MVP-0 draft",
+    "license":  "original",
+    "reviewedBy":  "Mikheil",
+    "reviewedAt":  "2026-11-22"
 }

@@ -1,75 +1,190 @@
 {
-  "id": "rec_005",
-  "slug": "chakhokhbili",
-  "revision": 1,
-  "status": "DRAFT",
-  "title_ka": "ჩახოხბილი",
-  "title_en": "Chakhokhbili (Georgian Chicken Stew)",
-  "cuisine": "georgian",
-  "dishType": "main",
-  "mealSlots": ["lunch", "dinner"],
-  "baseServings": 4,
-  "activeMin": 25,
-  "totalMin": 60,
-  "equipment": { "required": ["stove"] },
-  "ingredients": [
-    {"ingredientId": "ing_005", "qty": 1000, "unit": "g", "state": "raw", "optional": false, "component": "main"},
-    {"ingredientId": "ing_019", "qty": 600, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
-    {"ingredientId": "ing_017", "qty": 200, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
-    {"ingredientId": "ing_022", "qty": 200, "unit": "g", "state": "chopped", "optional": false, "component": "main"},
-    {"ingredientId": "ing_018", "qty": 20, "unit": "g", "state": "minced", "optional": false, "component": "main"},
-    {"ingredientId": "ing_050", "qty": 5, "unit": "g", "state": "ground", "optional": false, "component": "main"},
-    {"ingredientId": "ing_016", "qty": 30, "unit": "g", "state": "solid", "optional": false, "component": "main"},
-    {"ingredientId": "ing_046", "qty": 20, "unit": "ml", "state": "liquid", "optional": false, "component": "main"},
-    {"ingredientId": "ing_055", "qty": 2, "unit": "g", "state": "dried", "optional": true, "component": "main"},
-    {"ingredientId": "ing_047", "qty": 25, "unit": "g", "state": "chopped", "optional": false, "component": "garnish"},
-    {"ingredientId": "ing_049", "qty": 15, "unit": "g", "state": "chopped", "optional": false, "component": "garnish"},
-    {"ingredientId": "ing_064", "qty": 8, "unit": "g", "state": "ground", "optional": false, "component": "main"}
-  ],
-  "steps": [
-    {
-      "n": 1,
-      "text_ka": "ქათამი გაჭერით ნაჭრებად. მშრალ ქვაბში მაღალ ცეცხლზე შეწვით ყოველი მხრიდან 3 წუთ-წუთი.",
-      "text_en": "Cut chicken into pieces. Dry-fry in a heavy pot over high heat, 3 minutes per side.",
-      "ingredientRefs": ["ing_005"]
-    },
-    {
-      "n": 2,
-      "text_ka": "ამოიღეთ ქათამი. კარაქი და ზეთი ჩაამატეთ ქვაბში, შეწვით ხახვი 8 წუთი.",
-      "text_en": "Remove chicken. Add butter and oil, fry onion 8 minutes.",
-      "ingredientRefs": ["ing_016", "ing_046", "ing_017"]
-    },
-    {
-      "n": 3,
-      "text_ka": "ჩაყარეთ წიწაკა, ნიორი, ხმელი სუნელი; შეწვით 3 წუთი.",
-      "text_en": "Add bell pepper, garlic, khmeli suneli; cook 3 minutes.",
-      "ingredientRefs": ["ing_022", "ing_018", "ing_050"]
-    },
-    {
-      "n": 4,
-      "text_ka": "ჩაამატეთ პომიდორი, ქათამი, ცხარე წიწაკა. ადუღეთ 30 წუთი სახურავის ქვეშ.",
-      "text_en": "Add tomato, chicken, and chili. Cover and simmer 30 minutes.",
-      "ingredientRefs": ["ing_019", "ing_005", "ing_055"]
-    },
-    {
-      "n": 5,
-      "text_ka": "გახსენით სახურავი, 5 წუთი გამოაჩერეთ სოუსის გასასქელებლად. დაამარილეთ.",
-      "text_en": "Uncover, cook 5 minutes to reduce sauce. Season with salt.",
-      "ingredientRefs": ["ing_064"]
-    },
-    {
-      "n": 6,
-      "text_ka": "ჩამოიღეთ ცეცხლიდან, მოაყარეთ ქინძი და რეჰანი. მიართვით ცხელი.",
-      "text_en": "Off heat, stir in coriander and basil. Serve hot.",
-      "ingredientRefs": ["ing_047", "ing_049"]
-    }
-  ],
-  "declaredAllergens": ["celery", "dairy"],
-  "dietTags": [],
-  "fridgeDays": 3,
-  "reheat": true,
-  "source": "MVP-0 draft",
-  "license": "original",
-  "reviewedBy": "",
-  "reviewedAt": null
+    "id":  "rec_005",
+    "slug":  "chakhokhbili",
+    "revision":  1,
+    "status":  "PUBLISHED",
+    "title_ka":  "ჩახოხბილი",
+    "title_en":  "Chakhokhbili (Georgian Chicken Stew)",
+    "cuisine":  "georgian",
+    "dishType":  "main",
+    "mealSlots":  [
+                      "lunch",
+                      "dinner"
+                  ],
+    "baseServings":  4,
+    "activeMin":  25,
+    "totalMin":  60,
+    "equipment":  {
+                      "required":  [
+                                       "stove"
+                                   ]
+                  },
+    "ingredients":  [
+                        {
+                            "ingredientId":  "ing_005",
+                            "qty":  1000,
+                            "unit":  "g",
+                            "state":  "raw",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_019",
+                            "qty":  600,
+                            "unit":  "g",
+                            "state":  "chopped",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_017",
+                            "qty":  200,
+                            "unit":  "g",
+                            "state":  "chopped",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_022",
+                            "qty":  200,
+                            "unit":  "g",
+                            "state":  "chopped",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_018",
+                            "qty":  20,
+                            "unit":  "g",
+                            "state":  "minced",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_050",
+                            "qty":  5,
+                            "unit":  "g",
+                            "state":  "ground",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_016",
+                            "qty":  30,
+                            "unit":  "g",
+                            "state":  "solid",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_046",
+                            "qty":  20,
+                            "unit":  "ml",
+                            "state":  "liquid",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_055",
+                            "qty":  2,
+                            "unit":  "g",
+                            "state":  "dried",
+                            "optional":  true,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_047",
+                            "qty":  25,
+                            "unit":  "g",
+                            "state":  "chopped",
+                            "optional":  false,
+                            "component":  "garnish"
+                        },
+                        {
+                            "ingredientId":  "ing_049",
+                            "qty":  15,
+                            "unit":  "g",
+                            "state":  "chopped",
+                            "optional":  false,
+                            "component":  "garnish"
+                        },
+                        {
+                            "ingredientId":  "ing_064",
+                            "qty":  8,
+                            "unit":  "g",
+                            "state":  "ground",
+                            "optional":  false,
+                            "component":  "main"
+                        }
+                    ],
+    "steps":  [
+                  {
+                      "n":  1,
+                      "text_ka":  "ქათამი გაჭერით ნაჭრებად. მშრალ ქვაბში მაღალ ცეცხლზე შეწვით ყოველი მხრიდან 3 წუთ-წუთი.",
+                      "text_en":  "Cut chicken into pieces. Dry-fry in a heavy pot over high heat, 3 minutes per side.",
+                      "ingredientRefs":  [
+                                             "ing_005"
+                                         ]
+                  },
+                  {
+                      "n":  2,
+                      "text_ka":  "ამოიღეთ ქათამი. კარაქი და ზეთი ჩაამატეთ ქვაბში, შეწვით ხახვი 8 წუთი.",
+                      "text_en":  "Remove chicken. Add butter and oil, fry onion 8 minutes.",
+                      "ingredientRefs":  [
+                                             "ing_016",
+                                             "ing_046",
+                                             "ing_017"
+                                         ]
+                  },
+                  {
+                      "n":  3,
+                      "text_ka":  "ჩაყარეთ წიწაკა, ნიორი, ხმელი სუნელი; შეწვით 3 წუთი.",
+                      "text_en":  "Add bell pepper, garlic, khmeli suneli; cook 3 minutes.",
+                      "ingredientRefs":  [
+                                             "ing_022",
+                                             "ing_018",
+                                             "ing_050"
+                                         ]
+                  },
+                  {
+                      "n":  4,
+                      "text_ka":  "ჩაამატეთ პომიდორი, ქათამი, ცხარე წიწაკა. ადუღეთ 30 წუთი სახურავის ქვეშ.",
+                      "text_en":  "Add tomato, chicken, and chili. Cover and simmer 30 minutes.",
+                      "ingredientRefs":  [
+                                             "ing_019",
+                                             "ing_005",
+                                             "ing_055"
+                                         ]
+                  },
+                  {
+                      "n":  5,
+                      "text_ka":  "გახსენით სახურავი, 5 წუთი გამოაჩერეთ სოუსის გასასქელებლად. დაამარილეთ.",
+                      "text_en":  "Uncover, cook 5 minutes to reduce sauce. Season with salt.",
+                      "ingredientRefs":  [
+                                             "ing_064"
+                                         ]
+                  },
+                  {
+                      "n":  6,
+                      "text_ka":  "ჩამოიღეთ ცეცხლიდან, მოაყარეთ ქინძი და რეჰანი. მიართვით ცხელი.",
+                      "text_en":  "Off heat, stir in coriander and basil. Serve hot.",
+                      "ingredientRefs":  [
+                                             "ing_047",
+                                             "ing_049"
+                                         ]
+                  }
+              ],
+    "declaredAllergens":  [
+                              "celery",
+                              "dairy"
+                          ],
+    "dietTags":  [
+
+                 ],
+    "fridgeDays":  3,
+    "reheat":  true,
+    "source":  "MVP-0 draft",
+    "license":  "original",
+    "reviewedBy":  "Mikheil",
+    "reviewedAt":  "2026-11-22"
 }

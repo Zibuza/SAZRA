@@ -1,56 +1,111 @@
 {
-  "id": "rec_024",
-  "slug": "matsoni-with-fruit-and-oats",
-  "revision": 1,
-  "status": "DRAFT",
-  "title_ka": "მაწონი ხილით და შვრიით",
-  "title_en": "Matsoni with Fruit and Oats",
-  "cuisine": "georgian",
-  "dishType": "breakfast",
-  "mealSlots": ["breakfast"],
-  "baseServings": 4,
-  "activeMin": 10,
-  "totalMin": 15,
-  "equipment": { "required": [] },
-  "ingredients": [
-    {"ingredientId": "ing_014", "qty": 500, "unit": "ml", "state": "chilled", "optional": false, "component": "main"},
-    {"ingredientId": "ing_045", "qty": 120, "unit": "g", "state": "rolled", "optional": false, "component": "main"},
-    {"ingredientId": "ing_033", "qty": 200, "unit": "g", "state": "diced", "optional": false, "component": "main"},
-    {"ingredientId": "ing_034", "qty": 200, "unit": "g", "state": "sliced", "optional": false, "component": "main"},
-    {"ingredientId": "ing_072", "qty": 40, "unit": "g", "state": "liquid", "optional": true, "component": "garnish"}
-  ],
-  "steps": [
-    {
-      "n": 1,
-      "text_ka": "შვრია ჩაყარეთ ჯამში; დაასხით მაწონი და ნარევი გააჩერეთ 5 წუთი.",
-      "text_en": "Put oats in a bowl; pour over matsoni and leave to soak for 5 minutes.",
-      "ingredientRefs": ["ing_045", "ing_014"]
-    },
-    {
-      "n": 2,
-      "text_ka": "ვაშლი გახეთ პატარა კუბებად.",
-      "text_en": "Dice the apple into small cubes.",
-      "ingredientRefs": ["ing_033"]
-    },
-    {
-      "n": 3,
-      "text_ka": "ბანანი გახეთ წრეებად.",
-      "text_en": "Slice the banana into rounds.",
-      "ingredientRefs": ["ing_034"]
-    },
-    {
-      "n": 4,
-      "text_ka": "გაანაწილეთ მაწონ-შვრიის ნარევი 4 ჯამზე; ზემოთ დაალაგეთ ხილი და სურვილის შემთხვევაში დაასხით თაფლი.",
-      "text_en": "Divide the matsoni-oat mixture between 4 bowls; top with fruit and drizzle with honey if using.",
-      "ingredientRefs": ["ing_072"]
-    }
-  ],
-  "declaredAllergens": ["dairy", "gluten"],
-  "dietTags": ["vegetarian"],
-  "fridgeDays": 1,
-  "reheat": false,
-  "source": "MVP-0 draft",
-  "license": "original",
-  "reviewedBy": null,
-  "reviewedAt": null
+    "id":  "rec_024",
+    "slug":  "matsoni-with-fruit-and-oats",
+    "revision":  1,
+    "status":  "PUBLISHED",
+    "title_ka":  "მაწონი ხილით და შვრიით",
+    "title_en":  "Matsoni with Fruit and Oats",
+    "cuisine":  "georgian",
+    "dishType":  "breakfast",
+    "mealSlots":  [
+                      "breakfast"
+                  ],
+    "baseServings":  4,
+    "activeMin":  10,
+    "totalMin":  15,
+    "equipment":  {
+                      "required":  [
+
+                                   ]
+                  },
+    "ingredients":  [
+                        {
+                            "ingredientId":  "ing_014",
+                            "qty":  500,
+                            "unit":  "ml",
+                            "state":  "chilled",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_045",
+                            "qty":  120,
+                            "unit":  "g",
+                            "state":  "rolled",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_033",
+                            "qty":  200,
+                            "unit":  "g",
+                            "state":  "diced",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_034",
+                            "qty":  200,
+                            "unit":  "g",
+                            "state":  "sliced",
+                            "optional":  false,
+                            "component":  "main"
+                        },
+                        {
+                            "ingredientId":  "ing_072",
+                            "qty":  40,
+                            "unit":  "g",
+                            "state":  "liquid",
+                            "optional":  true,
+                            "component":  "garnish"
+                        }
+                    ],
+    "steps":  [
+                  {
+                      "n":  1,
+                      "text_ka":  "შვრია ჩაყარეთ ჯამში; დაასხით მაწონი და ნარევი გააჩერეთ 5 წუთი.",
+                      "text_en":  "Put oats in a bowl; pour over matsoni and leave to soak for 5 minutes.",
+                      "ingredientRefs":  [
+                                             "ing_045",
+                                             "ing_014"
+                                         ]
+                  },
+                  {
+                      "n":  2,
+                      "text_ka":  "ვაშლი გახეთ პატარა კუბებად.",
+                      "text_en":  "Dice the apple into small cubes.",
+                      "ingredientRefs":  [
+                                             "ing_033"
+                                         ]
+                  },
+                  {
+                      "n":  3,
+                      "text_ka":  "ბანანი გახეთ წრეებად.",
+                      "text_en":  "Slice the banana into rounds.",
+                      "ingredientRefs":  [
+                                             "ing_034"
+                                         ]
+                  },
+                  {
+                      "n":  4,
+                      "text_ka":  "გაანაწილეთ მაწონ-შვრიის ნარევი 4 ჯამზე; ზემოთ დაალაგეთ ხილი და სურვილის შემთხვევაში დაასხით თაფლი.",
+                      "text_en":  "Divide the matsoni-oat mixture between 4 bowls; top with fruit and drizzle with honey if using.",
+                      "ingredientRefs":  [
+                                             "ing_072"
+                                         ]
+                  }
+              ],
+    "declaredAllergens":  [
+                              "dairy",
+                              "gluten"
+                          ],
+    "dietTags":  [
+                     "vegetarian"
+                 ],
+    "fridgeDays":  1,
+    "reheat":  false,
+    "source":  "MVP-0 draft",
+    "license":  "original",
+    "reviewedBy":  "Mikheil",
+    "reviewedAt":  "2026-11-22"
 }
