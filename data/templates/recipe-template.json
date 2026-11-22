@@ -1,0 +1,104 @@
+{
+  "_comment": "Copy this file to data/recipes/<slug>.json and fill every field. Remove all _comment keys before saving.",
+  "id": "rec_NNN",
+  "_comment_id": "Sequential. Find the highest existing rec_NNN in data/recipes/ and add 1.",
+
+  "slug": "my-dish-name",
+  "_comment_slug": "URL-safe, lowercase, hyphens only. Must match the filename (e.g. my-dish-name.json).",
+
+  "revision": 1,
+  "_comment_revision": "Start at 1. Increment when editing a PUBLISHED recipe.",
+
+  "status": "DRAFT",
+  "_comment_status": "DRAFT or PUBLISHED. Only flip to PUBLISHED after a human review.",
+
+  "title_ka": "კერძის სახელი ქართულად",
+  "title_en": "Dish Name in English",
+
+  "cuisine": "georgian",
+  "_comment_cuisine": "georgian | asian | european | italian | indian | middle_eastern | mexican | international",
+
+  "dishType": "main",
+  "_comment_dishType": "main | soup | salad | starter | breakfast | bread",
+
+  "mealSlots": ["lunch", "dinner"],
+  "_comment_mealSlots": "Array of: breakfast | lunch | dinner. At least one.",
+
+  "baseServings": 4,
+  "_comment_baseServings": "Number of portions the quantities below produce.",
+
+  "activeMin": 20,
+  "_comment_activeMin": "Hands-on cooking time in minutes.",
+
+  "totalMin": 60,
+  "_comment_totalMin": "Total time including waiting (must be >= activeMin).",
+
+  "equipment": {
+    "required": ["stove"]
+  },
+  "_comment_equipment": "required: array of stove | oven",
+
+  "ingredients": [
+    {
+      "ingredientId": "ing_001",
+      "_comment_ingredientId": "Must exist in data/ingredients.csv",
+      "qty": 400,
+      "_comment_qty": "Quantity for baseServings portions (positive number).",
+      "unit": "g",
+      "_comment_unit": "g | kg | ml | L | pcs",
+      "state": "drained",
+      "_comment_state": "Optional preparation note: chopped | minced | drained | cooked | sliced | grated | etc.",
+      "optional": false,
+      "_comment_optional": "false for required; true if the dish works without it.",
+      "component": "main",
+      "_comment_component": "main | sauce | garnish"
+    }
+  ],
+  "_comment_ingredients": "At least one ingredient required.",
+
+  "steps": [
+    {
+      "n": 1,
+      "text_ka": "პირველი ნაბიჯი ქართულად.",
+      "text_en": "First step in English.",
+      "ingredientRefs": ["ing_001"]
+    }
+  ],
+  "_comment_steps": "Required for PUBLISHED. n must be sequential starting at 1. ingredientRefs lists ing_NNN ids used in this step (can be []).",
+
+  "declaredAllergens": [],
+  "_comment_declaredAllergens": "IMPORTANT: must equal the union of all allergens from ingredient catalog. Run npm run validate:data — it will tell you exactly what belongs here.",
+
+  "dietTags": [],
+  "_comment_dietTags": "Zero or more of: vegan | vegetarian | pescatarian",
+
+  "fridgeDays": 3,
+  "_comment_fridgeDays": "How many days leftovers keep in the fridge (0 = eat same day).",
+
+  "reheat": true,
+  "_comment_reheat": "true if leftovers can be reheated.",
+
+  "source": "original",
+  "_comment_source": "Where the recipe comes from: 'original', 'family recipe', a book title, a URL, etc.",
+
+  "license": "original",
+  "_comment_license": "Required for PUBLISHED. 'original' for your own recipes; cite the source for others.",
+
+  "reviewedBy": null,
+  "_comment_reviewedBy": "Required for PUBLISHED. Name of the human reviewer. null for DRAFT.",
+
+  "reviewedAt": null,
+  "_comment_reviewedAt": "Required for PUBLISHED. ISO date YYYY-MM-DD. null for DRAFT.",
+
+  "protein": "legumes",
+  "_comment_protein": "Optional. chicken | beef | pork | fish | legumes | eggs | dairy | none",
+
+  "seasons": ["winter", "autumn"],
+  "_comment_seasons": "Optional. Array of: winter | spring | summer | autumn. Omit if suitable year-round.",
+
+  "portable": false,
+  "_comment_portable": "Optional. true if it travels well in a lunch box.",
+
+  "noCook": false,
+  "_comment_noCook": "Optional. true if assembled without cooking (e.g. a salad). Allowed on non-cooking days."
+}

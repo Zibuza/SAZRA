@@ -1,0 +1,3 @@
+id,ingredient_id,name_en,net_amount,unit,sold_by,sale_increment,allergens,allergen_status
+sku_097,ing_074,Green lentil 500g,500,g,pack,500,,known
+sku_098,ing_074,Green lentil loose,1,g,weight,50,,known
