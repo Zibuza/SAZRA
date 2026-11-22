@@ -15,10 +15,10 @@ interface MealOption {
 }
 
 const MEAL_OPTIONS: MealOption[] = [
-  { id: "breakfast", icon: "sunny-outline",  color: "#D97706", bgColor: "#FEF3C7" },
-  { id: "lunch",     icon: "pizza-outline",  color: "#2563EB", bgColor: "#DBEAFE" },
-  { id: "dinner",    icon: "moon-outline",   color: colors.accent, bgColor: "#D1FAE5" },
-  { id: "snack",     icon: "cafe-outline",   color: "#65A30D", bgColor: "#ECFCCB" },
+  { id: "breakfast", icon: "restaurant-outline", color: "#D97706", bgColor: "#FEF3C7" },
+  { id: "lunch",     icon: "leaf-outline",       color: "#16A34A", bgColor: "#DCFCE7" },
+  { id: "dinner",    icon: "flame-outline",      color: "#EA580C", bgColor: "#FFEDD5" },
+  { id: "snack",     icon: "ice-cream-outline",  color: "#DB2777", bgColor: "#FCE7F3" },
 ];
 
 export default function MealsScreen() {
