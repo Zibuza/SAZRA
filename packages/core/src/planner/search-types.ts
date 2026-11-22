@@ -66,6 +66,14 @@ export interface PlanDay {
   spans: string;
   /** eating day outside the fridge-reach of its cooking day: show an empty/"no meal" state, never silently blank */
   uncovered: boolean;
+  /** one entry per requested meal on an eating day ([] on cook-only days), so an empty slot is never silently blank */
+  slotStatus: SlotStatus[];
+}
+
+/** PLANNED: has a meal. UNCOVERED: empty because the day is out of fridge reach. UNFILLED: empty for another reason. */
+export interface SlotStatus {
+  mealType: MealType;
+  status: "PLANNED" | "UNCOVERED" | "UNFILLED";
 }
 
 export interface PlanSummary {

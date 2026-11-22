@@ -15,6 +15,7 @@ import { generatePlans } from "../../../../packages/core/src/planner/search";
 import type { GeneratePlansResult, UncoveredDay } from "../../../../packages/core/src/planner/search";
 import type { MealType } from "../../../../packages/core/src/planner/slots";
 import { weekdayIndex } from "../../src/features/plan/MealBadge";
+import { nextMondayIso, weekDatesFromIndices, weekdayOf } from "../../../../packages/core/src/planner/week-dates";
 
 type Stage = "filter" | "portions" | "basket" | "prices" | "saved";
 type StageStatus = "pending" | "active" | "done" | "error";
@@ -24,19 +25,16 @@ function tick(): Promise<void> {
   return new Promise((r) => setTimeout(r, 80));
 }
 
-function nextMonday(): Date {
-  const d = new Date();
-  const day = d.getDay();
-  const offset = day === 0 ? 1 : 8 - day;
-  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + offset);
+/** Day-chip indices (0=Mon..6=Sun) to dates of next week; timezone-safe (see core week-dates). */
+function weekDates(eatingDays: number[]): string[] {
+  return weekDatesFromIndices(nextMondayIso(new Date()), eatingDays);
 }
 
-function weekDates(eatingDays: number[]): string[] {
-  const mon = nextMonday();
-  return eatingDays.map((d) => {
-    const dt = new Date(mon.getTime() + d * 86400000);
-    return dt.toISOString().slice(0, 10);
-  }).sort();
+/** Dev-only trace: stored indices -> dates -> weekday names, then the spans the engine built. */
+function traceSchedule(label: string, indices: number[], dates: string[]): void {
+  if (!__DEV__) return;
+  const names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  console.log(`[schedule] ${label} indices=${JSON.stringify(indices)} ->`, dates.map((d) => `${d} ${names[weekdayOf(d)]}`).join(", "));
 }
 
 const DIET_MAP: Record<string, Diet> = {
@@ -111,6 +109,9 @@ export default function GenerateScreen() {
       setStage("portions", "active");
       await tick();
       const dates = weekDates(request.eatingDays);
+      const cookingDates = request.cookingDays.length > 0 ? weekDates(request.cookingDays) : undefined;
+      traceSchedule("eating", request.eatingDays, dates);
+      traceSchedule("cooking", request.cookingDays, cookingDates ?? []);
       const contingency = Math.round(request.budgetTetri * request.contingencyPercent / 100);
       const genResult = generatePlans({
         dates, mealTypes: request.mealTypes as MealType[],
@@ -120,7 +121,7 @@ export default function GenerateScreen() {
         branchId: request.branchId, now: new Date(),
         budgetTetri: request.budgetTetri, contingencyTetri: contingency,
         // no cooking days picked = cook on every eating day
-        cookingDates: request.cookingDays.length > 0 ? weekDates(request.cookingDays) : undefined,
+        cookingDates,
         leftovers: request.leftovers,
         // the time limit is per cooking day (S6.6), not a per-recipe filter
         maxCookMinutesPerDay: request.maxCookingMinutes ?? undefined,
@@ -131,6 +132,10 @@ export default function GenerateScreen() {
         return;
       }
       setStage("portions", "done");
+      if (__DEV__) {
+        for (const sp of genResult.plans[0]!.spans) console.log(`[schedule] span cook=${sp.cookDate} feeds=${sp.dates.join(",")}`);
+        console.log("[schedule] uncovered", genResult.uncoveredDays.map((u) => `${u.date} gap=${u.gap}`).join(", ") || "none");
+      }
 
       // Some eating days fall outside fridge reach of the cooking days: warn before showing a partial plan.
       if (genResult.uncoveredDays.length > 0 && !acknowledged.current) {
@@ -181,7 +186,7 @@ export default function GenerateScreen() {
         return {
           id: `rev_${now}_${i}`, createdAt, request,
           profile: p.profile, cookSlots: slots, meals,
-          days: p.days.map((d) => ({ ...d })), summary: { ...p.summary },
+          days: p.days.map((d) => ({ ...d, slotStatus: d.slotStatus.map((x) => ({ ...x })) })), summary: { ...p.summary },
           uncoveredDays: genResult.uncoveredDays.map((u) => ({ ...u })),
           basket: JSON.parse(JSON.stringify(p.basket)),
           budget: JSON.parse(JSON.stringify(p.budget)),

@@ -10,7 +10,7 @@ import type { GeneratePlansRequest, GeneratePlansResult, PlanOption, WeightProfi
 export type {
   WeightProfile, SearchConfig, PlanOption, PlannedMeal, UnfilledSlot, UnfilledReason,
   GeneratePlansRequest, GeneratePlansResult, FailureReason,
-  MealSlotType, PlanCookSlot, CookingSpan, PlanDay, PlanSummary, PlanNote, UncoveredDay,
+  MealSlotType, PlanCookSlot, CookingSpan, PlanDay, PlanSummary, PlanNote, UncoveredDay, SlotStatus,
 } from "./search-types";
 
 const PROFILE_ORDER: WeightProfile[] = ["LOWEST_CHECKOUT_COST", "LOWEST_COOKING_EFFORT", "MORE_VARIETY"];

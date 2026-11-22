@@ -1,7 +1,7 @@
 import type { SearchContext } from "./search-beam";
 import { QUICK_BREAKFAST_MIN } from "./search-beam";
 import type { BeamState, MealNode } from "./search-state";
-import type { PlanCookSlot, PlanDay, PlannedMeal, PlanSummary } from "./search-types";
+import type { PlanCookSlot, PlanDay, PlannedMeal, PlanSummary, SlotStatus } from "./search-types";
 import { MEAL_ORDER } from "./search-types";
 
 export interface PlanShape {
@@ -47,14 +47,21 @@ export function shapePlan(ctx: SearchContext, state: BeamState, nodes: MealNode[
   const minutes = new Map<string, number>();
   for (const cs of cookSlots) minutes.set(cs.date, (minutes.get(cs.date) ?? 0) + cs.recipe.activeMin);
   const dates = [...new Set([...ctx.slots.map((s) => s.date), ...ctx.layout.cooking])].sort();
+  const filled = new Set(meals.map((m) => `${m.date}|${m.mealType}`));
   const days: PlanDay[] = dates.map((date) => {
     const span = spanByCook.get(date);
+    const uncovered = uncoveredDates.has(date);
+    const slotStatus: SlotStatus[] = ctx.slots.filter((s) => s.date === date).map((s) => ({
+      mealType: s.mealType,
+      status: filled.has(`${date}|${s.mealType}`) ? "PLANNED" : uncovered ? "UNCOVERED" : "UNFILLED",
+    }));
     return {
       date,
       isCookingDay: span !== undefined,
       estimatedCookingMinutes: minutes.get(date) ?? 0,
       spans: span ? span.dates.join(",") : "",
-      uncovered: uncoveredDates.has(date),
+      uncovered,
+      slotStatus,
     };
   });
 

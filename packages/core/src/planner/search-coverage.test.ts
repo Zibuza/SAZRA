@@ -113,6 +113,48 @@ describe("search: uncovered eating days", () => {
     expect(wedDay.uncovered).toBe(false); // covered from Tuesday's batch
   });
 
+  // S6.9b T3: dishes keep 3 days, so Sat (4 days after Tue) and Sun (5) are both out of reach
+  it("cook Tue, eat Wed+Sat+Sun, fridgeDays 3: both Saturday AND Sunday are uncovered", () => {
+    const res = generatePlans(buildRequest({
+      dates: [WED, SAT, SUN], cookingDates: [TUE],
+      recipes: [makeRecipe({ fridgeDays: 3 }), makeBreakfast()],
+    }));
+    expect(res.uncoveredDays.map((u) => u.date)).toEqual([SAT, SUN]);
+    // a 4-day dish reaches Saturday, so only Sunday stays uncovered
+    const longer = generatePlans(buildRequest({
+      dates: [WED, SAT, SUN], cookingDates: [TUE],
+      recipes: [makeRecipe({ fridgeDays: 4 }), makeBreakfast()],
+    }));
+    expect(longer.uncoveredDays.map((u) => u.date)).toEqual([SUN]);
+  });
+
+  // S6.9b T4: per-slot status, so a day with only a quick breakfast still shows lunch/dinner as empty
+  it("uncovered days mark lunch and dinner slots UNCOVERED; filled slots are PLANNED", () => {
+    const res = generatePlans(buildRequest({
+      dates: [WED, SAT, SUN], cookingDates: [TUE],
+      recipes: [makeRecipe({ fridgeDays: 3 }), makeBreakfast()],
+    }));
+    const plan = res.plans[0]!;
+    for (const date of [SAT, SUN]) {
+      const slots = plan.days.find((d) => d.date === date)!.slotStatus;
+      expect(slots.map((s) => s.mealType)).toEqual(["breakfast", "lunch", "dinner"]);
+      const status = Object.fromEntries(slots.map((s) => [s.mealType, s.status]));
+      expect(status.lunch).toBe("UNCOVERED");
+      expect(status.dinner).toBe("UNCOVERED");
+      // PLANNED exactly when the plan has a meal there (a quick breakfast may or may not be placed)
+      for (const s of slots) {
+        const has = plan.meals.some((m) => m.date === date && m.mealType === s.mealType);
+        expect(s.status).toBe(has ? "PLANNED" : "UNCOVERED");
+      }
+    }
+    // Wed is covered: an empty slot there (one-recipe fixture) is UNFILLED, never UNCOVERED
+    const wed = plan.days.find((d) => d.date === WED)!;
+    expect(wed.slotStatus.some((s) => s.status === "UNCOVERED")).toBe(false);
+    expect(wed.slotStatus.find((s) => s.mealType === "lunch")!.status).toBe("PLANNED");
+    // the cooking day itself is not an eating day: no slots to report
+    expect(plan.days.find((d) => d.date === TUE)!.slotStatus).toEqual([]);
+  });
+
   // T4
   it("fully covered plan has an empty uncoveredDays array", () => {
     const res = generatePlans(buildRequest()); // cookingDates default to every eating day

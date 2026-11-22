@@ -85,3 +85,8 @@ S6.9-ui | files: apps/mobile/app/(onboarding)/{generate,schedule}.tsx; src/featu
 Generate screen now pauses before the plan when uncoveredDays>0: amber warning listing the day names + "განრიგის შეცვლა" (→ schedule) / "მაინც გაგრძელება" (→ partial plan). Revisions persist uncoveredDays.
 Week view: uncovered days render an amber section; days with no meal show the "ამ დღეს საჭმელი არ არის დაგეგმილი" empty state; summary adds "{covered}/{total} დღე დაფარულია" when any day is uncovered. Schedule screen shows a long-gap hint when a cooking-day gap is 4+ days.
 Typecheck clean (core + mobile); not run on device.
+
+S6.9b | files: core planner/{week-dates,search-output,search-types,search}.ts; mobile (onboarding)/generate.tsx, features/plan/DaySection.tsx
+Root cause of day shift + missing Sunday: generate.tsx built local-midnight Dates and called toISOString(), so in UTC+4 every chip index landed one day early (Tue→Mon, Sun→Sat). Replaced with core weekDatesFromIndices/nextMondayIso (string date math, TZ-safe); dev-only console traces of indices→dates→spans→uncovered.
+PlanDay.slotStatus[] (PLANNED/UNCOVERED/UNFILLED per requested meal); DaySection shows the "no meal planned" box per empty slot, whole-day box only when all slots are empty.
+Tests: slots-week T1/T2 + coverage T3/T4; 61 search/slots tests pass, typecheck clean. Not run on device. Note: Saturday is only uncovered if no eligible dish keeps 4+ days (catalog has 4 such recipes).

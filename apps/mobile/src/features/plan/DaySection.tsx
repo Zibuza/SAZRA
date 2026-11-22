@@ -18,13 +18,17 @@ interface DaySectionProps {
 }
 
 /** One day of the week view. Cooking days get a tinted background, an accent border and a cooking badge.
- *  Uncovered days (outside fridge reach of their cooking day) show an explicit empty state, never silently blank. */
+ *  Empty meal slots (uncovered days, or no recipe fit) show an explicit empty state per slot, never silently blank. */
 export function DaySection({ date, day, children }: DaySectionProps) {
   const { t } = useTranslation();
   const dayNames = t("week.day_names", { returnObjects: true }) as string[];
   const cooking = day?.isCookingDay === true;
   const uncovered = day?.uncovered === true;
   const hasMeals = React.Children.count(children) > 0;
+  // per-slot status (S6.9b); revisions saved earlier have none and fall back to the whole-day empty state
+  const slotStatus = day?.slotStatus ?? null;
+  const emptySlots = (slotStatus ?? []).filter((s) => s.status !== "PLANNED");
+  const allEmpty = slotStatus ? slotStatus.length > 0 && emptySlots.length === slotStatus.length && !hasMeals : uncovered && !hasMeals;
   const feeds = cooking && day!.spans ? day!.spans.split(",").length : 0;
 
   return (
@@ -42,12 +46,19 @@ export function DaySection({ date, day, children }: DaySectionProps) {
           {feeds > 1 && <Text style={styles.cookMeta}>{t("week.feeds_days", { count: feeds })}</Text>}
         </View>
       )}
-      {uncovered && !hasMeals ? (
+      {allEmpty ? (
         <View style={styles.emptyBox}>
           <Text style={styles.emptyText}>{`⚠️ ${t("week.no_meal_planned")}`}</Text>
         </View>
       ) : (
-        children
+        <>
+          {children}
+          {emptySlots.map((s) => (
+            <View key={s.mealType} style={styles.emptyBox}>
+              <Text style={styles.emptyText}>{`⚠️ ${t(`week.meal_${s.mealType}`)}: ${t("week.no_meal_planned")}`}</Text>
+            </View>
+          ))}
+        </>
       )}
     </View>
   );
@@ -89,6 +100,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.sm,
     alignItems: "center",
+    marginBottom: spacing.sm,
   },
   emptyText: { fontSize: typography.sizes.sm, color: "#92400E", textAlign: "center" },
 });
