@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import { useTranslation } from "react-i18next";
 import type { SerializedCookSlot } from "../../store";
-import { usePlanStore } from "../../store";
+import { usePlanStore, cookSlotKey } from "../../store";
 import { useOnboardingStore } from "../../store";
 import { MoneyText } from "../../ui";
 import { colors, spacing, typography, radius, shadow } from "../../ui/theme";
@@ -18,7 +18,7 @@ import { loadLocalCatalog } from "../../data/catalog";
 import { localRecipes } from "../../data/localRecipes";
 import { findSwapCandidates } from "../../../../../packages/core/src/planner/swap";
 import type { SwapCandidate, SwapRequest } from "../../../../../packages/core/src/planner/swap";
-import type { CookSlot } from "../../../../../packages/core/src/planner/slots";
+import type { SwapCookSlot } from "../../../../../packages/core/src/planner/swap";
 import type { Household, Diet } from "../../../../../packages/core/src/suitability/evaluate";
 import type { MealType } from "../../../../../packages/core/src/planner/slots";
 import type { Recipe } from "../../../../../packages/core/src/recipes/schema";
@@ -84,16 +84,20 @@ export function SwapSheet({ slot, visible, onClose }: SwapSheetProps) {
     setLoading(true);
     setCandidates([]);
 
-    // Build full CookSlot[] from serialized slots + recipe lookup
-    const cookSlots: CookSlot[] = [];
+    // Build full cook slots (batches) from serialized slots + recipe lookup
+    const cookSlots: SwapCookSlot[] = [];
     for (const s of revision.cookSlots) {
       const recipe = localRecipes.find((r: Recipe) => r.id === s.recipeId);
       if (recipe) {
         cookSlots.push({
+          id: s.id,
           date: s.date,
           mealType: s.mealType as MealType,
           recipe,
           servings: s.servings,
+          feeds: s.feeds,
+          eatenAs: s.eatenAs as MealType[] | undefined,
+          type: s.type,
         });
       }
     }
@@ -105,7 +109,7 @@ export function SwapSheet({ slot, visible, onClose }: SwapSheetProps) {
     const mealTypes = [...new Set(revision.cookSlots.map((s) => s.mealType))] as MealType[];
 
     const req: SwapRequest = {
-      slotKey: `${slot.date}|${slot.mealType}`,
+      slotKey: cookSlotKey(slot),
       cookSlots,
       dates,
       mealTypes,
@@ -131,7 +135,7 @@ export function SwapSheet({ slot, visible, onClose }: SwapSheetProps) {
 
   const handleApply = (candidate: SwapCandidate) => {
     if (!slot) return;
-    applySwap(`${slot.date}|${slot.mealType}`, candidate, candidate.recipe);
+    applySwap(cookSlotKey(slot), candidate, candidate.recipe);
     onClose();
   };
 

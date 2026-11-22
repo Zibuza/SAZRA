@@ -150,6 +150,8 @@ export default function GenerateScreen() {
         const slots: SerializedCookSlot[] = p.cookSlots.map((cs) => ({
           id: cs.id, date: cs.date, mealType: cs.mealType, recipeId: cs.recipe.id,
           recipeTitle_ka: cs.recipe.title_ka, recipeTitle_en: cs.recipe.title_en, servings: cs.servings,
+          feeds: cs.feeds, type: cs.type,
+          eatenAs: [...new Set(p.meals.filter((m) => m.cookSlotId === cs.id).map((m) => m.mealType))],
         }));
         const titles = new Map(p.cookSlots.map((cs) => [cs.recipe.id, cs.recipe]));
         const meals: SerializedMeal[] = p.meals.map((m) => ({

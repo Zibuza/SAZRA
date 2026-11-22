@@ -71,3 +71,7 @@ Week view renders eaten meals (not cook slots): badges 🔥 მომზად�
 Revision now stores meals/days/summary (optional; old saved plans fall back to cook slots). generate passes cookingDates, leftovers, maxCookMinutesPerDay; maxCookingMinutes is no longer a per-recipe filter. Swap updates the batch's leftovers too.
 Typecheck clean; not run on device. Web preview crashes in SSR (AsyncStorage needs window) — pre-existing.
 Open: swap key date|mealType is ambiguous when one cooking day has two batches of the same meal type (stew + Monday dish); swap candidates ignore spans/fridgeDays.
+S6.8 | files: packages/core/src/planner/swap.ts, swap-batches.test.ts (new); apps/mobile/src/store/{plan,index}.ts, src/features/plan/SwapSheet.tsx, app/(onboarding)/generate.tsx
+Swap targets a batch by cook slot id (legacy "date|mealType" still works), so Sat stew and the Sat-cooked Monday dish are swapped separately. Pricing now uses batch servings directly (was: re-expanded eat slots, which under-priced batches feeding 2+ days and dropped one of two batches sharing a key).
+Replacement must fit every meal type the batch is eaten as, keep fridgeDays until its last fed day, and stay quick for quick slots. Saved cook slots carry feeds/eatenAs/type.
+Tests: 16 swap tests passing (9 existing + 7 new). Typecheck clean. Not run on device.

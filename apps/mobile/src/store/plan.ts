@@ -18,6 +18,16 @@ export interface SerializedCookSlot {
   recipeTitle_ka: string;
   recipeTitle_en: string;
   servings: number;
+  /** eating dates the batch feeds (S6.6+) */
+  feeds?: string[];
+  /** meal types the batch is eaten as (S6.6+) */
+  eatenAs?: string[];
+  type?: "fresh" | "quick";
+}
+
+/** Swap key of a cook slot: its id, or "date|mealType" for slots saved before ids existed */
+export function cookSlotKey(s: SerializedCookSlot): string {
+  return s.id ?? `${s.date}|${s.mealType}`;
 }
 
 /** One eaten meal: fresh = cooked that day, leftover = cooked on cookDate, quick = no-cook or quick breakfast */
@@ -91,7 +101,7 @@ export const usePlanStore = create<PlanState>()(
         const swapped = { recipeId: fullRecipe.id, recipeTitle_ka: fullRecipe.title_ka, recipeTitle_en: fullRecipe.title_en };
         const swappedIds = new Set<string>();
         const newCookSlots: SerializedCookSlot[] = current.cookSlots.map((s) => {
-          if (`${s.date}|${s.mealType}` !== slotKey) return s;
+          if (cookSlotKey(s) !== slotKey) return s;
           if (s.id) swappedIds.add(s.id);
           return { ...s, ...swapped };
         });
