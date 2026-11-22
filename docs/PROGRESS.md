@@ -47,3 +47,5 @@ routing-fix | files: src/store/plan.ts (+_hasHydrated via onRehydrateStorage), a
 Root cause: router.replace in root layout useEffect fires before navigation is ready; onFinishHydration race condition. Fix: Redirect from mounted child screen, hydration tracked via persist.onRehydrateStorage. Typecheck clean.
 onboarding-fixes | files: app/(onboarding)/{meals,kitchen,diet,dislikes}.tsx, src/store/onboarding.ts, src/i18n/{ka,en}.json
 Ionicons replace emojis in meals+kitchen; air fryer added (airFryer key in kitchen type); freezer label fixed (საყინულე); diet time-chips switched to flexWrap View (cut-off fix); dislikes TextInput autoCorrect=false+autoCapitalize=none for Georgian input. Typecheck clean.
+S6.1 | files: packages/core/src/pricing/importRules.ts, importRules.test.ts, scripts/import-catalog.ts, scripts/import-prices.ts
+Tests: 12 passing (AT-27, AT-28, AT-29, AT-30, unknown sku). Dry run: catalog 73 ing/96 skus/225 aliases/0 published recipes; prices 96 quarantined (template has no prices yet). Open: recipes all DRAFT — none import until published.
