@@ -77,7 +77,19 @@ export function spanNotes(layout: SpanLayout, index: RecipeIndex, storage: boole
       dates: multiDay.flatMap((s) => s.dates.slice(1)),
     });
   }
+  const maxKeep = cooked.length > 0 ? cooked.reduce((m, r) => Math.max(m, r.recipe.fridgeDays), 0) : 0;
   for (const span of layout.spans) {
+    const unreachable = span.dates.filter((d) => d !== span.cookDate && daysBetween(span.cookDate, d) > maxKeep);
+    if (unreachable.length > 0) {
+      const gap = daysBetween(span.cookDate, unreachable[0]!);
+      notes.push({
+        code: "EATING_DAYS_UNCOVERED",
+        message: `${unreachable.length} eating day(s) are ${gap}+ days after cooking day ${span.cookDate}; no eligible recipe keeps more than ${maxKeep} day(s). Add a cooking day closer to those dates.`,
+        cookDate: span.cookDate,
+        dates: unreachable,
+      });
+    }
+
     if (span.days < LONG_SPAN_DAYS) continue;
     const need = spanCalendarDays(span) - 1;
     const keeping = cooked.filter((r) => r.recipe.fridgeDays >= need).length;

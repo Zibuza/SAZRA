@@ -86,8 +86,6 @@ function expand(ctx: SearchContext, w: Weights, s: BeamState, parent: number, sl
     else if (ctx.storage && sd >= 0 && day - sd <= r.recipe.fridgeDays) cookDay = sd;
     if (cookDay < 0) continue;
     if (cookDay === sd && cookedOnSpanDay.has(r.idx)) continue; // eat that batch again instead
-    // a dish cooked on a cooking day must keep for the whole span it feeds
-    if (ctx.storage && !quick && ctx.isCookDay[cookDay] && r.recipe.fridgeDays < ctx.spanLen[cookDay]! - 1) continue;
     push(r, -1, cookDay);
   }
   // eat a batch cooked on this span's cooking day again (next day or later, within fridgeDays)
