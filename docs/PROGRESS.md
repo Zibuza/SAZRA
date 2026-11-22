@@ -31,3 +31,5 @@ S4.1 | files: packages/core/src/planner/slots.ts, planner/demand.ts, planner/slo
 Tests: 6 passing (AT-06, AT-07, AT-08, AT-17, AT-57, AT-58). Typecheck clean. Leftover model: cook slots only produce demand; reheated slots add none. No open issues.
 S4.2 | files: packages/core/src/planner/pantry.ts, planner/pantry.test.ts
 Tests: 5 passing (AT-15, AT-16, AT-56, eggs 6-pantry-net-2, revision-no-double-reserve). Reservations keyed by revisionId; expired and unconfirmed batches skipped. No open issues.
+S4.3 | files: packages/core/src/planner/search.ts, planner/budget.ts, test/search.test.ts, test/budget.test.ts
+Tests: 10 passing (AT-50, AT-51, determinism, cost-ordering, unpriced-AFFORDABILITY_UNDETERMINED, 3-options, 4 budget). Beam search with 3 weight profiles; budget evaluator returns ESTIMATED_UNDER/OVER_BUDGET or AFFORDABILITY_UNDETERMINED. No open issues.
