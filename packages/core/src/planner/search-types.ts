@@ -64,6 +64,8 @@ export interface PlanDay {
   estimatedCookingMinutes: number;
   /** comma-joined eating dates this cooking day feeds; "" on other days */
   spans: string;
+  /** eating day outside the fridge-reach of its cooking day: show an empty/"no meal" state, never silently blank */
+  uncovered: boolean;
 }
 
 export interface PlanSummary {
@@ -139,6 +141,17 @@ export interface FailureReason {
   count: number;
 }
 
+/** An eating day the selected cooking days cannot feed: no recipe keeps long enough to bridge the gap. */
+export interface UncoveredDay {
+  date: string;
+  /** the cooking day that would feed this date */
+  cookDate: string;
+  /** calendar days between cookDate and date */
+  gap: number;
+  /** plain explanation of why the day cannot be covered */
+  reason: string;
+}
+
 export interface GeneratePlansResult {
   plans: PlanOption[];
   warnings: string[];
@@ -148,6 +161,8 @@ export interface GeneratePlansResult {
   cheapestTotalTetri: number | null;
   /** explanations for cooking-rhythm warnings */
   notes: PlanNote[];
+  /** eating days the chosen cooking days cannot feed; empty when every day is covered */
+  uncoveredDays: UncoveredDay[];
 }
 
 export const MEAL_ORDER: MealType[] = ["breakfast", "lunch", "dinner", "snack"];

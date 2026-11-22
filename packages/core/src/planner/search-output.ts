@@ -12,7 +12,7 @@ export interface PlanShape {
 }
 
 /** Cook slots, typed meals, per-day cooking load and the weekly summary for the winning state. */
-export function shapePlan(ctx: SearchContext, state: BeamState, nodes: MealNode[]): PlanShape {
+export function shapePlan(ctx: SearchContext, state: BeamState, nodes: MealNode[], uncoveredDates: Set<string>): PlanShape {
   const feeds = state.batches.map(() => new Set<string>());
   for (const n of nodes) feeds[n.batch]!.add(ctx.slots[n.slot]!.date);
 
@@ -54,6 +54,7 @@ export function shapePlan(ctx: SearchContext, state: BeamState, nodes: MealNode[
       isCookingDay: span !== undefined,
       estimatedCookingMinutes: minutes.get(date) ?? 0,
       spans: span ? span.dates.join(",") : "",
+      uncovered: uncoveredDates.has(date),
     };
   });
 

@@ -36,9 +36,10 @@ export function finalizePlan(
   state: BeamState,
   profile: WeightProfile,
   timedOut: boolean,
+  uncoveredDates: Set<string>,
 ): PlanOption {
   const nodes: MealNode[] = listOf(state.meals);
-  const { cookSlots, meals, days, summary } = shapePlan(ctx, state, nodes);
+  const { cookSlots, meals, days, summary } = shapePlan(ctx, state, nodes, uncoveredDates);
   const unfilledSlots: UnfilledSlot[] = listOf<UnfilledNode>(state.unfilled).map((u) => ({
     date: ctx.slots[u.slot]!.date, mealType: ctx.slots[u.slot]!.mealType, reason: u.reason,
   }));

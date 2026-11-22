@@ -75,3 +75,8 @@ S6.8 | files: packages/core/src/planner/swap.ts, swap-batches.test.ts (new); app
 Swap targets a batch by cook slot id (legacy "date|mealType" still works), so Sat stew and the Sat-cooked Monday dish are swapped separately. Pricing now uses batch servings directly (was: re-expanded eat slots, which under-priced batches feeding 2+ days and dropped one of two batches sharing a key).
 Replacement must fit every meal type the batch is eaten as, keep fridgeDays until its last fed day, and stay quick for quick slots. Saved cook slots carry feeds/eatenAs/type.
 Tests: 16 swap tests passing (9 existing + 7 new). Typecheck clean. Not run on device.
+
+S6.9 | files: packages/core/src/planner/{search-types,search-spans,search,search-finalize,search-output}.ts; search-coverage.test.ts (new)
+Engine no longer auto-adds cooking days for unreachable eating days. generatePlans now returns uncoveredDays[] ({date, cookDate, gap, reason}) — eating days past max fridgeDays reach of their cooking day — and each PlanDay carries uncovered: boolean so uncovered days show an empty/"no meal" state, never silently blank.
+Tests: 50 search tests passing (T1–T4 added: Wed/Sat/Sun cook Tue → Sat+Sun uncovered; all-7 cook Mon+Thu covered; partial plan flags UNCOVERED days; fully covered → []). Typecheck clean.
+Open: mobile UI not wired — generation-screen warning + "continue anyway"/"change schedule", uncovered-day empty state, "5/7 covered" summary, schedule-screen long-gap hint. Core API ready for all four.
