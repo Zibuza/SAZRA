@@ -285,6 +285,28 @@
     "cat_beverage": "სასმელები",
     "cat_other": "სხვა"
   },
+  "profile": {
+    "title": "პარამეტრები",
+    "language_section": "ენა",
+    "store_section": "მაღაზია",
+    "change_store": "შეცვლა",
+    "change_store_title": "მაღაზიის შეცვლა",
+    "no_branch": "მაღაზია არ არის არჩეული",
+    "strict_allergy_section": "ალერგიის მკაცრი რეჟიმი",
+    "strict_allergy_note": "უცნობი ალერგენი ჩაითვლება სახიფათოდ",
+    "about_section": "აპლიკაციის შესახებ",
+    "disclaimer_independent": "დამოუკიდებელი აპლიკაცია, არ არის დაკავშირებული საცალო ქსელებთან",
+    "disclaimer_prices": "ფასები ხელით დაკვირვებულია და შეიძლება განსხვავდებოდეს",
+    "disclaimer_allergy": "შეამოწმეთ შეფუთვის ეტიკეტი — ფილტრები ამცირებს რისკს, მაგრამ უსაფრთხოებას ვერ გარანტირებს",
+    "delete_all_data": "ყველა მონაცემის წაშლა",
+    "delete_confirm_title": "ყველა მონაცემი წაიშლება",
+    "delete_confirm_msg": "ეს ქმედება შეუქცევადია.",
+    "delete_confirm_btn": "წაშლა",
+    "reprice_after_change_title": "ფასების განახლება",
+    "reprice_after_change_msg": "მაღაზია შეიცვალა. გსურთ ფასების განახლება?",
+    "reprice_now": "ახლა",
+    "reprice_later": "მოგვიანებით"
+  },
   "pantry": {
     "add": "დამატება",
     "edit": "რედაქტირება",

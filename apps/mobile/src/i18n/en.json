@@ -285,6 +285,28 @@
     "cat_beverage": "Beverages",
     "cat_other": "Other"
   },
+  "profile": {
+    "title": "Settings",
+    "language_section": "Language",
+    "store_section": "Store",
+    "change_store": "Change",
+    "change_store_title": "Change store",
+    "no_branch": "No store selected",
+    "strict_allergy_section": "Strict allergy mode",
+    "strict_allergy_note": "Unknown allergen status is treated as unsafe",
+    "about_section": "About",
+    "disclaimer_independent": "Independent app, not affiliated with retailers",
+    "disclaimer_prices": "Prices observed manually, may differ at checkout",
+    "disclaimer_allergy": "Check the package label — filters reduce risk but do not guarantee safety",
+    "delete_all_data": "Delete all data",
+    "delete_confirm_title": "Delete all data?",
+    "delete_confirm_msg": "This cannot be undone.",
+    "delete_confirm_btn": "Delete",
+    "reprice_after_change_title": "Update prices",
+    "reprice_after_change_msg": "Store changed. Update prices for this branch?",
+    "reprice_now": "Now",
+    "reprice_later": "Later"
+  },
   "pantry": {
     "add": "Add",
     "edit": "Edit",
