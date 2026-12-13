@@ -32,3 +32,5 @@ Thumbs.db
 
 # AI batch runs
 data/ai-runs/
+
+data/usda/
