@@ -133,3 +133,8 @@ Open: review ing_051 (cumin titled კამა = dill); no almond/pistachio/cas
 Files: scripts/ai/match-nutrition.ts, scripts/ai/lib/{usda,match}.ts (+usda.test.ts), data/nutrition.csv (12 rows), data/review/nutrition-review.csv.
 Run --limit 20: 10 accepted, 10 review; tomato accepted on re-run, rice (0.7) added by hand. Cost $0.0038 all attempts. Tests: vitest scripts/ai 13/13.
 Open: data/usda/foundation lacks food.csv + food_nutrient.csv, so SR Legacy only; re-download before the full run (matched rows are skipped on later runs).
+
+## S10.3 Nutrition in core + first audit: done
+Files: core/src/nutrition/{compute,bands}.ts, recipes/validate.ts (PUBLISHED gate, warnings), scripts/{audit-nutrition,validate-data}.ts, scripts/lib/nutrition-data.ts. Tests: nutrition + recipes 25/25; typecheck and validate:data not run.
+Audit: 3 publishable, 3 out of band (chikhirtma, lentil-soup, matsoni-with-fruit-and-oats), 24 no data (19 ingredients lack rows; canned tomato 7, bell pepper 6).
+Open: validate:data should now fail for those 27; fill the rows, fix portions. 5 g spice limit is applied to all negligible lines combined. Audit used uncommitted data/nutrition.csv.

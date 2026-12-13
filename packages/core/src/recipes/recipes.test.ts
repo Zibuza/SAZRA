@@ -8,7 +8,17 @@ const ingredientAllergens = new Map<string, string[]>([
   ["ing_063", ["walnut"]], // walnut
   ["ing_064", []],       // salt — no allergens
 ]);
-const opts = { ingredientIds, ingredientAllergens };
+// Weights and values that put the four-serving pkhali fixture inside the lunch band.
+const ingredients = new Map(
+  [...ingredientIds].map((id) => [id, { group: "vegetable", gPerPiece: null, gPerMl: null, edibleYield: 1 }])
+);
+const row = { proteinG: 0, fatG: 0, carbsG: 0, fiberG: 0, sodiumMg: 0, source: "usda" as const };
+const nutrition = new Map([
+  ["ing_017", { ...row, kcal: 500 }],
+  ["ing_063", { ...row, kcal: 650 }],
+  ["ing_064", { ...row, kcal: 0 }],
+]);
+const opts = { ingredientIds, ingredientAllergens, ingredients, nutrition };
 
 // Minimal valid DRAFT recipe (pkhali-like, walnut in sauce component)
 const PKHALI_DRAFT = {

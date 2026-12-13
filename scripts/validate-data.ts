@@ -2,6 +2,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateRecipe } from '../packages/core/src/recipes/validate.js';
+import { loadNutritionData } from './lib/nutrition-data';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -93,6 +94,7 @@ for (const row of ingredients) {
 }
 
 // Validate data/recipes/*.json
+const nutritionData = loadNutritionData(ROOT);
 const recipesDir = resolve(ROOT, 'data/recipes');
 let recipeCount = 0;
 if (existsSync(recipesDir)) {
@@ -109,11 +111,15 @@ if (existsSync(recipesDir)) {
     const result = validateRecipe(raw, {
       ingredientIds,
       ingredientAllergens: ingredientAllergenMap,
+      ingredients: nutritionData.ingredients,
+      nutrition: nutritionData.nutrition,
     });
     if (!result.valid) {
       for (const e of result.errors) {
         err(`recipes/${file}: ${e}`);
       }
+    } else {
+      for (const w of result.warnings) console.warn('WARNING:', `recipes/${file}: ${w}`);
     }
     // Nutrition needs a weight for every counted or poured line.
     const lines = (raw as { ingredients?: { ingredientId: string; unit: string }[] }).ingredients ?? [];

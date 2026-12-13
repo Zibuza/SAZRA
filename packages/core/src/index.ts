@@ -14,3 +14,5 @@ export type {
   ScheduleError,
   ScheduleWarning,
 } from "./planner/schedule-validation";
+export * from "./nutrition/compute";
+export * from "./nutrition/bands";
