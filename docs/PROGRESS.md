@@ -123,3 +123,8 @@ S9.3 | files: scripts/ai/{smoke.ts, lib/{client,request,store}.ts, lib/client.te
 Tests: 4 passing (npx vitest run scripts/ai). ai:smoke live: 2/2 valid Haiku batch, $0.000070; rows written to ai_call_log.
 Notes: runSync reuses _shared callTool (fetch), batches use the SDK. One retry round as a second batch; resume with `npm run ai:smoke -- <runId>`.
 Open: not covered by `npm test` / `npm run typecheck` (checked by hand). A crash between log insert and results.jsonl write logs that result twice.
+
+## S10.1 Ingredient expansion: done
+Files: data/ingredients.csv (73→219, new columns g_per_piece, g_per_ml, nutrition_group), data/aliases.csv, scripts/validate-data.ts.
+Tests: npm run validate:data OK (219 ingredients, 809 aliases, 30 recipes).
+Open: review ing_051 (cumin titled კამა = dill); no almond/pistachio/cashew (no allergen code); old rows mostly lack lat aliases; adjika tagged walnut+celery to be safe.

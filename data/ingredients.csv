@@ -1,74 +1,220 @@
-id,title_ka,title_en,category,base_unit,form,edible_yield,allergens
-ing_001,წითელი ლობიო,red kidney bean,legume,g,dry,1,
-ing_002,ნუტი,chickpea,legume,g,canned,1,
-ing_003,თეთრი ლობიო,white bean,legume,g,canned,1,
-ing_004,წითელი ოსპი,red lentil,legume,g,dry,1,
-ing_005,ქათმის ბარკალი,chicken thigh,protein_meat,g,raw,0.85,
-ing_006,ქათმის მკერდი,chicken breast,protein_meat,g,raw,0.95,
-ing_007,გატარებული ხორცი,ground beef,protein_meat,g,raw,1,
-ing_008,საქონლის ხორცი,beef stew,protein_meat,g,raw,0.9,
-ing_009,ღორის ხორცი,pork stew,protein_meat,g,raw,0.9,
-ing_010,დაკონსერვებული თინუსი,canned tuna,protein_fish,g,canned,1,fish
-ing_011,კვერცხი,egg,protein_egg,pcs,whole,1,egg
-ing_012,სულგუნი,sulguni,dairy,g,fresh,1,dairy
-ing_013,იმერული ყველი,imeretian cheese,dairy,g,fresh,1,dairy
-ing_014,მაწონი,matsoni,dairy,ml,liquid,1,dairy
-ing_015,რძე,milk,dairy,ml,liquid,1,dairy
-ing_016,კარაქი,butter,dairy,g,solid,1,dairy
-ing_017,ხახვი,onion,vegetable,g,whole,0.9,
-ing_018,ნიორი,garlic,vegetable,g,whole,0.85,
-ing_019,პომიდორი,tomato,vegetable,g,whole,0.95,
-ing_020,დაკონსერვებული პომიდორი,canned tomato,vegetable,g,canned,1,
-ing_021,პომიდვრის პასტა,tomato paste,vegetable,g,paste,1,
-ing_022,ტკბილი წიწაკა,bell pepper,vegetable,g,whole,0.85,
-ing_023,ბადრიჯანი,eggplant,vegetable,g,whole,0.9,
-ing_024,კარტოფილი,potato,vegetable,g,whole,0.85,
-ing_025,სტაფილო,carrot,vegetable,g,whole,0.9,
-ing_026,ნიახური,celery,vegetable,g,whole,0.9,celery
-ing_027,ყაბაყი,zucchini,vegetable,g,whole,0.95,
-ing_028,ისპანახი,spinach,vegetable,g,fresh,0.85,
-ing_029,სოკო,mushroom,vegetable,g,whole,0.9,
-ing_030,კიტრი,cucumber,vegetable,g,whole,0.95,
-ing_031,მწვანე ხახვი,spring onion,vegetable,g,fresh,0.9,
-ing_032,კოჭა,ginger,vegetable,g,whole,0.95,
-ing_033,ვაშლი,apple,fruit,g,whole,0.85,
-ing_034,ბანანი,banana,fruit,g,whole,0.65,
-ing_035,ლიმონი,lemon,fruit,g,whole,0.6,
-ing_036,ბროწეულის მარცვლები,pomegranate seeds,fruit,g,seeds,1,
-ing_037,ხორბლის ფქვილი,wheat flour,grain,g,powder,1,gluten
-ing_038,სიმინდის ფქვილი,cornmeal,grain,g,powder,1,
-ing_039,სპაგეტი,spaghetti,grain,g,dry,1,gluten
-ing_040,პასტა პენე,pasta penne,grain,g,dry,1,gluten
-ing_041,მაკარონი,pasta small,grain,g,dry,1,gluten
-ing_042,ბრინჯი,rice,grain,g,dry,1,
-ing_043,ბრინჯი (მოხარშული),rice cooked,grain,g,cooked,1,
-ing_044,წიწიბურა,buckwheat,grain,g,dry,1,
-ing_045,შვრია,oats,grain,g,rolled,1,gluten
-ing_046,მზესუმზირის ზეთი,sunflower oil,fat,ml,liquid,1,
-ing_047,ქინძი,coriander leaf,herb_spice,g,fresh,0.9,
-ing_048,ქინძის თესლი,coriander seed,herb_spice,g,dry,1,
-ing_049,რეჰანი,basil,herb_spice,g,fresh,0.85,
-ing_050,ხმელი სუნელი,khmeli suneli,herb_spice,g,powder,1,celery
-ing_051,კამა,cumin,herb_spice,g,ground,1,
-ing_052,პაპრიკა,paprika,herb_spice,g,ground,1,
-ing_053,კურკუმა,turmeric,herb_spice,g,ground,1,
-ing_054,კარის ფხვნილი,curry powder,herb_spice,g,powder,1,celery;mustard
-ing_055,ცხარე წიწაკა,chili dried,herb_spice,g,dry,1,
-ing_056,უცხო სუნელი,fenugreek,herb_spice,g,powder,1,
-ing_057,როზმარინი,rosemary,herb_spice,g,dry,1,
-ing_058,ძმარი,vinegar,condiment,ml,liquid,1,
-ing_059,შაქარი,sugar,other,g,granulated,1,
-ing_060,სოდა,baking soda,other,g,powder,1,
-ing_061,ტყემლის სოუსი,tkemali sauce,condiment,ml,sauce,1,
-ing_062,სოიოს სოუსი,soy sauce,condiment,ml,liquid,1,soy;gluten
-ing_063,კაკალი,walnut,nut,g,shelled,1,walnut
-ing_064,მარილი,salt,other,g,powder,1,
-ing_065,წითელი ღვინო,red wine,condiment,ml,liquid,1,
-ing_066,ბროწეული,pomegranate,fruit,g,whole,0.5,
-ing_067,კონს. ლობიო,canned kidney bean,legume,g,canned,1,
-ing_068,შავი პილპილი,black pepper,herb_spice,g,ground,1,
-ing_069,ორეგანო,oregano,herb_spice,g,dry,1,
-ing_070,დაფნის ფოთოლი,bay leaf,herb_spice,pcs,dry,1,
-ing_071,ქოქოსის რძე,coconut milk,other,ml,liquid,1,
-ing_072,თაფლი,honey,other,g,liquid,1,
-ing_073,დარიჩინი,cinnamon,herb_spice,g,ground,1,
+id,title_ka,title_en,category,base_unit,form,edible_yield,allergens,g_per_piece,g_per_ml,nutrition_group
+ing_001,წითელი ლობიო,red kidney bean,legume,g,dry,1,,,,legume
+ing_002,ნუტი,chickpea,legume,g,canned,1,,,,legume
+ing_003,თეთრი ლობიო,white bean,legume,g,canned,1,,,,legume
+ing_004,წითელი ოსპი,red lentil,legume,g,dry,1,,,,legume
+ing_005,ქათმის ბარკალი,chicken thigh,protein_meat,g,raw,0.85,,110,,meat
+ing_006,ქათმის მკერდი,chicken breast,protein_meat,g,raw,0.95,,200,,meat
+ing_007,გატარებული ხორცი,ground beef,protein_meat,g,raw,1,,,,meat
+ing_008,საქონლის ხორცი,beef stew,protein_meat,g,raw,0.9,,,,meat
+ing_009,ღორის ხორცი,pork stew,protein_meat,g,raw,0.9,,,,meat
+ing_010,დაკონსერვებული თინუსი,canned tuna,protein_fish,g,canned,1,fish,,,fish
+ing_011,კვერცხი,egg,protein_egg,pcs,whole,1,egg,50,,egg
+ing_012,სულგუნი,sulguni,dairy,g,fresh,1,dairy,,,dairy
+ing_013,იმერული ყველი,imeretian cheese,dairy,g,fresh,1,dairy,,,dairy
+ing_014,მაწონი,matsoni,dairy,ml,liquid,1,dairy,,1.03,dairy
+ing_015,რძე,milk,dairy,ml,liquid,1,dairy,,1.03,dairy
+ing_016,კარაქი,butter,dairy,g,solid,1,dairy,,,dairy
+ing_017,ხახვი,onion,vegetable,g,whole,0.9,,110,,vegetable
+ing_018,ნიორი,garlic,vegetable,g,whole,0.85,,5,,vegetable
+ing_019,პომიდორი,tomato,vegetable,g,whole,0.95,,120,,vegetable
+ing_020,დაკონსერვებული პომიდორი,canned tomato,vegetable,g,canned,1,,,,vegetable
+ing_021,პომიდვრის პასტა,tomato paste,vegetable,g,paste,1,,,,vegetable
+ing_022,ტკბილი წიწაკა,bell pepper,vegetable,g,whole,0.85,,150,,vegetable
+ing_023,ბადრიჯანი,eggplant,vegetable,g,whole,0.9,,300,,vegetable
+ing_024,კარტოფილი,potato,vegetable,g,whole,0.85,,150,,starchy_root
+ing_025,სტაფილო,carrot,vegetable,g,whole,0.9,,70,,vegetable
+ing_026,ნიახური,celery,vegetable,g,whole,0.9,celery,40,,vegetable
+ing_027,ყაბაყი,zucchini,vegetable,g,whole,0.95,,250,,vegetable
+ing_028,ისპანახი,spinach,vegetable,g,fresh,0.85,,,,vegetable
+ing_029,სოკო,mushroom,vegetable,g,whole,0.9,,18,,vegetable
+ing_030,კიტრი,cucumber,vegetable,g,whole,0.95,,120,,vegetable
+ing_031,მწვანე ხახვი,spring onion,vegetable,g,fresh,0.9,,15,,vegetable
+ing_032,კოჭა,ginger,vegetable,g,whole,0.95,,,,vegetable
+ing_033,ვაშლი,apple,fruit,g,whole,0.85,,180,,fruit
+ing_034,ბანანი,banana,fruit,g,whole,0.65,,120,,fruit
+ing_035,ლიმონი,lemon,fruit,g,whole,0.6,,100,,fruit
+ing_036,ბროწეულის მარცვლები,pomegranate seeds,fruit,g,seeds,1,,,,fruit
+ing_037,ხორბლის ფქვილი,wheat flour,grain,g,powder,1,gluten,,,grain
+ing_038,სიმინდის ფქვილი,cornmeal,grain,g,powder,1,,,,grain
+ing_039,სპაგეტი,spaghetti,grain,g,dry,1,gluten,,,grain
+ing_040,პასტა პენე,pasta penne,grain,g,dry,1,gluten,,,grain
+ing_041,მაკარონი,pasta small,grain,g,dry,1,gluten,,,grain
+ing_042,ბრინჯი,rice,grain,g,dry,1,,,,grain
+ing_043,ბრინჯი (მოხარშული),rice cooked,grain,g,cooked,1,,,,grain
+ing_044,წიწიბურა,buckwheat,grain,g,dry,1,,,,grain
+ing_045,შვრია,oats,grain,g,rolled,1,gluten,,,grain
+ing_046,მზესუმზირის ზეთი,sunflower oil,fat,ml,liquid,1,,,0.92,fat
+ing_047,ქინძი,coriander leaf,herb_spice,g,fresh,0.9,,,,vegetable
+ing_048,ქინძის თესლი,coriander seed,herb_spice,g,dry,1,,,,spice
+ing_049,რეჰანი,basil,herb_spice,g,fresh,0.85,,,,vegetable
+ing_050,ხმელი სუნელი,khmeli suneli,herb_spice,g,powder,1,celery,,,spice
+ing_051,კამა,cumin,herb_spice,g,ground,1,,,,spice
+ing_052,პაპრიკა,paprika,herb_spice,g,ground,1,,,,spice
+ing_053,კურკუმა,turmeric,herb_spice,g,ground,1,,,,spice
+ing_054,კარის ფხვნილი,curry powder,herb_spice,g,powder,1,celery;mustard,,,spice
+ing_055,ცხარე წიწაკა,chili dried,herb_spice,g,dry,1,,,,spice
+ing_056,უცხო სუნელი,fenugreek,herb_spice,g,powder,1,,,,spice
+ing_057,როზმარინი,rosemary,herb_spice,g,dry,1,,,,spice
+ing_058,ძმარი,vinegar,condiment,ml,liquid,1,,,1.01,condiment
+ing_059,შაქარი,sugar,other,g,granulated,1,,,,sugar
+ing_060,სოდა,baking soda,other,g,powder,1,,,,condiment
+ing_061,ტყემლის სოუსი,tkemali sauce,condiment,ml,sauce,1,,,1.1,condiment
+ing_062,სოიოს სოუსი,soy sauce,condiment,ml,liquid,1,soy;gluten,,1.15,condiment
+ing_063,კაკალი,walnut,nut,g,shelled,1,walnut,,,nut_seed
+ing_064,მარილი,salt,other,g,powder,1,,,,condiment
+ing_065,წითელი ღვინო,red wine,condiment,ml,liquid,1,,,0.99,condiment
+ing_066,ბროწეული,pomegranate,fruit,g,whole,0.5,,280,,fruit
+ing_067,კონს. ლობიო,canned kidney bean,legume,g,canned,1,,,,legume
+ing_068,შავი პილპილი,black pepper,herb_spice,g,ground,1,,,,spice
+ing_069,ორეგანო,oregano,herb_spice,g,dry,1,,,,spice
+ing_070,დაფნის ფოთოლი,bay leaf,herb_spice,pcs,dry,1,,0.2,,spice
+ing_071,ქოქოსის რძე,coconut milk,other,ml,liquid,1,,,0.97,fat
+ing_072,თაფლი,honey,other,g,liquid,1,,,1.42,sugar
+ing_073,დარიჩინი,cinnamon,herb_spice,g,ground,1,,,,spice
+ing_074,თეთრი კომბოსტო,white cabbage,vegetable,g,whole,0.8,,,,vegetable
+ing_075,წითელი კომბოსტო,red cabbage,vegetable,g,whole,0.8,,,,vegetable
+ing_076,ყვავილოვანი კომბოსტო,cauliflower,vegetable,g,whole,0.6,,600,,vegetable
+ing_077,ბროკოლი,broccoli,vegetable,g,whole,0.7,,300,,vegetable
+ing_078,ჭარხალი,beetroot,vegetable,g,whole,0.85,,150,,vegetable
+ing_079,ბოლოკი,radish,vegetable,g,whole,0.9,,15,,vegetable
+ing_080,გოგრა,pumpkin,vegetable,g,whole,0.7,,,,vegetable
+ing_081,ხახვი წითელი,red onion,vegetable,g,whole,0.9,,100,,vegetable
+ing_082,პრასი,leek,vegetable,g,whole,0.65,,150,,vegetable
+ing_083,მწვანე ლობიო,green bean,vegetable,g,fresh,0.9,,,,vegetable
+ing_084,სიმინდი,sweet corn,vegetable,g,whole,0.55,,250,,vegetable
+ing_085,კონსერვირებული სიმინდი,canned sweet corn,vegetable,g,canned,1,,,,vegetable
+ing_086,სალათის ფურცელი,lettuce,vegetable,g,fresh,0.75,,300,,vegetable
+ing_087,რუკოლა,arugula,vegetable,g,fresh,0.95,,,,vegetable
+ing_088,ახალი ცხარე წიწაკა,fresh chili pepper,vegetable,g,fresh,0.9,,15,,vegetable
+ing_089,ჯონჯოლი,pickled bladdernut,vegetable,g,pickled,1,,,,vegetable
+ing_090,მწნილი კიტრი,pickled cucumber,vegetable,g,pickled,1,celery;mustard,60,,vegetable
+ing_091,მწნილი კომბოსტო,sauerkraut,vegetable,g,pickled,1,,,,vegetable
+ing_092,ზეთისხილი,olive,vegetable,g,pitted,1,,4,,vegetable
+ing_093,ჭინჭარი,nettle,vegetable,g,fresh,0.7,,,,vegetable
+ing_094,ოხრახუში,parsley,herb_spice,g,fresh,0.8,,,,vegetable
+ing_095,ახალი კამა,dill,herb_spice,g,fresh,0.8,,,,vegetable
+ing_096,პიტნა,mint,herb_spice,g,fresh,0.7,,,,vegetable
+ing_097,ტარხუნა,tarragon,herb_spice,g,fresh,0.7,,,,vegetable
+ing_098,ქონდარი,summer savory,herb_spice,g,fresh,0.7,,,,vegetable
+ing_099,ომბალო,pennyroyal,herb_spice,g,fresh,0.7,,,,vegetable
+ing_100,თეთრი სტაფილო,parsnip,vegetable,g,whole,0.85,,100,,vegetable
+ing_101,ბარდა,green pea,legume,g,fresh,1,,,,legume
+ing_102,კონსერვირებული ბარდა,canned green pea,legume,g,canned,1,,,,legume
+ing_103,ხმელი ბარდა,split pea,legume,g,dry,1,,,,legume
+ing_104,ხმელი ნუტი,dry chickpea,legume,g,dry,1,,,,legume
+ing_105,ხმელი თეთრი ლობიო,dry white bean,legume,g,dry,1,,,,legume
+ing_106,მწვანე ოსპი,green lentil,legume,g,dry,1,,,,legume
+ing_107,კონსერვირებული ოსპი,canned lentil,legume,g,canned,1,,,,legume
+ing_108,ჭრელი ლობიო,pinto bean,legume,g,dry,1,,,,legume
+ing_109,სოიო,soybean,legume,g,dry,1,soy,,,legume
+ing_110,ტოფუ,tofu,legume,g,fresh,1,soy,,,legume
+ing_111,ბატატი,sweet potato,vegetable,g,whole,0.85,,200,,starchy_root
+ing_112,ფორთოხალი,orange,fruit,g,whole,0.7,,180,,fruit
+ing_113,მანდარინი,mandarin,fruit,g,whole,0.75,,80,,fruit
+ing_114,მსხალი,pear,fruit,g,whole,0.9,,180,,fruit
+ing_115,ატამი,peach,fruit,g,whole,0.9,,150,,fruit
+ing_116,გარგარი,apricot,fruit,g,whole,0.92,,40,,fruit
+ing_117,ქლიავი,plum,fruit,g,whole,0.93,,60,,fruit
+ing_118,ტყემალი,cherry plum,fruit,g,whole,0.9,,20,,fruit
+ing_119,ყურძენი,grape,fruit,g,whole,0.95,,5,,fruit
+ing_120,საზამთრო,watermelon,fruit,g,whole,0.52,,,,fruit
+ing_121,ნესვი,melon,fruit,g,whole,0.6,,,,fruit
+ing_122,მარწყვი,strawberry,fruit,g,whole,0.95,,12,,fruit
+ing_123,ჟოლო,raspberry,fruit,g,whole,1,,,,fruit
+ing_124,ალუბალი,sour cherry,fruit,g,whole,0.9,,5,,fruit
+ing_125,ბალი,sweet cherry,fruit,g,whole,0.9,,8,,fruit
+ing_126,კივი,kiwi,fruit,g,whole,0.85,,75,,fruit
+ing_127,ხურმა,persimmon,fruit,g,whole,0.9,,170,,fruit
+ing_128,ლეღვი,fig,fruit,g,whole,0.95,,50,,fruit
+ing_129,კომში,quince,fruit,g,whole,0.65,,250,,fruit
+ing_130,ქიშმიში,raisin,fruit,g,dried,1,,,,fruit
+ing_131,ჩირი ქლიავი,prune,fruit,g,dried,1,,8,,fruit
+ing_132,გამხმარი გარგარი,dried apricot,fruit,g,dried,1,,8,,fruit
+ing_133,ლაიმი,lime,fruit,g,whole,0.65,,70,,fruit
+ing_134,ქათამი მთლიანი,whole chicken,protein_meat,g,raw,0.65,,1500,,meat
+ing_135,ქათმის ფრთა,chicken wing,protein_meat,g,raw,0.55,,80,,meat
+ing_136,ქათმის ფარში,ground chicken,protein_meat,g,raw,1,,,,meat
+ing_137,ინდაურის ფილე,turkey breast,protein_meat,g,raw,1,,,,meat
+ing_138,საქონლის ფილე,beef tenderloin,protein_meat,g,raw,1,,,,meat
+ing_139,საქონლის ძვლიანი ხორცი,beef shank,protein_meat,g,raw,0.65,,,,meat
+ing_140,საქონლის ღვიძლი,beef liver,protein_meat,g,raw,0.95,,,,meat
+ing_141,ქათმის ღვიძლი,chicken liver,protein_meat,g,raw,0.95,,,,meat
+ing_142,ღორის სუკი,pork loin,protein_meat,g,raw,1,,,,meat
+ing_143,ღორის ნეკნი,pork rib,protein_meat,g,raw,0.65,,,,meat
+ing_144,ღორის ფარში,ground pork,protein_meat,g,raw,1,,,,meat
+ing_145,ცხვრის ხორცი,lamb shoulder,protein_meat,g,raw,0.8,,,,meat
+ing_146,ცხვრის ნეკნი,lamb rib,protein_meat,g,raw,0.65,,,,meat
+ing_147,ცხვრის ფარში,ground lamb,protein_meat,g,raw,1,,,,meat
+ing_148,კალმახი,trout,protein_fish,g,raw,0.55,fish,300,,fish
+ing_149,ორაგული,salmon fillet,protein_fish,g,raw,1,fish,,,fish
+ing_150,სკუმბრია,mackerel,protein_fish,g,raw,0.6,fish,350,,fish
+ing_151,ჰეკი,hake fillet,protein_fish,g,frozen,1,fish,,,fish
+ing_152,კეფალი,mullet,protein_fish,g,raw,0.55,fish,300,,fish
+ing_153,ქაშაყი,salted herring,protein_fish,g,salted,0.6,fish,,,fish
+ing_154,კონსერვირებული სარდინი,canned sardine,protein_fish,g,canned,1,fish,,,fish
+ing_155,კრევეტი,shrimp,protein_fish,g,frozen,0.85,shellfish,,,fish
+ing_156,ნადუღი,nadughi,dairy,g,fresh,1,dairy,,,dairy
+ing_157,ხაჭო,tvorog,dairy,g,fresh,1,dairy,,,dairy
+ing_158,არაჟანი,sour cream,dairy,g,fresh,1,dairy,,1.0,dairy
+ing_159,ნაღები,cream,dairy,ml,liquid,1,dairy,,1.0,dairy
+ing_160,იოგურტი,plain yogurt,dairy,g,fresh,1,dairy,,1.03,dairy
+ing_161,კეფირი,kefir,dairy,ml,liquid,1,dairy,,1.03,dairy
+ing_162,გუდის ყველი,guda cheese,dairy,g,fresh,1,dairy,,,dairy
+ing_163,შებოლილი სულგუნი,smoked sulguni,dairy,g,smoked,1,dairy,,,dairy
+ing_164,ფეტა,feta cheese,dairy,g,brined,1,dairy,,,dairy
+ing_165,მყარი ყველი,hard cheese,dairy,g,aged,1,dairy,,,dairy
+ing_166,პარმეზანი,parmesan,dairy,g,aged,1,dairy;egg,,,dairy
+ing_167,პური,white bread,grain,g,baked,1,gluten,,,grain
+ing_168,შავი პური,rye bread,grain,g,baked,1,gluten,,,grain
+ing_169,ლავაში,lavash,grain,g,baked,1,gluten,120,,grain
+ing_170,საფანელი,breadcrumb,grain,g,dry,1,gluten,,,grain
+ing_171,ბულგური,bulgur,grain,g,dry,1,gluten,,,grain
+ing_172,ქერის ბურღული,pearl barley,grain,g,dry,1,gluten,,,grain
+ing_173,მანის ბურღული,semolina,grain,g,dry,1,gluten,,,grain
+ing_174,ფეტვი,millet,grain,g,dry,1,,,,grain
+ing_175,ღომი,foxtail millet grits,grain,g,dry,1,,,,grain
+ing_176,ატრია,noodles,grain,g,dry,1,gluten;egg,,,grain
+ing_177,ბრინჯის ფქვილი,rice flour,grain,g,powder,1,,,,grain
+ing_178,სიმინდის სახამებელი,corn starch,other,g,powder,1,,,,grain
+ing_179,წიწიბურის ფქვილი,buckwheat flour,grain,g,powder,1,,,,grain
+ing_180,ცომი ფენოვანი,puff pastry,grain,g,frozen,1,gluten;dairy,,,grain
+ing_181,თხილი,hazelnut,nut,g,shelled,1,hazelnut,1.5,,nut_seed
+ing_182,არაქისი,peanut,nut,g,shelled,1,peanut,,,nut_seed
+ing_183,მზესუმზირა,sunflower seed,nut,g,shelled,1,,,,nut_seed
+ing_184,გოგრის თესლი,pumpkin seed,nut,g,shelled,1,,,,nut_seed
+ing_185,სეზამი,sesame seed,nut,g,seeds,1,sesame,,,nut_seed
+ing_186,სელის თესლი,flax seed,nut,g,seeds,1,,,,nut_seed
+ing_187,ტაჰინი,tahini,nut,g,paste,1,sesame,,1.05,nut_seed
+ing_188,ზეითუნის ზეთი,olive oil,fat,ml,liquid,1,,,0.91,fat
+ing_189,სიმინდის ზეთი,corn oil,fat,ml,liquid,1,,,0.92,fat
+ing_190,ნიგვზის ზეთი,walnut oil,fat,ml,liquid,1,walnut,,0.92,fat
+ing_191,ღორის ქონი,lard,fat,g,solid,1,,,0.92,fat
+ing_192,ერბო,ghee,fat,g,solid,1,dairy,,0.91,fat
+ing_193,მაიონეზი,mayonnaise,condiment,g,sauce,1,egg;mustard,,0.95,fat
+ing_194,ვაშლის ძმარი,apple cider vinegar,condiment,ml,liquid,1,,,1.01,condiment
+ing_195,ღვინის ძმარი,wine vinegar,condiment,ml,liquid,1,,,1.01,condiment
+ing_196,თეთრი ღვინო,white wine,condiment,ml,liquid,1,,,0.99,condiment
+ing_197,ბროწეულის საწებელი,pomegranate sauce,condiment,ml,sauce,1,,,1.3,condiment
+ing_198,წითელი აჯიკა,red adjika,condiment,g,paste,1,walnut;celery,,1.1,condiment
+ing_199,მწვანე აჯიკა,green adjika,condiment,g,paste,1,walnut;celery,,1.05,condiment
+ing_200,საწებელი,satsebeli,condiment,g,sauce,1,celery,,1.1,condiment
+ing_201,ტყლაპი,tklapi,condiment,g,dried,1,,,,condiment
+ing_202,კეტჩუპი,ketchup,condiment,g,sauce,1,celery,,1.15,condiment
+ing_203,მდოგვი,mustard,condiment,g,paste,1,mustard,,1.05,condiment
+ing_204,ლიმონის წვენი,lemon juice,condiment,ml,liquid,1,,,1.03,condiment
+ing_205,სვანური მარილი,Svanetian salt,herb_spice,g,powder,1,celery,,,condiment
+ing_206,საფუარი,dry yeast,other,g,dry,1,,,,condiment
+ing_207,გამაფხვიერებელი,baking powder,other,g,powder,1,gluten,,,condiment
+ing_208,კაკაო,cocoa powder,other,g,powder,1,,,,condiment
+ing_209,შაქრის პუდრა,powdered sugar,other,g,powder,1,,,,sugar
+ing_210,ყურძნის ბადაგი,grape syrup,other,ml,liquid,1,,,1.35,sugar
+ing_211,მურაბა,fruit jam,other,g,preserve,1,,,1.33,sugar
+ing_212,ყვითელი ყვავილი,imeretian saffron,herb_spice,g,powder,1,,,,spice
+ing_213,ხმელი კოწახური,dried barberry,herb_spice,g,dry,1,,,,spice
+ing_214,ხმელი კამა,dried dill,herb_spice,g,dry,1,,,,spice
+ing_215,თაიმი,thyme,herb_spice,g,dry,1,,,,spice
+ing_216,მიხაკი,clove,herb_spice,g,whole,1,,,,spice
+ing_217,ჯავზი,nutmeg,herb_spice,g,ground,1,,,,spice
+ing_218,ნივრის ფხვნილი,garlic powder,herb_spice,g,powder,1,,,,spice
+ing_219,ვანილი,vanilla sugar,herb_spice,g,powder,1,,,,spice

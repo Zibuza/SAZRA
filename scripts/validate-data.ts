@@ -10,6 +10,11 @@ const ALLERGENS = new Set([
   'sesame','soy','fish','shellfish','celery','mustard',
 ]);
 
+const NUTRITION_GROUPS = new Set([
+  'vegetable','fruit','legume','starchy_root','grain','meat','fish','egg',
+  'dairy','nut_seed','fat','sugar','condiment','spice',
+]);
+
 function parseCSV(rel: string): Record<string, string>[] {
   const text = readFileSync(resolve(ROOT, rel), 'utf-8');
   const lines = text.trim().split(/\r?\n/);
@@ -34,7 +39,16 @@ for (const row of ingredients) {
       if (!ALLERGENS.has(a)) err(`ingredient ${row.id}: unknown allergen "${a}"`);
     }
   }
+  if (!NUTRITION_GROUPS.has(row.nutrition_group))
+    err(`ingredient ${row.id}: invalid nutrition_group "${row.nutrition_group ?? ''}"`);
+  for (const col of ['g_per_piece', 'g_per_ml']) {
+    const v = row[col];
+    if (v && !(Number(v) > 0)) err(`ingredient ${row.id}: ${col} must be a positive number, got "${v}"`);
+  }
+  if (row.base_unit === 'pcs' && !row.g_per_piece) err(`ingredient ${row.id}: pcs item needs g_per_piece`);
+  if (row.base_unit === 'ml' && !row.g_per_ml) err(`ingredient ${row.id}: ml item needs g_per_ml`);
 }
+const ingredientById = new Map(ingredients.map(r => [r.id, r]));
 
 const skus = parseCSV('data/skus.csv');
 const skuIds = new Set<string>();
@@ -100,6 +114,16 @@ if (existsSync(recipesDir)) {
       for (const e of result.errors) {
         err(`recipes/${file}: ${e}`);
       }
+    }
+    // Nutrition needs a weight for every counted or poured line.
+    const lines = (raw as { ingredients?: { ingredientId: string; unit: string }[] }).ingredients ?? [];
+    for (const line of lines) {
+      const ing = ingredientById.get(line.ingredientId);
+      if (!ing) continue;
+      if (line.unit === 'pcs' && !ing.g_per_piece)
+        err(`recipes/${file}: ${ing.id} used in pcs but has no g_per_piece`);
+      if ((line.unit === 'ml' || line.unit === 'L') && !ing.g_per_ml)
+        err(`recipes/${file}: ${ing.id} used in ${line.unit} but has no g_per_ml`);
     }
     recipeCount++;
   }
