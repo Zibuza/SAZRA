@@ -108,3 +108,8 @@ WeekView split | WeekView.tsx 333→142 lines: summary card + reprice → WeekSu
 Schedule-validation | files: core/planner/schedule-validation.ts (+schedule-validation.test.ts), core/index.ts; mobile app/(onboarding)/schedule.tsx, i18n/{ka,en}.json
 validateSchedule(): rule order no-eating → no-cooking → leftovers-off-mismatch → eating-before-first-cook → long-gap warning. Pure, structured result; UI maps codes to i18n (range + first-cook day interpolation, contiguous→"Mon-Thu").
 Tests: 8 passing (T1-T6 as spec'd + long-gap on/off). Continue button disabled on any error; ⛔ red errors / 💡 warning rendered between leftovers toggle and button. Typecheck clean. Not run on device.
+
+S9.1 | files: supabase/migrations/0002_ai.sql, scripts/sync-catalog.ts, apps/mobile/src/data/catalog.ts, package.json (+dotenv, sync:catalog)
+Pushed 0001+0002 to SAZRA_MAIN. Sync counts match data/: 73 ingredients, 225 aliases, 96 SKUs, 30 recipes, 96 offers. Typecheck clean; remote equals bundled data.
+OPEN: the app gets no Supabase keys (app.json has no extra), so it still uses bundled data; needs app.config.js. Not run on device or in airplane mode. No screen shows catalog cache age.
+OPEN: .env has a line without KEY= that makes the Supabase CLI fail (pushed from a temp copy). scripts/import-{catalog,prices}.ts use wrong table names (plural).

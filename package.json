@@ -9,9 +9,11 @@
   "scripts": {
     "test": "npm test -w @sazra/core",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "validate:data": "npx tsx scripts/validate-data.ts"
+    "validate:data": "npx tsx scripts/validate-data.ts",
+    "sync:catalog": "npx tsx scripts/sync-catalog.ts"
   },
   "devDependencies": {
+    "dotenv": "^18.0.10",
     "semver": "^7.8.6",
     "supabase": "^3.6.0"
   },
