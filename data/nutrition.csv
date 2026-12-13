@@ -3,11 +3,155 @@ ing_001,173744,337,22.53,1.06,61.29,15.2,12,usda,false,"Dry red kidney bean, raw
 ing_002,173800,139,7.05,2.77,22.53,6.4,246,usda,false,"Canned chickpeas, drained solids; plain, not low-sodium or rinsed."
 ing_003,175204,114,7.26,0.29,21.2,4.8,340,usda,false,Canned white beans match the canned form; closest canned white bean entry.
 ing_004,174284,358,23.91,2.17,63.1,10.8,7,usda,false,"Lentils, pink or red, raw matches dry red lentils as bought and weighed in recipes."
+ing_005,173627,121,19.66,4.12,0,0,95,usda,false,"Raw broiler thigh, meat only; no added solution, no skin."
 ing_006,171077,120,22.5,2.62,0,0,45,usda,false,"Raw skinless boneless breast, meat only; no added solution, skin, or cooked variants."
+ing_007,174036,254,17.17,20,0,0,66,usda,true,80/20 ground beef; retail fat share unknown
+ing_008,171206,128,21.75,4.48,0.16,0,80,usda,false,"Chuck for stew, all grades, raw"
+ing_009,167843,236,17.18,17.99,0,0,65,usda,true,"Whole pork shoulder, lean and fat, raw"
+ing_010,173709,86,19.44,0.96,0,0,247,usda,false,"Light tuna in water, drained, salted"
 ing_011,171287,143,12.56,9.51,0.72,0,142,usda,false,"Plain raw whole chicken egg; excludes other bird eggs, yolk/white only, salted frozen."
 ing_014,171284,61,3.47,3.25,4.66,0,46,usda,true,"Matsoni ~ plain whole-milk yogurt; not Greek, fruit, or baby food."
 ing_015,171265,61,3.15,3.25,4.8,0,43,usda,false,Plain whole milk 3.25% with vitamin D; standard liquid milk for recipes.
+ing_016,173430,717,0.85,81.11,0.06,0,11,usda,false,Butter without salt
 ing_017,170000,40,1.1,0.1,9.34,1.7,4,usda,false,Plain raw whole onion; other candidates are different varieties or preparations.
 ing_018,169230,149,6.36,0.5,33.06,2.1,17,usda,false,"Garlic, raw matches whole fresh garlic cloves as bought and weighed in recipes."
 ing_019,170457,18,0.88,0.2,3.89,1.2,5,usda,false,"Red ripe raw tomato, year-round average; standard whole tomato."
+ing_020,170051,16,0.79,0.25,3.47,1.9,115,usda,false,Canned tomatoes in tomato juice
+ing_021,170459,82,4.32,0.47,18.91,4.1,59,usda,false,"Canned tomato paste, no salt added; direct match."
+ing_022,170427,20,0.86,0.17,4.64,1.7,3,usda,false,"Sweet green pepper, raw"
+ing_023,169228,25,0.98,0.18,5.88,3,2,usda,false,"Raw eggplant, whole; matches recipe raw weight"
+ing_024,170028,69,1.68,0.1,15.71,2.4,16,usda,false,"Raw white potato, flesh and skin; generic raw potato equivalent"
+ing_025,170393,41,0.93,0.24,9.58,2.8,69,usda,false,"Raw whole carrots, plain; matches fresh carrot as weighed."
+ing_026,169988,14,0.69,0.17,2.97,1.6,80,usda,false,"Celery, raw; stalk vegetable as bought"
+ing_027,169291,17,1.21,0.32,3.11,1,8,usda,false,"Summer zucchini with skin, raw; standard whole zucchini match"
+ing_028,168462,23,2.86,0.39,3.63,2.2,79,usda,false,"Fresh spinach, raw; matches form and state exactly."
+ing_029,169251,22,3.09,0.34,3.26,1,5,usda,false,"White mushrooms, raw"
+ing_030,168409,15,0.65,0.11,3.63,0.5,2,usda,false,"Raw cucumber with peel; fresh whole cucumber, not pickled."
+ing_031,170005,32,1.83,0.19,7.34,2.6,16,usda,false,"Spring onions/scallions raw, bulb and tops; closest to spring onion."
+ing_032,169231,80,1.82,0.75,17.77,2,13,usda,false,"Fresh whole ginger root, raw; matches ""whole"" form."
+ing_033,171688,52,0.26,0.17,13.81,2.4,1,usda,false,Generic raw apple with skin; a whole apple as bought.
+ing_034,173944,89,1.09,0.33,22.84,2.6,1,usda,false,"Bananas, raw matches whole fresh banana exactly"
+ing_035,167746,29,1.1,0.3,9.32,2.8,2,usda,false,"Whole lemon, raw; peel excluded. Whole fruit weight may differ slightly."
+ing_036,169134,83,1.67,1.17,18.7,4,3,usda,false,"Pomegranates, raw"
+ing_037,168894,364,10.33,0.98,76.31,2.7,2,usda,false,"All-purpose white wheat flour, enriched, bleached; closest to plain wheat flour."
+ing_038,169750,362,8.12,3.59,76.89,7.3,35,usda,true,Whole-grain white cornmeal
+ing_039,169736,371,13.04,1.51,74.67,3.2,6,usda,false,Dry enriched pasta
+ing_040,169736,371,13.04,1.51,74.67,3.2,6,usda,false,Dry enriched pasta
+ing_041,169736,371,13.04,1.51,74.67,3.2,6,usda,false,Dry enriched pasta
 ing_042,169756,365,7.13,0.66,79.95,1.3,5,usda,false,"White long-grain raw rice; model pick at 0.7, approved by hand."
+ing_044,170286,343,13.25,3.4,71.5,10,1,usda,false,"Raw buckwheat groats, dry; matches dry grain form"
+ing_045,169705,389,16.89,6.9,66.27,10.6,2,usda,false,"Plain raw oats; closest to rolled oats, not an exact match"
+ing_046,171017,884,0,100,0,0,0,usda,false,"Plain sunflower oil (linoleic, <60%), closest to standard cooking oil"
+ing_047,169997,23,2.13,0.52,3.67,2.8,46,usda,false,"Fresh cilantro leaves, raw; matches fresh coriander leaf (ქინძი)."
+ing_048,,,,,,,,negligible,false,
+ing_049,172232,23,3.15,0.64,2.65,1.6,4,usda,false,"Fresh basil, raw; matches fresh herb form."
+ing_050,,,,,,,,negligible,false,
+ing_051,,,,,,,,negligible,false,
+ing_052,,,,,,,,negligible,false,
+ing_053,,,,,,,,negligible,false,
+ing_054,,,,,,,,negligible,false,
+ing_055,,,,,,,,negligible,false,
+ing_056,,,,,,,,negligible,false,
+ing_057,,,,,,,,negligible,false,
+ing_058,172237,18,0,0,0.04,0,2,usda,true,Distilled vinegar
+ing_059,169655,387,0,0,99.98,0,1,usda,false,"Granulated white sugar, plain; exact match."
+ing_060,175040,0,0,0,0,0,27360,usda,false,"Leavening agents, baking soda: exact match for baking soda powder."
+ing_062,174277,53,8.14,0.57,4.93,0.8,5493,usda,false,Soy sauce from soy and wheat
+ing_063,170187,654,15.23,65.21,13.71,6.7,2,usda,false,"Plain English walnuts, shelled; closest to raw walnut kernels."
+ing_064,173468,0,0,0,0,0,38758,usda,false,"Salt, table: exact match for powdered table salt."
+ing_065,173190,85,0.07,0,2.61,0,4,usda,false,"Generic table red wine; not vinegar, not varietal."
+ing_066,169134,83,1.67,1.17,18.7,4,3,usda,false,Raw whole pomegranate; matches fresh fruit as weighed.
+ing_067,174285,124,7.98,1.05,21.49,5.5,231,usda,false,Drained solids; recipes drain the can
+ing_068,,,,,,,,negligible,false,
+ing_069,,,,,,,,negligible,false,
+ing_070,,,,,,,,negligible,false,
+ing_071,170172,230,2.29,23.84,5.54,2.2,15,usda,false,"Raw coconut milk, unsweetened; closest plain liquid form"
+ing_072,169640,304,0.3,0,82.4,0.2,4,usda,false,"Plain honey, exact match"
+ing_073,,,,,,,,negligible,false,
+ing_074,169975,25,1.28,0.1,5.8,2.5,18,usda,false,Plain raw green cabbage; matches white cabbage.
+ing_075,169977,31,1.43,0.16,7.37,2.1,27,usda,false,"Red cabbage, raw; direct match for whole red cabbage."
+ing_076,169986,25,1.92,0.28,4.97,2,30,usda,false,"Cauliflower raw, whole vegetable; matches recipe raw weight"
+ing_077,170379,34,2.82,0.37,6.64,2.6,33,usda,false,"Broccoli raw, whole vegetable; matches as bought."
+ing_080,168448,26,1,0.1,6.5,0.5,1,usda,false,Raw pumpkin flesh; whole form matches raw fresh pumpkin.
+ing_082,169246,61,1.5,0.3,14.15,1.8,20,usda,false,"Raw leeks, bulb and lower leaf; matches whole raw leek."
+ing_083,169961,31,1.83,0.22,6.97,2.7,6,usda,false,"Fresh green beans, raw; matches fresh form and raw weighing."
+ing_087,169387,25,2.58,0.66,3.65,1.6,27,usda,false,Arugula raw matches fresh arugula directly.
+ing_091,169279,19,0.91,0.14,4.28,2.9,661,usda,false,"Sauerkraut canned, solids and liquids; plain pickled cabbage match"
+ing_094,170416,36,2.97,0.79,6.33,3.3,56,usda,false,"Fresh parsley, raw; matches fresh form exactly."
+ing_095,172233,43,3.46,1.12,7.02,2.1,61,usda,false,"Dill weed, fresh matches fresh dill herb (ახალი კამა)."
+ing_100,170417,75,1.2,0.3,17.99,4.9,10,usda,false,"Parsnip whole, raw; matches raw weight convention"
+ing_101,170419,81,5.42,0.4,14.45,5.7,5,usda,false,"Fresh green peas, raw; matches fresh form better than dried or canned."
+ing_103,172428,364,23.12,3.89,61.63,22.2,5,usda,false,"Dry split green peas, raw; matches dry legume weight in recipes."
+ing_104,173756,378,20.47,6.04,62.95,12.2,24,usda,false,"Mature raw chickpeas, dry seeds; matches dry chickpea (ხმელი ნუტი)."
+ing_105,175202,333,23.36,0.85,60.27,15.2,16,usda,false,"Dry white beans, raw mature seeds; alt 173749 small white similar"
+ing_106,172420,352,24.63,1.06,63.35,10.7,6,usda,false,"Plain raw lentils; green lentils are standard lentils, dry weight"
+ing_108,175199,347,21.42,1.23,62.55,15.5,12,usda,false,"Dry mature raw pinto beans, matches dry legume form."
+ing_109,174270,446,36.49,19.94,30.16,9.3,2,usda,false,"Dry soybeans, mature seeds, raw; matches dry legume form"
+ing_111,168482,86,1.57,0.05,20.12,3,55,usda,false,"Raw sweet potato, whole; matches raw starchy root"
+ing_112,169097,47,0.94,0.12,11.75,2.4,0,usda,false,"Whole raw orange, all commercial varieties; peel and juice excluded."
+ing_113,169105,53,0.81,0.31,13.34,1.8,2,usda,false,Raw tangerines match whole fresh mandarin.
+ing_114,169118,57,0.36,0.14,15.23,3.1,1,usda,false,"Generic raw pears; plain fresh fruit, whole weight."
+ing_115,169928,39,0.91,0.25,9.54,1.5,0,usda,false,"Raw yellow peach, whole fresh fruit; matches raw weighed form."
+ing_116,171697,48,1.4,0.39,11.12,2,1,usda,false,"Fresh whole apricots, raw; matches whole form."
+ing_117,169949,46,0.7,0.28,11.42,1.4,0,usda,false,"Fresh plums, raw; matches whole fresh plum."
+ing_119,174683,69,0.72,0.16,18.1,0.9,2,usda,false,"Raw European-type grapes (Thompson seedless), whole fresh grape."
+ing_120,167765,30,0.61,0.15,7.55,0.4,1,usda,false,"Raw watermelon, flesh; whole fruit weighed as raw flesh"
+ing_122,167762,32,0.67,0.3,7.68,2,1,usda,false,"Raw strawberries, plain, whole fresh fruit"
+ing_123,167755,52,1.2,0.65,11.94,6.5,1,usda,false,"Raspberries, raw: plain whole fruit, matches fresh raspberry."
+ing_124,173954,50,1,0.3,12.18,1.6,3,usda,false,"Sour cherries, red, raw; fresh whole fruit matches"
+ing_125,171719,63,1.06,0.2,16.01,2.1,0,usda,false,"Sweet cherries, raw, fresh whole fruit; matches ingredient exactly."
+ing_127,169941,70,0.58,0.19,18.59,3.6,1,usda,false,"Japanese persimmon raw; ხურმა is typically eaten fresh, whole fruit"
+ing_128,173021,74,0.75,0.3,19.18,2.9,1,usda,false,"Fresh whole figs, raw; matches ""whole"" form."
+ing_129,168163,57,0.4,0.1,15.3,1.9,4,usda,false,"Quinces, raw matches whole fresh quince."
+ing_130,168166,296,2.52,0.54,78.47,6.8,28,usda,false,"Raisins, seeded; dried raisin, closest plain match (not golden/dark)"
+ing_131,168160,339,3.7,0.73,89.07,,5,usda,false,"Dried prunes, uncooked; matches dried prune as bought."
+ing_133,168155,30,0.7,0.2,10.54,2.8,2,usda,false,"Whole raw lime matches ""Limes, raw"""
+ing_136,171116,143,17.44,8.1,0.04,0,60,usda,false,"Chicken, ground, raw — direct match for raw ground chicken"
+ing_137,174515,114,23.34,2.33,0,0,74,usda,false,"Turkey retail breast, meat only, raw; no skin, no added solution"
+ing_140,169451,135,20.36,3.63,3.89,0,69,usda,false,"Beef liver, raw, generic US SR Legacy entry; matches raw weighed form"
+ing_141,171060,119,16.92,4.83,0.73,0,71,usda,false,"Chicken liver, raw, exact match for raw chicken liver."
+ing_144,167902,263,16.88,21.19,0,0,56,usda,false,"Raw fresh ground pork; generic, no fat ratio specified"
+ing_147,174370,282,16.56,23.41,0,0,59,usda,false,"Plain raw ground lamb; generic, matches raw weighing."
+ing_152,175123,117,19.35,3.79,0,0,65,usda,false,"Striped mullet, raw; matches raw fish state"
+ing_154,175139,208,24.62,11.45,0,0,307,usda,false,"Atlantic sardine canned in oil, drained; plain canned sardine match"
+ing_156,170851,150,7.54,10.18,7.27,0,110,usda,true,Nadughi ≈ whole-milk ricotta per guidance; USDA whole-milk ricotta.
+ing_158,171257,198,2.44,19.35,4.63,0,31,usda,false,"Full-fat cultured sour cream, plain; matches standard araj'ani."
+ing_161,170904,43,3.79,1.02,4.77,0,40,usda,false,Plain lowfat kefir; strawberry flavored version excluded (added sugar)
+ing_164,173420,265,14.21,21.49,3.88,0,1139,usda,false,"USDA ""Cheese, feta"" matches directly; brined cheese."
+ing_166,170848,392,35.75,25,3.22,0,1175,usda,false,"Hard parmesan cheese, plain; aged form matches best"
+ing_167,167532,238,10.66,2.15,43.91,9.2,478,usda,false,"Plain white wheat bread, standard baked form; closest to generic white bread"
+ing_168,172684,259,8.5,3.3,48.3,5.8,603,usda,false,"Plain rye bread, not toasted or reduced-calorie."
+ing_171,170688,342,12.29,1.33,75.87,12.5,17,usda,false,Dry bulgur matches dry form; cooked variant rejected
+ing_172,170284,352,9.91,1.16,77.72,15.6,9,usda,false,"Pearled barley raw, dry grain matches pearl barley"
+ing_173,168933,360,12.68,1.05,72.83,3.9,1,usda,false,"Semolina unenriched, dry; enriched (169715) is an alternative"
+ing_174,169702,378,11.02,4.22,72.85,8.5,5,usda,false,"Raw millet grain, dry form matches recipe weight"
+ing_177,169714,366,5.95,1.42,80.13,2.4,0,usda,false,"White rice flour, unenriched; plain raw flour, closest to generic rice flour"
+ing_179,170687,335,12.62,3.1,70.59,10,11,usda,false,"Buckwheat flour, whole-groat, raw flour; direct match"
+ing_180,172790,551,7.3,38.1,45.1,1.5,249,usda,false,"Frozen unbaked puff pastry, matches raw weighed state"
+ing_181,170581,628,14.95,60.75,16.7,9.7,0,usda,false,"Raw hazelnuts, shelled; plain, matches ""shelled"" form"
+ing_182,172430,567,25.8,49.24,16.13,8.5,18,usda,false,"Raw peanuts, all types; generic shelled raw match"
+ing_184,170556,559,30.23,49.05,10.71,6,7,usda,false,"Shelled pumpkin seed kernels, dried, raw; matches ""shelled"" form"
+ing_186,169414,534,18.29,42.16,28.88,27.3,30,usda,false,"Seeds, flaxseed; flax seed exact match"
+ing_188,171413,884,0,100,0,0,2,usda,false,"Oil, olive, salad or cooking — plain olive oil match"
+ing_189,171029,900,0,100,0,0,0,usda,false,"Pure corn oil, industrial/retail salad or cooking; closest to plain corn oil."
+ing_190,171030,884,0,100,0,0,0,usda,false,"Oil, walnut; exact match for walnut oil"
+ing_191,171401,902,0,100,0,0,0,usda,false,"Plain lard, direct match for ღორის ქონი."
+ing_192,171314,900,0,100,0,0,0,usda,false,"Clarified butter (ghee), SR Legacy; direct match"
+ing_193,171009,680,0.96,74.85,0.57,0,635,usda,false,"Regular mayonnaise, full-fat; closest to standard recipe mayo"
+ing_194,173469,21,0,0,0.93,0,5,usda,false,"USDA ""Vinegar, cider"" is a direct match for apple cider vinegar."
+ing_195,172240,19,0.04,0,0.27,0,8,usda,false,"Vinegar, red wine; closest match to wine vinegar"
+ing_196,174837,82,0.07,0,2.6,0,5,usda,false,"Generic table white wine; plain, no varietal specified"
+ing_203,172234,60,3.74,3.34,5.83,4,1104,usda,false,Prepared yellow mustard paste; closest to a mustard condiment paste.
+ing_204,167747,22,0.35,0.24,6.9,0.3,1,usda,false,"Raw lemon juice matches fresh-squeezed lemon juice, plain."
+ing_206,175043,325,40.44,7.61,41.22,26.9,51,usda,false,Baker's active dry yeast matches dry yeast directly.
+ing_207,172804,51,0.1,0,24.1,0.2,7893,usda,false,Double-acting straight phosphate; closest to standard baking powder
+ing_208,169593,228,19.6,13.7,57.9,37,21,usda,false,"Plain unsweetened cocoa powder, dry; alkali-processed variant is an alternative"
+ing_209,169656,389,0,0,99.77,0,2,usda,false,"USDA ""Sugars, powdered"" matches powdered (confectioners) sugar."
+ing_212,,,,,,,,negligible,false,
+ing_213,,,,,,,,negligible,false,
+ing_214,,,,,,,,negligible,false,
+ing_215,,,,,,,,negligible,false,
+ing_216,,,,,,,,negligible,false,
+ing_217,,,,,,,,negligible,false,
+ing_218,,,,,,,,negligible,false,
+ing_219,,,,,,,,negligible,false,

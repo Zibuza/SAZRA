@@ -138,3 +138,4 @@ Open: data/usda/foundation lacks food.csv + food_nutrient.csv, so SR Legacy only
 Files: core/src/nutrition/{compute,bands}.ts, recipes/validate.ts (PUBLISHED gate, warnings), scripts/{audit-nutrition,validate-data}.ts, scripts/lib/nutrition-data.ts. Tests: nutrition + recipes 25/25; typecheck and validate:data not run.
 Audit: 3 publishable, 3 out of band (chikhirtma, lentil-soup, matsoni-with-fruit-and-oats), 24 no data (19 ingredients lack rows; canned tomato 7, bell pepper 6).
 Open: validate:data should now fail for those 27; fill the rows, fix portions. 5 g spice limit is applied to all negligible lines combined. Audit used uncommitted data/nutrition.csv.
+S10.3 follow-up: 16 blocking ingredients filled from SR Legacy (fdcIds picked in session, values copied by code). Audit now 16 publishable, 11 below band, 3 without data: sulguni, imeretian cheese, tkemali (need label values).
