@@ -3,7 +3,9 @@
   "compilerOptions": {
     "outDir": "dist",
     "types": ["node"],
-    "noEmit": true
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "rootDir": "../.."
   },
   "include": ["src", "test"]
 }

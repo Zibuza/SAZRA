@@ -113,3 +113,8 @@ S9.1 | files: supabase/migrations/0002_ai.sql, scripts/sync-catalog.ts, apps/mob
 Pushed 0001+0002 to SAZRA_MAIN. Sync counts match data/: 73 ingredients, 225 aliases, 96 SKUs, 30 recipes, 96 offers. Typecheck clean; remote equals bundled data.
 OPEN: the app gets no Supabase keys (app.json has no extra), so it still uses bundled data; needs app.config.js. Not run on device or in airplane mode. No screen shows catalog cache age.
 OPEN: .env has a line without KEY= that makes the Supabase CLI fail (pushed from a temp copy). scripts/import-{catalog,prices}.ts use wrong table names (plural).
+
+S9.2 | files: supabase/functions/{deno.json, ai-gateway/index.ts, _shared/{cost,budget,retry,schemas,json-schema,tool-choice,anthropic,db}.ts, _shared/prompts/*.md}, packages/core/{test/ai-shared.test.ts, tsconfig.json (+allowImportingTsExtensions, rootDir ../..)}
+Tests: ai-shared 26 passing (cost, budget, retry, schemas incl. P4/core field parity, json-schema, tool choice). Typecheck clean. Prices: Haiku 5.5 $0.10/$0.50, Sonnet 5.5 $2/$10, batch half, web search $10/1000.
+Decisions: Sonnet 5.5 rejects forced tool_choice → Haiku forced, Sonnet auto+strict (no tool call = validation failure, one retry). Own zod→JSON Schema converter (no new dep). PostgREST via fetch (no supabase-js). Guard runs before each attempt; ai_enabled missing = off.
+OPEN: Deno not installed locally, so _shared resolution is unverified until `functions deploy`. Deploy/curl/ai_call_log row not yet confirmed by user. Function deployed --no-verify-jwt (new sb_publishable keys are not JWTs): budget is the only hard cost cap. Prompt .md files need static_files in config.toml before a route loads them. Quarantine = log status only (no table).
