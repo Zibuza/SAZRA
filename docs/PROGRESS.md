@@ -128,3 +128,8 @@ Open: not covered by `npm test` / `npm run typecheck` (checked by hand). A crash
 Files: data/ingredients.csv (73→219, new columns g_per_piece, g_per_ml, nutrition_group), data/aliases.csv, scripts/validate-data.ts.
 Tests: npm run validate:data OK (219 ingredients, 809 aliases, 30 recipes).
 Open: review ing_051 (cumin titled კამა = dill); no almond/pistachio/cashew (no allergen code); old rows mostly lack lat aliases; adjika tagged walnut+celery to be safe.
+
+## S10.2 USDA nutrition table: done for first 20 + rice (full run is manual)
+Files: scripts/ai/match-nutrition.ts, scripts/ai/lib/{usda,match}.ts (+usda.test.ts), data/nutrition.csv (11 rows), data/review/nutrition-review.csv.
+Run --limit 20: 10 accepted, 10 review; tomato accepted on re-run, rice in review (0.7). Cost $0.0038 all attempts. Tests: vitest scripts/ai 13/13.
+Open: data/usda/foundation lacks food.csv + food_nutrient.csv, so SR Legacy only; re-download before the full run (matched rows are skipped on later runs).

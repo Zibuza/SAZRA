@@ -1,0 +1,12 @@
+ingredient_id,fdc_id,kcal,protein_g,fat_g,carbs_g,fiber_g,sodium_mg,source,approximate,note
+ing_001,173744,337,22.53,1.06,61.29,15.2,12,usda,false,"Dry red kidney bean, raw mature seeds; matches dry form and raw-weight convention."
+ing_002,173800,139,7.05,2.77,22.53,6.4,246,usda,false,"Canned chickpeas, drained solids; plain, not low-sodium or rinsed."
+ing_003,175204,114,7.26,0.29,21.2,4.8,340,usda,false,Canned white beans match the canned form; closest canned white bean entry.
+ing_004,174284,358,23.91,2.17,63.1,10.8,7,usda,false,"Lentils, pink or red, raw matches dry red lentils as bought and weighed in recipes."
+ing_006,171077,120,22.5,2.62,0,0,45,usda,false,"Raw skinless boneless breast, meat only; no added solution, skin, or cooked variants."
+ing_011,171287,143,12.56,9.51,0.72,0,142,usda,false,"Plain raw whole chicken egg; excludes other bird eggs, yolk/white only, salted frozen."
+ing_014,171284,61,3.47,3.25,4.66,0,46,usda,true,"Matsoni ~ plain whole-milk yogurt; not Greek, fruit, or baby food."
+ing_015,171265,61,3.15,3.25,4.8,0,43,usda,false,Plain whole milk 3.25% with vitamin D; standard liquid milk for recipes.
+ing_017,170000,40,1.1,0.1,9.34,1.7,4,usda,false,Plain raw whole onion; other candidates are different varieties or preparations.
+ing_018,169230,149,6.36,0.5,33.06,2.1,17,usda,false,"Garlic, raw matches whole fresh garlic cloves as bought and weighed in recipes."
+ing_019,170457,18,0.88,0.2,3.89,1.2,5,usda,false,"Red ripe raw tomato, year-round average; standard whole tomato."

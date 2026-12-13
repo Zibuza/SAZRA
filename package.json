@@ -11,7 +11,8 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "validate:data": "npx tsx scripts/validate-data.ts",
     "sync:catalog": "npx tsx scripts/sync-catalog.ts",
-    "ai:smoke": "npx tsx scripts/ai/smoke.ts"
+    "ai:smoke": "npx tsx scripts/ai/smoke.ts",
+    "nutrition:match": "npx tsx scripts/ai/match-nutrition.ts"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
