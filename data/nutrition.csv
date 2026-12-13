@@ -10,6 +10,8 @@ ing_008,171206,128,21.75,4.48,0.16,0,80,usda,false,"Chuck for stew, all grades, 
 ing_009,167843,236,17.18,17.99,0,0,65,usda,true,"Whole pork shoulder, lean and fat, raw"
 ing_010,173709,86,19.44,0.96,0,0,247,usda,false,"Light tuna in water, drained, salted"
 ing_011,171287,143,12.56,9.51,0.72,0,142,usda,false,"Plain raw whole chicken egg; excludes other bird eggs, yolk/white only, salted frozen."
+ing_012,,290,20,23,1,0,800,label,true,"Estimate, not copied from a product label"
+ing_013,,235,18,19,2,0,600,label,true,"Estimate, not copied from a product label"
 ing_014,171284,61,3.47,3.25,4.66,0,46,usda,true,"Matsoni ~ plain whole-milk yogurt; not Greek, fruit, or baby food."
 ing_015,171265,61,3.15,3.25,4.8,0,43,usda,false,Plain whole milk 3.25% with vitamin D; standard liquid milk for recipes.
 ing_016,173430,717,0.85,81.11,0.06,0,11,usda,false,Butter without salt
@@ -56,6 +58,7 @@ ing_057,,,,,,,,negligible,false,
 ing_058,172237,18,0,0,0.04,0,2,usda,true,Distilled vinegar
 ing_059,169655,387,0,0,99.98,0,1,usda,false,"Granulated white sugar, plain; exact match."
 ing_060,175040,0,0,0,0,0,27360,usda,false,"Leavening agents, baking soda: exact match for baking soda powder."
+ing_061,,65,1,0.3,14,1,700,label,true,"Estimate, not copied from a product label"
 ing_062,174277,53,8.14,0.57,4.93,0.8,5493,usda,false,Soy sauce from soy and wheat
 ing_063,170187,654,15.23,65.21,13.71,6.7,2,usda,false,"Plain English walnuts, shelled; closest to raw walnut kernels."
 ing_064,173468,0,0,0,0,0,38758,usda,false,"Salt, table: exact match for powdered table salt."
