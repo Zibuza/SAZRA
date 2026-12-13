@@ -29,3 +29,6 @@ npm-debug.*
 # os
 .DS_Store
 Thumbs.db
+
+# AI batch runs
+data/ai-runs/

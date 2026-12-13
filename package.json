@@ -10,9 +10,11 @@
     "test": "npm test -w @sazra/core",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "validate:data": "npx tsx scripts/validate-data.ts",
-    "sync:catalog": "npx tsx scripts/sync-catalog.ts"
+    "sync:catalog": "npx tsx scripts/sync-catalog.ts",
+    "ai:smoke": "npx tsx scripts/ai/smoke.ts"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
     "dotenv": "^18.0.10",
     "semver": "^7.8.6",
     "supabase": "^3.6.0"

@@ -118,3 +118,8 @@ S9.2 | files: supabase/functions/{deno.json, ai-gateway/index.ts, _shared/{cost,
 Tests: ai-shared 26 passing (cost, budget, retry, schemas incl. P4/core field parity, json-schema, tool choice). Typecheck clean. Prices: Haiku 5.5 $0.10/$0.50, Sonnet 5.5 $2/$10, batch half, web search $10/1000.
 Decisions: Sonnet 5.5 rejects forced tool_choice → Haiku forced, Sonnet auto+strict (no tool call = validation failure, one retry). Own zod→JSON Schema converter (no new dep). PostgREST via fetch (no supabase-js). Guard runs before each attempt; ai_enabled missing = off.
 OPEN: Deno not installed locally, so _shared resolution is unverified until `functions deploy`. Deploy/curl/ai_call_log row not yet confirmed by user. Function deployed --no-verify-jwt (new sb_publishable keys are not JWTs): budget is the only hard cost cap. Prompt .md files need static_files in config.toml before a route loads them. Quarantine = log status only (no table).
+
+S9.3 | files: scripts/ai/{smoke.ts, lib/{client,request,store}.ts, lib/client.test.ts}, .gitignore (data/ai-runs/), package.json (+@anthropic-ai/sdk, ai:smoke)
+Tests: 4 passing (npx vitest run scripts/ai). ai:smoke live: 2/2 valid Haiku batch, $0.000070; rows written to ai_call_log.
+Notes: runSync reuses _shared callTool (fetch), batches use the SDK. One retry round as a second batch; resume with `npm run ai:smoke -- <runId>`.
+Open: not covered by `npm test` / `npm run typecheck` (checked by hand). A crash between log insert and results.jsonl write logs that result twice.
